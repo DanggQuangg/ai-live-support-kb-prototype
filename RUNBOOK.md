@@ -9,8 +9,7 @@ File này liệt kê **đúng thứ tự từng lệnh** để dựng lại toà
 ## Bước 1: Clone repository về máy mới
 
 ```powershell
-git clone https://github.com/DanggQuangg/LP.git
-cd LP
+git clone https://github.com/DanggQuangg/ai-live-support-kb-prototype.git
 ```
 
 ---
