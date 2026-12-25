@@ -8,7 +8,13 @@ from typing import Sequence
 import numpy as np
 import pytest
 
-from src.config import KB_V1_DIR, VLLMConfig
+from src.clients.local_embedding import LocalEmbeddingProvider
+from src.config import (
+    DEFAULT_LOCAL_EMBEDDING_MODEL,
+    KB_V1_DIR,
+    VLLMConfig,
+    configure_local_cache,
+)
 from src.evaluation.retrieval_eval import evaluate_retrieval, save_eval_report
 from src.kb.schema import (
     EvalQuestion,
@@ -165,3 +171,14 @@ def test_retrieval_evaluation_metrics_and_report(tmp_path: Path) -> None:
     md_text = md_path.read_text(encoding="utf-8")
     assert "1/2" in md_text
     assert "test-v1" in md_text
+
+
+def test_local_cache_and_bge_provider_metadata() -> None:
+    cache_dir = configure_local_cache()
+    assert cache_dir.exists()
+
+    provider = LocalEmbeddingProvider()
+    assert provider.model_name == DEFAULT_LOCAL_EMBEDDING_MODEL
+    meta = provider.safe_metadata()
+    assert meta["embedding_model"] == "BAAI/bge-small-en-v1.5"
+    assert "FastEmbed" in meta["provider"]

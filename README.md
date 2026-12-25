@@ -2,7 +2,9 @@
 
 Dự án thực tập 6 tuần nghiên cứu bài toán: **làm sao rút tri thức dùng lại được từ hội thoại hỗ trợ, phân loại nội dung so với kho tri thức (KB) hiện có (`mới`, `trùng`, `bổ sung`, `mâu thuẫn`, `không dùng lại được`), và phát hiện mâu thuẫn mà không báo thừa (Câu hỏi nghiên cứu 2).**
 
-- **Mô hình sử dụng:** V-LLM (Vingroup) cho cả **Embedding** và **LLM chính** (cấu hình hoàn toàn qua biến môi trường `.env`, không lưu API key trong repo).
+- **Mô hình sử dụng:**
+  - **Embedding (mặc định Tuần 1):** `BAAI/bge-small-en-v1.5` chạy cục bộ qua `fastembed` (ONNX CPU, không cần API key); có hỗ trợ chuyển sang V-LLM qua `--provider vllm`.
+  - **LLM chính:** V-LLM (Vingroup), cấu hình hoàn toàn qua biến môi trường `.env`, không lưu API key trong repo.
 - **Dữ liệu sử dụng:** 100% dữ liệu công khai (`Wix/WixQA`, giấy phép MIT, cố định revision `d662dc42479c14e202eccd832f8c4b66a035c4cc`) và dữ liệu giả lập.
 
 ---
@@ -78,11 +80,13 @@ Kết quả được lưu tại `data/kb_v1/` với đúng 100 bài thuộc 6 ch
 python -m pytest -v
 ```
 
-### 5. Chạy đánh giá tìm kiếm Top-5 trên 20 câu hỏi WixQA (sau khi có V-LLM API key)
+### 5. Chạy đánh giá tìm kiếm Top-5 trên 20 câu hỏi WixQA (mặc định dùng `BAAI/bge-small-en-v1.5`, không cần API key)
 ```powershell
 $env:PYTHONPATH="."
 python scripts/eval_week1_retrieval.py --rebuild-index
 ```
+*(Nếu muốn dùng embedding từ V-LLM trong `.env`, thêm cờ `--provider vllm`.)*
+
 Báo cáo chi tiết (`Hit@5` dạng `X/20`, `MRR@5`, và kết quả từng câu) sẽ được lưu tại:
 - `reports/week1_retrieval_eval.json`
 - `reports/week1_retrieval_eval.md`
@@ -98,11 +102,11 @@ python scripts/search_kb.py "Can I start accepting payments while my Wix Payment
 ## Checklist hoàn thành Tuần 1
 
 - [x] Script dựng lại KB nhỏ (~100 bài, 6 chủ đề) từ `Wix/WixQA` có chốt phiên bản (`scripts/build_kb.py`, `data/kb_v1/manifest.json`).
-- [x] Hàm tìm 5 bài gần nhất bằng V-LLM embedding (`src/retrieval/embedding_retriever.py`) và script đánh giá trên 20 câu hỏi WixQA (`scripts/eval_week1_retrieval.py`).
+- [x] Hàm tìm 5 bài gần nhất bằng embedding `BAAI/bge-small-en-v1.5` (`src/clients/local_embedding.py`, `src/retrieval/embedding_retriever.py`) và script đánh giá trên 20 câu hỏi WixQA (`scripts/eval_week1_retrieval.py`).
 - [x] Bảng mô tả nguồn đầy đủ (`docs/week1/01_source_description_table.md`).
 - [x] Kế hoạch nghiên cứu 1 trang chốt Câu 2: Phát hiện mâu thuẫn (`docs/week1/02_research_plan.md`).
 - [x] Tóm tắt AI Knowledge Assist & Fin Intercom (`docs/week1/03_literature_summary.md`).
 - [x] Giải thích 9 khái niệm, luồng hỗ trợ, 5 nhãn, 1 ca làm bằng tay chi tiết và bộ câu hỏi họp Mentor (`docs/week1/04_domain_concepts_and_manual_case.md`).
 - [x] Unit test cho phần chấm điểm, truy vấn và cấu hình (`tests/test_week1.py`).
-- [ ] Điền API key V-LLM vào `.env` và chạy `python scripts/eval_week1_retrieval.py` để ghi nhận con số `X/20` thực tế.
+- [x] Chạy đánh giá Top-5 trên 20 câu hỏi WixQA bằng `BAAI/bge-small-en-v1.5`: **Hit@5 = 19/20 (95.0%)**, **All-gold-found@5 = 17/20**, **MRR@5 = 0.8417** (đã tổng hợp tại `reports/TUAN1_PHAM-DANG-QUANG.md` — Phần 4 và `reports/week1_retrieval_eval.json`).
 - [ ] Họp với Mentor để nghe luồng thật và chốt câu hỏi nghiên cứu.

@@ -16,6 +16,27 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = PROJECT_ROOT / "data"
 KB_V1_DIR = DATA_DIR / "kb_v1"
 REPORTS_DIR = PROJECT_ROOT / "reports"
+CACHE_DIR = PROJECT_ROOT / ".cache"
+HF_CACHE_DIR = CACHE_DIR / "huggingface"
+FASTEMBED_CACHE_DIR = CACHE_DIR / "fastembed"
+DEFAULT_LOCAL_EMBEDDING_MODEL = "BAAI/bge-small-en-v1.5"
+
+
+def configure_local_cache() -> Path:
+    """Default HuggingFace & FastEmbed caches to project `.cache/` when unset.
+
+    Prevents `PermissionError: [WinError 5] Access is denied` on locked-down
+    Windows profiles where `C:\\Users\\<user>\\.cache` is not writable.
+    """
+    HF_CACHE_DIR.mkdir(parents=True, exist_ok=True)
+    hub_dir = HF_CACHE_DIR / "hub"
+    hub_dir.mkdir(parents=True, exist_ok=True)
+    FASTEMBED_CACHE_DIR.mkdir(parents=True, exist_ok=True)
+
+    os.environ.setdefault("HF_HOME", str(HF_CACHE_DIR))
+    os.environ.setdefault("HF_HUB_CACHE", str(hub_dir))
+    os.environ.setdefault("HF_HUB_DISABLE_SYMLINKS_WARNING", "1")
+    return HF_CACHE_DIR
 
 
 @dataclass(frozen=True)

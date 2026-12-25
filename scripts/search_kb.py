@@ -1,7 +1,11 @@
-"""CLI to search Top-5 most similar KB articles for any user query via V-LLM embeddings.
+"""CLI to search Top-5 most similar KB articles for any user query.
 
 Usage:
+    # Default: local BAAI/bge-small-en-v1.5 (no API key needed):
     python scripts/search_kb.py "How do I connect a payment provider to Wix Stores?"
+
+    # Or using V-LLM configured in `.env`:
+    python scripts/search_kb.py --provider vllm "How do I connect a payment provider to Wix Stores?"
 """
 
 from __future__ import annotations
@@ -9,8 +13,17 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
+from src.config import (
+    DEFAULT_LOCAL_EMBEDDING_MODEL,
+    KB_V1_DIR,
+    configure_local_cache,
+    load_vllm_config,
+)
+
+configure_local_cache()
+
+from src.clients.local_embedding import LocalEmbeddingProvider
 from src.clients.vllm_client import VLLMClient
-from src.config import KB_V1_DIR, load_vllm_config
 from src.kb.schema import load_kb_articles, load_manifest
 from src.retrieval.embedding_retriever import EmbeddingRetriever
 
@@ -20,24 +33,39 @@ def main() -> None:
     parser.add_argument("query", type=str, help="User question or support query.")
     parser.add_argument("--top-k", type=int, default=5)
     parser.add_argument("--kb-dir", type=Path, default=KB_V1_DIR)
+    parser.add_argument(
+        "--provider",
+        choices=["local", "vllm"],
+        default="local",
+        help="Embedding provider: 'local' (BAAI/bge-small-en-v1.5) or 'vllm' (via .env).",
+    )
+    parser.add_argument(
+        "--model",
+        type=str,
+        default=DEFAULT_LOCAL_EMBEDDING_MODEL,
+        help=f"Local embedding model name (default: {DEFAULT_LOCAL_EMBEDDING_MODEL}).",
+    )
     parser.add_argument("--rebuild-index", action="store_true")
     args = parser.parse_args()
 
     manifest = load_manifest(args.kb_dir / "manifest.json")
     articles = load_kb_articles(args.kb_dir / "kb_articles.jsonl")
 
-    config = load_vllm_config()
-    config.validate_for_embedding()
-    client = VLLMClient(config)
+    if args.provider == "vllm":
+        config = load_vllm_config()
+        config.validate_for_embedding()
+        provider = VLLMClient(config)
+    else:
+        provider = LocalEmbeddingProvider(model_name=args.model)
 
     if args.rebuild_index or not (args.kb_dir / "embeddings.npy").exists():
-        retriever = EmbeddingRetriever.build(articles=articles, provider=client)
+        retriever = EmbeddingRetriever.build(articles=articles, provider=provider)
         retriever.save_index(args.kb_dir, kb_version=manifest.kb_version)
     else:
         retriever = EmbeddingRetriever.load_index(
             articles=articles,
             index_dir=args.kb_dir,
-            provider=client,
+            provider=provider,
             expected_kb_version=manifest.kb_version,
         )
 

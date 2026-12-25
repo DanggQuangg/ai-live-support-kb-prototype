@@ -19,9 +19,11 @@ from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 
-from datasets import load_dataset
+from src.config import KB_V1_DIR, configure_local_cache
 
-from src.config import KB_V1_DIR
+configure_local_cache()
+
+from datasets import load_dataset
 from src.kb.schema import (
     EvalQuestion,
     KBArticle,

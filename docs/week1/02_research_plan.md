@@ -11,7 +11,9 @@
 4. **Dễ kiểm chứng khoa học trên quy mô thực tập:** Có thể thiết kế đối chứng sạch (chỉ thay đổi đúng 1 yếu tố ở Bước 4) và đo bằng các chỉ số định lượng rõ ràng, không cần mở rộng KB lên 500 bài như Câu 5.
 
 ## 3. Thiết kế dữ liệu & Thực nghiệm đối chứng
-- **Mô hình sử dụng:** **V-LLM (Vingroup)** cho cả embedding (tìm Top-5 bài KB) và LLM chính (lọc, rút tri thức, so sánh KB, soạn nháp), cấu hình qua biến môi trường `.env`.
+- **Mô hình sử dụng:**
+  - **Embedding (tìm Top-5 bài KB):** Do Tuần 1 chưa được cấp khóa API V-LLM, hiện đang chạy cục bộ bằng **`BAAI/bge-small-en-v1.5`** (MIT, qua `fastembed` ONNX CPU, đạt Hit@5 = 19/20). Mã nguồn vẫn hỗ trợ chuyển sang V-LLM embedding (`--provider vllm`) nếu Mentor chốt dùng chung API ở các tuần sau.
+  - **LLM chính (lọc, rút tri thức, so sánh KB, soạn nháp):** **V-LLM (Vingroup)**, cấu hình hoàn toàn qua biến môi trường `.env` sau khi được Mentor cấp khóa API.
 - **Dữ liệu chuẩn (chốt từ Tuần 1–2):**
   - **KB chuẩn `wixqa-kb-v1.0`:** 100 bài thuộc 6 chủ đề từ `Wix/WixQA` (MIT).
   - **40 ca hỗ trợ giả lập:** 10 mới, 8 trùng, 6 bổ sung, 8 mâu thuẫn, 8 không dùng lại được; chia **24 ca cải tiến (dev)** và **16 ca nghiệm thu (test)** (các ca cùng bài nguồn nằm cùng tập; có cài PII giả ở $\ge$ 10 ca và prompt injection ở $\ge$ 2 ca).
@@ -26,7 +28,7 @@
 ## 4. Lộ trình 6 tuần tóm tắt
 | Tuần | Mục tiêu chính | Đầu ra cốt lõi |
 |---|---|---|
-| **Tuần 1** | Hiểu nghiệp vụ, chốt KB 100 bài, dựng hàm tìm Top-5 bằng V-LLM embedding, chốt câu hỏi nghiên cứu | KB `wixqa-kb-v1.0` + script dựng lại, báo cáo Hit@5 trên 20 câu WixQA, bảng nguồn, kế hoạch 1 trang |
+| **Tuần 1** | Hiểu nghiệp vụ, chốt KB 100 bài, dựng hàm tìm Top-5 bằng embedding cục bộ (`BAAI/bge-small-en-v1.5` do chưa có API V-LLM), chốt câu hỏi nghiên cứu | KB `wixqa-kb-v1.0` + script dựng lại, báo cáo Hit@5 trên 20 câu WixQA (`19/20`), bảng nguồn, kế hoạch 1 trang |
 | **Tuần 2** | Tạo 40 ca giả lập (24 dev / 16 test) + 16 cặp mâu thuẫn thật/giả, kiểm chéo nhãn | Bộ 40 ca + 16 cặp có phiên bản, hướng dẫn gắn nhãn 1 trang |
 | **Tuần 3** | Viết bản mẫu 5 bước (JSON schema cố định) và đo baseline trên 24 ca dev (3 lượt/ca) | Code bản mẫu + unit test + báo cáo baseline chạy lại bằng 1 lệnh |
 | **Tuần 4** | Phân loại lỗi theo bước gây lỗi đầu tiên; cài cải tiến tách ý nhỏ & đối chiếu từng cặp trên tập dev | Bảng phân loại lỗi + sơ đồ trước/sau + kết quả cải tiến trên dev |

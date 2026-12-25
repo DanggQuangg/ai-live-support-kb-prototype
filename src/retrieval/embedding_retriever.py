@@ -118,7 +118,10 @@ class EmbeddingRetriever:
         if not self.articles or top_k <= 0:
             return []
 
-        query_vec = self.provider.embed_texts([query])[0]
+        if hasattr(self.provider, "embed_queries"):
+            query_vec = self.provider.embed_queries([query])[0]
+        else:
+            query_vec = self.provider.embed_texts([query])[0]
         query_vec = self._l2_normalize(np.asarray(query_vec, dtype=np.float32))
         scores = self.embeddings @ query_vec
 

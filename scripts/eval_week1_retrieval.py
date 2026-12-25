@@ -1,11 +1,11 @@
 """Run Week 1 Top-5 embedding retrieval evaluation on the 20 WixQA questions.
 
 Usage:
-    # Real run using V-LLM (Vingroup) configured in `.env`:
-    python scripts/eval_week1_retrieval.py
-
-    # Rebuild the embedding index from scratch before evaluating:
+    # Default: local BAAI/bge-small-en-v1.5 via FastEmbed (no API key needed):
     python scripts/eval_week1_retrieval.py --rebuild-index
+
+    # Or using V-LLM (Vingroup) configured in `.env`:
+    python scripts/eval_week1_retrieval.py --provider vllm --rebuild-index
 """
 
 from __future__ import annotations
@@ -13,8 +13,18 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
+from src.config import (
+    DEFAULT_LOCAL_EMBEDDING_MODEL,
+    KB_V1_DIR,
+    REPORTS_DIR,
+    configure_local_cache,
+    load_vllm_config,
+)
+
+configure_local_cache()
+
+from src.clients.local_embedding import LocalEmbeddingProvider
 from src.clients.vllm_client import VLLMClient
-from src.config import KB_V1_DIR, REPORTS_DIR, load_vllm_config
 from src.evaluation.retrieval_eval import evaluate_retrieval, save_eval_report
 from src.kb.schema import load_eval_questions, load_kb_articles, load_manifest
 from src.retrieval.embedding_retriever import EmbeddingRetriever
@@ -28,6 +38,18 @@ def main() -> None:
     parser.add_argument("--reports-dir", type=Path, default=REPORTS_DIR)
     parser.add_argument("--top-k", type=int, default=5)
     parser.add_argument(
+        "--provider",
+        choices=["local", "vllm"],
+        default="local",
+        help="Embedding provider: 'local' (BAAI/bge-small-en-v1.5) or 'vllm' (via .env).",
+    )
+    parser.add_argument(
+        "--model",
+        type=str,
+        default=DEFAULT_LOCAL_EMBEDDING_MODEL,
+        help=f"Local embedding model name (default: {DEFAULT_LOCAL_EMBEDDING_MODEL}).",
+    )
+    parser.add_argument(
         "--rebuild-index",
         action="store_true",
         help="Force rebuilding embeddings.npy even if cached index exists.",
@@ -38,24 +60,29 @@ def main() -> None:
     articles = load_kb_articles(args.kb_dir / "kb_articles.jsonl")
     questions = load_eval_questions(args.kb_dir / "eval_questions_20.jsonl")
 
-    config = load_vllm_config()
-    config.validate_for_embedding()
-    client = VLLMClient(config)
+    if args.provider == "vllm":
+        config = load_vllm_config()
+        config.validate_for_embedding()
+        provider = VLLMClient(config)
+        model_metadata = config.safe_metadata()
+    else:
+        provider = LocalEmbeddingProvider(model_name=args.model)
+        model_metadata = provider.safe_metadata()
 
     emb_file = args.kb_dir / "embeddings.npy"
     if args.rebuild_index or not emb_file.exists():
         print(
             f"Building embedding index for {len(articles)} articles using "
-            f"V-LLM model '{config.embedding_model}'..."
+            f"{model_metadata['provider']} model '{provider.model_name}'..."
         )
-        retriever = EmbeddingRetriever.build(articles=articles, provider=client)
+        retriever = EmbeddingRetriever.build(articles=articles, provider=provider)
         retriever.save_index(args.kb_dir, kb_version=manifest.kb_version)
     else:
         print(f"Loading cached embedding index from {args.kb_dir}...")
         retriever = EmbeddingRetriever.load_index(
             articles=articles,
             index_dir=args.kb_dir,
-            provider=client,
+            provider=provider,
             expected_kb_version=manifest.kb_version,
         )
 
@@ -65,7 +92,7 @@ def main() -> None:
         questions=questions,
         kb_version=manifest.kb_version,
         dataset_revision=manifest.dataset_revision,
-        model_metadata=config.safe_metadata(),
+        model_metadata=model_metadata,
         top_k=args.top_k,
     )
 

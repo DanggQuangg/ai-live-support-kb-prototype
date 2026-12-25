@@ -24,6 +24,12 @@ python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
+> **Nếu PowerShell chặn `Activate.ps1` (`PSSecurityException` / ExecutionPolicy):** Không cần kích hoạt `.venv`, gọi thẳng `.\.venv\Scripts\python.exe`:
+> ```powershell
+> .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+> ```
+> Các bước bên dưới chỉ cần thay `python` bằng `.\.venv\Scripts\python.exe`.
+
 ### Linux / macOS (bash/zsh)
 ```bash
 python3 -m venv .venv
@@ -36,7 +42,7 @@ pip install -r requirements.txt
 
 ## Bước 3: Tải WixQA và dựng lại bộ KB chuẩn (100 bài, 6 chủ đề + 20 câu hỏi)
 
-*(Bước này **không cần API key**, cần kết nối Internet để tải `Wix/WixQA` từ HuggingFace).*
+*(Bước này **không cần API key**, cần kết nối Internet để tải `Wix/WixQA` từ HuggingFace. Script tự động đặt `HF_HOME` và `HF_HUB_CACHE` về `.cache/huggingface` trong thư mục dự án để tránh lỗi `PermissionError: Access is denied` với `C:\Users\<user>\.cache` trên máy Windows bị giới hạn quyền.)*
 
 ### Windows (PowerShell)
 ```powershell
@@ -92,7 +98,7 @@ VLLM_EMBEDDING_MODEL=...
 
 ## Bước 6: Chạy đánh giá tìm kiếm Top-5 trên 20 câu hỏi WixQA (Tuần 1)
 
-*(Yêu cầu đã điền `.env` ở Bước 5).*
+*(Mặc định chạy cục bộ với model embedding **`BAAI/bge-small-en-v1.5`** qua `fastembed`, **không cần API key**. Nếu muốn dùng V-LLM đã cấu hình ở Bước 5, thêm cờ `--provider vllm`.)*
 
 ### Windows (PowerShell)
 ```powershell
