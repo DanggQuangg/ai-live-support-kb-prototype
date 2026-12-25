@@ -1,0 +1,1063 @@
+{
+  "run_timestamp_utc": "2026-12-25T09:09:20.711284+00:00",
+  "kb_version": "wixqa-kb-v1.0",
+  "dataset_revision": "d662dc42479c14e202eccd832f8c4b66a035c4cc",
+  "top_k": 5,
+  "model_metadata": {
+    "provider": "Local FastEmbed (ONNX CPU)",
+    "embedding_model": "BAAI/bge-small-en-v1.5",
+    "batch_size": 32
+  },
+  "total_questions": 20,
+  "hits_at_k": 19,
+  "hit_rate_at_k": 0.95,
+  "all_gold_found_count": 17,
+  "mrr_at_k": 0.8417,
+  "details": [
+    {
+      "question_id": "wixqa_exp_003",
+      "question": "I want to know if the Wix store function work for selling services instead of just physical goods",
+      "gold_article_ids": [
+        "a513a215c1798f329293330cb5f5e975a18978954b5ee27d84441e029f900d51",
+        "b9ba8c318ee75f49eaa89c1d5b8d461fa2b4c27167381b869aeb31027d7187f9"
+      ],
+      "hit_at_k": true,
+      "all_gold_found": true,
+      "first_gold_rank": 1,
+      "top_k_results": [
+        {
+          "rank": 1,
+          "article_id": "a513a215c1798f329293330cb5f5e975a18978954b5ee27d84441e029f900d51",
+          "title": "Wix Stores: About Wix Stores",
+          "topic": "Wix Stores",
+          "url": "https://support.wix.com/en/article/wix-stores-about-wix-stores",
+          "score": 0.826565
+        },
+        {
+          "rank": 2,
+          "article_id": "d4b165e253d0d196ea32738855fb28f953ef95359e1dacc7ce45b6171c525af9",
+          "title": "Wix Stores: Managing Your Orders from the Wix App",
+          "topic": "Wix Stores",
+          "url": "https://support.wix.com/en/article/wix-stores-managing-your-orders-from-the-wix-owner-app",
+          "score": 0.787087
+        },
+        {
+          "rank": 3,
+          "article_id": "93d5875467583fb38ea5fbb42570469941d1cad5e50e76c0537f4d290ce05d25",
+          "title": "Wix Payments: Ensuring Your Business is Ready for Sales",
+          "topic": "Wix Payments",
+          "url": "https://support.wix.com/en/article/wix-payments-ensuring-your-business-is-ready-for-sales",
+          "score": 0.773025
+        },
+        {
+          "rank": 4,
+          "article_id": "31fcbf898059ac0b1c54f157898e9f0120d468d55e6bfc969bf13326605f8d6e",
+          "title": "Wix Stores: Applying Sale Prices to Store Products",
+          "topic": "Wix Stores",
+          "url": "https://support.wix.com/en/article/wix-stores-applying-sale-prices-to-store-products",
+          "score": 0.765518
+        },
+        {
+          "rank": 5,
+          "article_id": "b9ba8c318ee75f49eaa89c1d5b8d461fa2b4c27167381b869aeb31027d7187f9",
+          "title": "Wix Bookings: About Wix Bookings",
+          "topic": "Wix Bookings",
+          "url": "https://support.wix.com/en/article/wix-bookings-about-wix-bookings",
+          "score": 0.765384
+        }
+      ]
+    },
+    {
+      "question_id": "wixqa_exp_015",
+      "question": "I need help managing the categories my booking services are in on my Wix website.",
+      "gold_article_ids": [
+        "9b71e0c1c1101d626c050e2209b382430c36eb91644c25dc9016802164ea769f",
+        "0edfb79224593e47a232c58687f04d0534cabe82e36a6af890f92830860b5b72"
+      ],
+      "hit_at_k": true,
+      "all_gold_found": false,
+      "first_gold_rank": 1,
+      "top_k_results": [
+        {
+          "rank": 1,
+          "article_id": "9b71e0c1c1101d626c050e2209b382430c36eb91644c25dc9016802164ea769f",
+          "title": "Wix Bookings: Managing Services and Categories",
+          "topic": "Wix Bookings",
+          "url": "https://support.wix.com/en/article/about-service-categories-in-wix-bookings",
+          "score": 0.875334
+        },
+        {
+          "rank": 2,
+          "article_id": "b9ba8c318ee75f49eaa89c1d5b8d461fa2b4c27167381b869aeb31027d7187f9",
+          "title": "Wix Bookings: About Wix Bookings",
+          "topic": "Wix Bookings",
+          "url": "https://support.wix.com/en/article/wix-bookings-about-wix-bookings",
+          "score": 0.814096
+        },
+        {
+          "rank": 3,
+          "article_id": "0527ab90346832b4db22058cdcafd9dc9b98a900428f3eaf7fd206a86aa8ddb2",
+          "title": "Wix Bookings: Adding and Customizing a Cart",
+          "topic": "Wix Bookings",
+          "url": "https://support.wix.com/en/article/wix-bookings-adding-a-cart-to-your-site",
+          "score": 0.78402
+        },
+        {
+          "rank": 4,
+          "article_id": "f0ebbea27644dbe63411f0b389cd66222d1487419730e57144237a102e3a22ed",
+          "title": "CMS: Displaying Your Wix Stores Categories on Any Page",
+          "topic": "CMS",
+          "url": "https://support.wix.com/en/article/cms-displaying-your-wix-stores-categories-on-any-page",
+          "score": 0.776013
+        },
+        {
+          "rank": 5,
+          "article_id": "2408b3cbd520f9ea9a46c285a1fc2bc3bac0f7cb368d300cdb7fc5d37c69198c",
+          "title": "Wix Bookings: Accessing the Details of a Class Session in the Wix App",
+          "topic": "Wix Bookings",
+          "url": "https://support.wix.com/en/article/wix-bookings-accessing-the-details-of-a-class-session-in-the-wix-owner-app",
+          "score": 0.774437
+        }
+      ]
+    },
+    {
+      "question_id": "wixqa_exp_016",
+      "question": "How do I block off time slots in a staff schedule for a single staff member.",
+      "gold_article_ids": [
+        "81815895cb357ab2acbf1da52c91beff481c88fe49d416c853b3fb88a4ae92ea"
+      ],
+      "hit_at_k": true,
+      "all_gold_found": true,
+      "first_gold_rank": 1,
+      "top_k_results": [
+        {
+          "rank": 1,
+          "article_id": "81815895cb357ab2acbf1da52c91beff481c88fe49d416c853b3fb88a4ae92ea",
+          "title": "Wix Bookings: Blocking Off Time in Your Calendar",
+          "topic": "Wix Bookings",
+          "url": "https://support.wix.com/en/article/wix-bookings-blocking-off-time-in-your-calendar",
+          "score": 0.808765
+        },
+        {
+          "rank": 2,
+          "article_id": "c5f127d6a699704b9f74647150321c4dc85c5381cc4913f0582e975f42d595f9",
+          "title": "Wix Bookings: Understanding Availability for Appointments",
+          "topic": "Wix Bookings",
+          "url": "https://support.wix.com/en/article/wix-bookings-troubleshooting-availability-for-appointments",
+          "score": 0.724937
+        },
+        {
+          "rank": 3,
+          "article_id": "a8a2c200fba069d4a86ee6456ae825fdf963dddd98d823d50d928f5f3fbda16c",
+          "title": "Wix Bookings: Managing Email Notifications You Receive",
+          "topic": "Wix Bookings",
+          "url": "https://support.wix.com/en/article/wix-bookings-managing-email-notifications-you-receive",
+          "score": 0.675468
+        },
+        {
+          "rank": 4,
+          "article_id": "2408b3cbd520f9ea9a46c285a1fc2bc3bac0f7cb368d300cdb7fc5d37c69198c",
+          "title": "Wix Bookings: Accessing the Details of a Class Session in the Wix App",
+          "topic": "Wix Bookings",
+          "url": "https://support.wix.com/en/article/wix-bookings-accessing-the-details-of-a-class-session-in-the-wix-owner-app",
+          "score": 0.650552
+        },
+        {
+          "rank": 5,
+          "article_id": "d7bd5a061622536dbb5839f2cd1b3e948ec75a96bc5096f0596c4a8efbf7722f",
+          "title": "Wix Bookings: About Syncing Personal Calendars with Wix Bookings",
+          "topic": "Wix Bookings",
+          "url": "https://support.wix.com/en/article/wix-bookings-about-syncing-personal-calendars-with-wix-bookings",
+          "score": 0.635586
+        }
+      ]
+    },
+    {
+      "question_id": "wixqa_exp_022",
+      "question": "I need to know how to change the order of my products.",
+      "gold_article_ids": [
+        "b254fcee6b0ae875da5b74071a0d306ab6eabd8ec17634d257638716fb529809"
+      ],
+      "hit_at_k": true,
+      "all_gold_found": true,
+      "first_gold_rank": 1,
+      "top_k_results": [
+        {
+          "rank": 1,
+          "article_id": "b254fcee6b0ae875da5b74071a0d306ab6eabd8ec17634d257638716fb529809",
+          "title": "Wix Stores: Changing the Order of Products in a Category",
+          "topic": "Wix Stores",
+          "url": "https://support.wix.com/en/article/wix-stores-changing-the-order-of-products-in-a-category",
+          "score": 0.81916
+        },
+        {
+          "rank": 2,
+          "article_id": "c71c2c71e9442d4007e45716aa6e8f4826f19a00e850c8b742bd10aa6090a1e5",
+          "title": "Wix Stores: Managing Inventory Using the Wix App",
+          "topic": "Wix Stores",
+          "url": "https://support.wix.com/en/article/wix-stores-managing-inventory-using-the-wix-app",
+          "score": 0.706358
+        },
+        {
+          "rank": 3,
+          "article_id": "9b71e0c1c1101d626c050e2209b382430c36eb91644c25dc9016802164ea769f",
+          "title": "Wix Bookings: Managing Services and Categories",
+          "topic": "Wix Bookings",
+          "url": "https://support.wix.com/en/article/about-service-categories-in-wix-bookings",
+          "score": 0.69883
+        },
+        {
+          "rank": 4,
+          "article_id": "d4b165e253d0d196ea32738855fb28f953ef95359e1dacc7ce45b6171c525af9",
+          "title": "Wix Stores: Managing Your Orders from the Wix App",
+          "topic": "Wix Stores",
+          "url": "https://support.wix.com/en/article/wix-stores-managing-your-orders-from-the-wix-owner-app",
+          "score": 0.69411
+        },
+        {
+          "rank": 5,
+          "article_id": "0edfb79224593e47a232c58687f04d0534cabe82e36a6af890f92830860b5b72",
+          "title": "Wix Stores: Creating and Managing Categories Using the Wix App",
+          "topic": "Wix Stores",
+          "url": "https://support.wix.com/en/article/wix-stores-creating-and-managing-categories-using-the-wix-owner-app",
+          "score": 0.693029
+        }
+      ]
+    },
+    {
+      "question_id": "wixqa_exp_027",
+      "question": "Hoe can I restore the selection of projects for my Wix collection?",
+      "gold_article_ids": [
+        "13ae20110f373b7614a4594a0b47cd190eaecba13c74138551ee24f682b43f08",
+        "0d6bacf2646098a55162336b12fc8eeb56c6618febc7ad94a9c7d5d9bb71ba3f"
+      ],
+      "hit_at_k": true,
+      "all_gold_found": true,
+      "first_gold_rank": 1,
+      "top_k_results": [
+        {
+          "rank": 1,
+          "article_id": "0d6bacf2646098a55162336b12fc8eeb56c6618febc7ad94a9c7d5d9bb71ba3f",
+          "title": "CMS: Restoring a Deleted Collection",
+          "topic": "CMS",
+          "url": "https://support.wix.com/en/article/cms-formerly-content-manager-restoring-a-deleted-collection",
+          "score": 0.814035
+        },
+        {
+          "rank": 2,
+          "article_id": "13ae20110f373b7614a4594a0b47cd190eaecba13c74138551ee24f682b43f08",
+          "title": "CMS: Restoring Collections with Backups",
+          "topic": "CMS",
+          "url": "https://support.wix.com/en/article/cms-formerly-content-manager-backing-up-your-collections",
+          "score": 0.748059
+        },
+        {
+          "rank": 3,
+          "article_id": "f0ebbea27644dbe63411f0b389cd66222d1487419730e57144237a102e3a22ed",
+          "title": "CMS: Displaying Your Wix Stores Categories on Any Page",
+          "topic": "CMS",
+          "url": "https://support.wix.com/en/article/cms-displaying-your-wix-stores-categories-on-any-page",
+          "score": 0.681085
+        },
+        {
+          "rank": 4,
+          "article_id": "0edfb79224593e47a232c58687f04d0534cabe82e36a6af890f92830860b5b72",
+          "title": "Wix Stores: Creating and Managing Categories Using the Wix App",
+          "topic": "Wix Stores",
+          "url": "https://support.wix.com/en/article/wix-stores-creating-and-managing-categories-using-the-wix-owner-app",
+          "score": 0.677541
+        },
+        {
+          "rank": 5,
+          "article_id": "b254fcee6b0ae875da5b74071a0d306ab6eabd8ec17634d257638716fb529809",
+          "title": "Wix Stores: Changing the Order of Products in a Category",
+          "topic": "Wix Stores",
+          "url": "https://support.wix.com/en/article/wix-stores-changing-the-order-of-products-in-a-category",
+          "score": 0.674358
+        }
+      ]
+    },
+    {
+      "question_id": "wixqa_exp_034",
+      "question": "How can I add a personalized name to my automated emails? I was advised to use dynamic values for this.",
+      "gold_article_ids": [
+        "2b832f8ff9989b6dede601a3c6452990cb582aed046dabac16fbc38d73e65ffd"
+      ],
+      "hit_at_k": true,
+      "all_gold_found": true,
+      "first_gold_rank": 1,
+      "top_k_results": [
+        {
+          "rank": 1,
+          "article_id": "2b832f8ff9989b6dede601a3c6452990cb582aed046dabac16fbc38d73e65ffd",
+          "title": "Email Marketing: Using Personalized Content in Your Campaigns",
+          "topic": "Email Marketing",
+          "url": "https://support.wix.com/en/article/email-marketing-personalizing-your-campaigns-with-dynamic-values",
+          "score": 0.818566
+        },
+        {
+          "rank": 2,
+          "article_id": "032fbb0b93207dade7b08ac7138d810e67a2b3bc17f6f7b63891647de126627b",
+          "title": "Email Marketing: Managing Your Sender Details",
+          "topic": "Email Marketing",
+          "url": "https://support.wix.com/en/article/email-marketing-changing-the-sender-details-of-your-campaigns",
+          "score": 0.724487
+        },
+        {
+          "rank": 3,
+          "article_id": "5ffac2b71ea454640d6b2ff424935c68ca726a8d32036290d1c9f1a80d22667c",
+          "title": "Email Marketing: Adding Elements to Your Campaign",
+          "topic": "Email Marketing",
+          "url": "https://support.wix.com/en/article/adding-elements-to-your-email-campaign",
+          "score": 0.701603
+        },
+        {
+          "rank": 4,
+          "article_id": "1403e3db0171995eea2a0db5b92dd93976f60c48784dbe752b45b337a386adf5",
+          "title": "Email Marketing: Creating a Campaign from Start to Finish",
+          "topic": "Email Marketing",
+          "url": "https://support.wix.com/en/article/email-marketing-creating-and-sending-a-campaign-from-start-to-finish",
+          "score": 0.696676
+        },
+        {
+          "rank": 5,
+          "article_id": "8680e27e09753674a11d86a0d804d6a2026e89fb87f5d53f716f4c833f21812f",
+          "title": "Email Marketing: Customizing the Footer of Your Campaign",
+          "topic": "Email Marketing",
+          "url": "https://support.wix.com/en/article/email-marketing-customizing-the-footer-of-your-campaign",
+          "score": 0.696295
+        }
+      ]
+    },
+    {
+      "question_id": "wixqa_exp_043",
+      "question": "I want to know how to add or mark a certain item as low in stock in my Wix shoe store.",
+      "gold_article_ids": [
+        "c71c2c71e9442d4007e45716aa6e8f4826f19a00e850c8b742bd10aa6090a1e5"
+      ],
+      "hit_at_k": true,
+      "all_gold_found": true,
+      "first_gold_rank": 1,
+      "top_k_results": [
+        {
+          "rank": 1,
+          "article_id": "c71c2c71e9442d4007e45716aa6e8f4826f19a00e850c8b742bd10aa6090a1e5",
+          "title": "Wix Stores: Managing Inventory Using the Wix App",
+          "topic": "Wix Stores",
+          "url": "https://support.wix.com/en/article/wix-stores-managing-inventory-using-the-wix-app",
+          "score": 0.793852
+        },
+        {
+          "rank": 2,
+          "article_id": "d4b165e253d0d196ea32738855fb28f953ef95359e1dacc7ce45b6171c525af9",
+          "title": "Wix Stores: Managing Your Orders from the Wix App",
+          "topic": "Wix Stores",
+          "url": "https://support.wix.com/en/article/wix-stores-managing-your-orders-from-the-wix-owner-app",
+          "score": 0.781646
+        },
+        {
+          "rank": 3,
+          "article_id": "31fcbf898059ac0b1c54f157898e9f0120d468d55e6bfc969bf13326605f8d6e",
+          "title": "Wix Stores: Applying Sale Prices to Store Products",
+          "topic": "Wix Stores",
+          "url": "https://support.wix.com/en/article/wix-stores-applying-sale-prices-to-store-products",
+          "score": 0.771603
+        },
+        {
+          "rank": 4,
+          "article_id": "a513a215c1798f329293330cb5f5e975a18978954b5ee27d84441e029f900d51",
+          "title": "Wix Stores: About Wix Stores",
+          "topic": "Wix Stores",
+          "url": "https://support.wix.com/en/article/wix-stores-about-wix-stores",
+          "score": 0.768743
+        },
+        {
+          "rank": 5,
+          "article_id": "f0ebbea27644dbe63411f0b389cd66222d1487419730e57144237a102e3a22ed",
+          "title": "CMS: Displaying Your Wix Stores Categories on Any Page",
+          "topic": "CMS",
+          "url": "https://support.wix.com/en/article/cms-displaying-your-wix-stores-categories-on-any-page",
+          "score": 0.751273
+        }
+      ]
+    },
+    {
+      "question_id": "wixqa_exp_047",
+      "question": "I need help processing a refund for a recurring payment made by one of my customers through Wix Payments.",
+      "gold_article_ids": [
+        "8cb92704d3a87aa92be4860f006c3f7a959143b5f8cf4f962940508288b0dc04"
+      ],
+      "hit_at_k": true,
+      "all_gold_found": true,
+      "first_gold_rank": 1,
+      "top_k_results": [
+        {
+          "rank": 1,
+          "article_id": "8cb92704d3a87aa92be4860f006c3f7a959143b5f8cf4f962940508288b0dc04",
+          "title": "Wix Payments: Refunding Customers",
+          "topic": "Wix Payments",
+          "url": "https://support.wix.com/en/article/refunding-customers-in-wix-payments",
+          "score": 0.848318
+        },
+        {
+          "rank": 2,
+          "article_id": "c3b01aac19482333e8bdf863ae9823bcfe209ab1974176591579f3d086862e56",
+          "title": "Wix Payments: About Suspicious Payments",
+          "topic": "Wix Payments",
+          "url": "https://support.wix.com/en/article/about-suspicious-payments",
+          "score": 0.803581
+        },
+        {
+          "rank": 3,
+          "article_id": "e32f767e1700c1f2f2c0fa7ee257fc2a9042e6900978ab02725d7035560084a4",
+          "title": "Wix Payments: About Chargeback Fees",
+          "topic": "Wix Payments",
+          "url": "https://support.wix.com/en/article/wix-payments-about-chargeback-fees",
+          "score": 0.801626
+        },
+        {
+          "rank": 4,
+          "article_id": "2d70240cb2732aac705b9a677ff29530c3ff5584e077eeffb2b58648dc50135b",
+          "title": "Wix Payments: Understanding Your Payments Table",
+          "topic": "Wix Payments",
+          "url": "https://support.wix.com/en/article/understanding-your-wix-payments-transaction-table",
+          "score": 0.772592
+        },
+        {
+          "rank": 5,
+          "article_id": "915e104cf06308c1a02b2ad8c0c5e85f5ca29318b7975feeafbe3717960bdd7d",
+          "title": "Wix Payments: Understanding Your Monthly Fees Invoice",
+          "topic": "Wix Payments",
+          "url": "https://support.wix.com/en/article/understanding-your-monthly-invoice-for-processing-fees",
+          "score": 0.768551
+        }
+      ]
+    },
+    {
+      "question_id": "wixqa_exp_079",
+      "question": "Im having trouble with the verification process for my Wix Payments account. Specifically, my documents arent being accepted.",
+      "gold_article_ids": [
+        "c8783e7cee11b09c015c396cebcd60a7c1c93a4be6d73383d41d11369527cde3"
+      ],
+      "hit_at_k": true,
+      "all_gold_found": true,
+      "first_gold_rank": 2,
+      "top_k_results": [
+        {
+          "rank": 1,
+          "article_id": "3b3edb8700d3099ded98be8cb0c41785b964f5fc4c21db11cd1c6f96250b8f51",
+          "title": "Wix Payments: Updating Your Account Settings",
+          "topic": "Wix Payments",
+          "url": "https://support.wix.com/en/article/updating-your-wix-payments-account-settings",
+          "score": 0.787085
+        },
+        {
+          "rank": 2,
+          "article_id": "c8783e7cee11b09c015c396cebcd60a7c1c93a4be6d73383d41d11369527cde3",
+          "title": "Wix Payments: Guidelines for Uploading Documentation",
+          "topic": "Wix Payments",
+          "url": "https://support.wix.com/en/article/guidelines-for-uploading-documentation-for-wix-payments",
+          "score": 0.781107
+        },
+        {
+          "rank": 3,
+          "article_id": "b6c9353c04f2a5e3907ffad8c44109b18c32fbce3efd1a25a7ad0ea9897cb5e1",
+          "title": "Wix Payments: Understanding the Status of Your Account",
+          "topic": "Wix Payments",
+          "url": "https://support.wix.com/en/article/understanding-the-status-of-your-wix-payments-account",
+          "score": 0.780372
+        },
+        {
+          "rank": 4,
+          "article_id": "1e005944c8016743b9f6f29dba35bc71041b257e3b4dce7b6a01c51da5b7048f",
+          "title": "Wix Payments: Troubleshooting Site Access Issues",
+          "topic": "Wix Payments",
+          "url": "https://support.wix.com/en/article/wix-payments-troubleshooting-site-access-issues",
+          "score": 0.779919
+        },
+        {
+          "rank": 5,
+          "article_id": "c3b01aac19482333e8bdf863ae9823bcfe209ab1974176591579f3d086862e56",
+          "title": "Wix Payments: About Suspicious Payments",
+          "topic": "Wix Payments",
+          "url": "https://support.wix.com/en/article/about-suspicious-payments",
+          "score": 0.737813
+        }
+      ]
+    },
+    {
+      "question_id": "wixqa_exp_080",
+      "question": "What are the collection limits in Wix Store?",
+      "gold_article_ids": [
+        "80f713366c2599da0c718797a8174799885289c8c050fccccb21442a90f0c03a"
+      ],
+      "hit_at_k": true,
+      "all_gold_found": true,
+      "first_gold_rank": 1,
+      "top_k_results": [
+        {
+          "rank": 1,
+          "article_id": "80f713366c2599da0c718797a8174799885289c8c050fccccb21442a90f0c03a",
+          "title": "Wix Stores: Limits & Recommended Guidelines",
+          "topic": "Wix Stores",
+          "url": "https://support.wix.com/en/article/wix-stores-limits-recommended-guidelines",
+          "score": 0.84984
+        },
+        {
+          "rank": 2,
+          "article_id": "a513a215c1798f329293330cb5f5e975a18978954b5ee27d84441e029f900d51",
+          "title": "Wix Stores: About Wix Stores",
+          "topic": "Wix Stores",
+          "url": "https://support.wix.com/en/article/wix-stores-about-wix-stores",
+          "score": 0.745682
+        },
+        {
+          "rank": 3,
+          "article_id": "f0ebbea27644dbe63411f0b389cd66222d1487419730e57144237a102e3a22ed",
+          "title": "CMS: Displaying Your Wix Stores Categories on Any Page",
+          "topic": "CMS",
+          "url": "https://support.wix.com/en/article/cms-displaying-your-wix-stores-categories-on-any-page",
+          "score": 0.737859
+        },
+        {
+          "rank": 4,
+          "article_id": "c71c2c71e9442d4007e45716aa6e8f4826f19a00e850c8b742bd10aa6090a1e5",
+          "title": "Wix Stores: Managing Inventory Using the Wix App",
+          "topic": "Wix Stores",
+          "url": "https://support.wix.com/en/article/wix-stores-managing-inventory-using-the-wix-app",
+          "score": 0.731321
+        },
+        {
+          "rank": 5,
+          "article_id": "d4b165e253d0d196ea32738855fb28f953ef95359e1dacc7ce45b6171c525af9",
+          "title": "Wix Stores: Managing Your Orders from the Wix App",
+          "topic": "Wix Stores",
+          "url": "https://support.wix.com/en/article/wix-stores-managing-your-orders-from-the-wix-owner-app",
+          "score": 0.725266
+        }
+      ]
+    },
+    {
+      "question_id": "wixqa_exp_082",
+      "question": "What is the pricing for email marketing on Wix?",
+      "gold_article_ids": [
+        "de6e96935f0b3321cf29416ec164482247b5035f1d2e12b36e203be8126ca8b8",
+        "1403e3db0171995eea2a0db5b92dd93976f60c48784dbe752b45b337a386adf5"
+      ],
+      "hit_at_k": false,
+      "all_gold_found": false,
+      "first_gold_rank": null,
+      "top_k_results": [
+        {
+          "rank": 1,
+          "article_id": "ae3c99c14e9630bb708b1ee1dbabd899e50fd729d0234ace7d7e0c56e513b8bf",
+          "title": "Email Marketing: Using Wix Email Marketing for Free",
+          "topic": "Email Marketing",
+          "url": "https://support.wix.com/en/article/email-marketing-using-wix-email-marketing-for-free",
+          "score": 0.80601
+        },
+        {
+          "rank": 2,
+          "article_id": "0e97f5f10257ccaf1227f07ec5bf799810905a46f8ce87e2ebca97cdd9ae1ebf",
+          "title": "Wix Stores: Creating and Sending an Email Marketing Campaign",
+          "topic": "Wix Stores",
+          "url": "https://support.wix.com/en/article/wix-stores-creating-and-sending-an-email-marketing-campaign",
+          "score": 0.797014
+        },
+        {
+          "rank": 3,
+          "article_id": "352943a1ba104aa2e2985607b96f3aa09a7eb187c4a7b07b7325025c23a4aab8",
+          "title": "Email Marketing: Understanding Your Monthly Balance",
+          "topic": "Email Marketing",
+          "url": "https://support.wix.com/en/article/email-marketing-understanding-your-monthly-balance",
+          "score": 0.773263
+        },
+        {
+          "rank": 4,
+          "article_id": "7f55a27787493e5d8aafcd98f4ad44199f86ec50974c535e9e4b62eda23376d3",
+          "title": "Email Marketing: Terms of Use",
+          "topic": "Email Marketing",
+          "url": "https://support.wix.com/en/article/email-marketing-terms-of-use",
+          "score": 0.765235
+        },
+        {
+          "rank": 5,
+          "article_id": "553d39c3f00bf311de5e4a47fd240c5fb0e7505211041623969c59286fbb989a",
+          "title": "Email Marketing: Sending Campaigns from Free Public Domains",
+          "topic": "Email Marketing",
+          "url": "https://support.wix.com/en/article/email-marketing-sending-campaigns-from-free-public-domains",
+          "score": 0.754248
+        }
+      ]
+    },
+    {
+      "question_id": "wixqa_exp_087",
+      "question": "I would like to know how to customize the content in automated emails for Wix Bookings (confirmation, cancellation and reminders for users)",
+      "gold_article_ids": [
+        "9b19fff16487d6d81f188358b3be7959490e4d7291d43c35a71c5bb8b86814bc",
+        "5ffac2b71ea454640d6b2ff424935c68ca726a8d32036290d1c9f1a80d22667c"
+      ],
+      "hit_at_k": true,
+      "all_gold_found": false,
+      "first_gold_rank": 1,
+      "top_k_results": [
+        {
+          "rank": 1,
+          "article_id": "9b19fff16487d6d81f188358b3be7959490e4d7291d43c35a71c5bb8b86814bc",
+          "title": "Wix Bookings: Managing Your Outbound Client Emails",
+          "topic": "Wix Bookings",
+          "url": "https://support.wix.com/en/article/wix-bookings-managing-your-outbound-client-emails",
+          "score": 0.86137
+        },
+        {
+          "rank": 2,
+          "article_id": "a8a2c200fba069d4a86ee6456ae825fdf963dddd98d823d50d928f5f3fbda16c",
+          "title": "Wix Bookings: Managing Email Notifications You Receive",
+          "topic": "Wix Bookings",
+          "url": "https://support.wix.com/en/article/wix-bookings-managing-email-notifications-you-receive",
+          "score": 0.811196
+        },
+        {
+          "rank": 3,
+          "article_id": "0527ab90346832b4db22058cdcafd9dc9b98a900428f3eaf7fd206a86aa8ddb2",
+          "title": "Wix Bookings: Adding and Customizing a Cart",
+          "topic": "Wix Bookings",
+          "url": "https://support.wix.com/en/article/wix-bookings-adding-a-cart-to-your-site",
+          "score": 0.782103
+        },
+        {
+          "rank": 4,
+          "article_id": "b9ba8c318ee75f49eaa89c1d5b8d461fa2b4c27167381b869aeb31027d7187f9",
+          "title": "Wix Bookings: About Wix Bookings",
+          "topic": "Wix Bookings",
+          "url": "https://support.wix.com/en/article/wix-bookings-about-wix-bookings",
+          "score": 0.770495
+        },
+        {
+          "rank": 5,
+          "article_id": "1403e3db0171995eea2a0db5b92dd93976f60c48784dbe752b45b337a386adf5",
+          "title": "Email Marketing: Creating a Campaign from Start to Finish",
+          "topic": "Email Marketing",
+          "url": "https://support.wix.com/en/article/email-marketing-creating-and-sending-a-campaign-from-start-to-finish",
+          "score": 0.764448
+        }
+      ]
+    },
+    {
+      "question_id": "wixqa_exp_108",
+      "question": "My Wix Payments account verification documents have been denied, specifically the company details.",
+      "gold_article_ids": [
+        "c8783e7cee11b09c015c396cebcd60a7c1c93a4be6d73383d41d11369527cde3"
+      ],
+      "hit_at_k": true,
+      "all_gold_found": true,
+      "first_gold_rank": 3,
+      "top_k_results": [
+        {
+          "rank": 1,
+          "article_id": "3b3edb8700d3099ded98be8cb0c41785b964f5fc4c21db11cd1c6f96250b8f51",
+          "title": "Wix Payments: Updating Your Account Settings",
+          "topic": "Wix Payments",
+          "url": "https://support.wix.com/en/article/updating-your-wix-payments-account-settings",
+          "score": 0.751523
+        },
+        {
+          "rank": 2,
+          "article_id": "1e005944c8016743b9f6f29dba35bc71041b257e3b4dce7b6a01c51da5b7048f",
+          "title": "Wix Payments: Troubleshooting Site Access Issues",
+          "topic": "Wix Payments",
+          "url": "https://support.wix.com/en/article/wix-payments-troubleshooting-site-access-issues",
+          "score": 0.744499
+        },
+        {
+          "rank": 3,
+          "article_id": "c8783e7cee11b09c015c396cebcd60a7c1c93a4be6d73383d41d11369527cde3",
+          "title": "Wix Payments: Guidelines for Uploading Documentation",
+          "topic": "Wix Payments",
+          "url": "https://support.wix.com/en/article/guidelines-for-uploading-documentation-for-wix-payments",
+          "score": 0.735241
+        },
+        {
+          "rank": 4,
+          "article_id": "b6c9353c04f2a5e3907ffad8c44109b18c32fbce3efd1a25a7ad0ea9897cb5e1",
+          "title": "Wix Payments: Understanding the Status of Your Account",
+          "topic": "Wix Payments",
+          "url": "https://support.wix.com/en/article/understanding-the-status-of-your-wix-payments-account",
+          "score": 0.728812
+        },
+        {
+          "rank": 5,
+          "article_id": "93d5875467583fb38ea5fbb42570469941d1cad5e50e76c0537f4d290ce05d25",
+          "title": "Wix Payments: Ensuring Your Business is Ready for Sales",
+          "topic": "Wix Payments",
+          "url": "https://support.wix.com/en/article/wix-payments-ensuring-your-business-is-ready-for-sales",
+          "score": 0.72639
+        }
+      ]
+    },
+    {
+      "question_id": "wixqa_exp_113",
+      "question": "I would like to know how to sell products on my site",
+      "gold_article_ids": [
+        "a513a215c1798f329293330cb5f5e975a18978954b5ee27d84441e029f900d51"
+      ],
+      "hit_at_k": true,
+      "all_gold_found": true,
+      "first_gold_rank": 1,
+      "top_k_results": [
+        {
+          "rank": 1,
+          "article_id": "a513a215c1798f329293330cb5f5e975a18978954b5ee27d84441e029f900d51",
+          "title": "Wix Stores: About Wix Stores",
+          "topic": "Wix Stores",
+          "url": "https://support.wix.com/en/article/wix-stores-about-wix-stores",
+          "score": 0.744945
+        },
+        {
+          "rank": 2,
+          "article_id": "5a2bd6bdeabb6c0741113a9d61f9412665d671f0363a3c9c9ccf3da69416a3f4",
+          "title": "Wix Stores: Creating a Digital Product",
+          "topic": "Wix Stores",
+          "url": "https://support.wix.com/en/article/wix-stores-creating-a-digital-product",
+          "score": 0.72545
+        },
+        {
+          "rank": 3,
+          "article_id": "31fcbf898059ac0b1c54f157898e9f0120d468d55e6bfc969bf13326605f8d6e",
+          "title": "Wix Stores: Applying Sale Prices to Store Products",
+          "topic": "Wix Stores",
+          "url": "https://support.wix.com/en/article/wix-stores-applying-sale-prices-to-store-products",
+          "score": 0.700846
+        },
+        {
+          "rank": 4,
+          "article_id": "93d5875467583fb38ea5fbb42570469941d1cad5e50e76c0537f4d290ce05d25",
+          "title": "Wix Payments: Ensuring Your Business is Ready for Sales",
+          "topic": "Wix Payments",
+          "url": "https://support.wix.com/en/article/wix-payments-ensuring-your-business-is-ready-for-sales",
+          "score": 0.700312
+        },
+        {
+          "rank": 5,
+          "article_id": "d4b165e253d0d196ea32738855fb28f953ef95359e1dacc7ce45b6171c525af9",
+          "title": "Wix Stores: Managing Your Orders from the Wix App",
+          "topic": "Wix Stores",
+          "url": "https://support.wix.com/en/article/wix-stores-managing-your-orders-from-the-wix-owner-app",
+          "score": 0.700134
+        }
+      ]
+    },
+    {
+      "question_id": "wixqa_exp_114",
+      "question": "User is inquiring about adding more menu titles to show in the header on their website.",
+      "gold_article_ids": [
+        "df9f74cf9a89d202a31987b14b341e2568b71e795d65c737c3cc7c8b1f19061a"
+      ],
+      "hit_at_k": true,
+      "all_gold_found": true,
+      "first_gold_rank": 2,
+      "top_k_results": [
+        {
+          "rank": 1,
+          "article_id": "62102ef2a0bbd05369786885a13551d01ff5844a107cdc2e4ab264b9fec75310",
+          "title": "Wix Editor: Managing and Customizing In-Page Menus",
+          "topic": "Wix Editor",
+          "url": "https://support.wix.com/en/article/wix-editor-managing-and-customizing-in-page-menus",
+          "score": 0.712619
+        },
+        {
+          "rank": 2,
+          "article_id": "df9f74cf9a89d202a31987b14b341e2568b71e795d65c737c3cc7c8b1f19061a",
+          "title": "Wix Editor: Adding and Setting Up Advanced Menus",
+          "topic": "Wix Editor",
+          "url": "https://support.wix.com/en/article/wix-editor-adding-and-setting-up-advanced-menus",
+          "score": 0.7117
+        },
+        {
+          "rank": 3,
+          "article_id": "e6eb34e8361f6d09e1a19b1431ac49e6c709240dba2338d4eddcac7d9fef2239",
+          "title": "CMS: Adding and Setting Up a Pagination Bar",
+          "topic": "CMS",
+          "url": "https://support.wix.com/en/article/cms-adding-and-setting-up-a-pagination-bar",
+          "score": 0.700376
+        },
+        {
+          "rank": 4,
+          "article_id": "1f8e76786f73a8eb0f25e4dfc998b53f210a9c427ab20ec1faafca340d206db3",
+          "title": "Wix Editor: Adding and Setting Up Breadcrumbs",
+          "topic": "Wix Editor",
+          "url": "https://support.wix.com/en/article/wix-editor-adding-and-setting-up-breadcrumbs",
+          "score": 0.691549
+        },
+        {
+          "rank": 5,
+          "article_id": "5ffac2b71ea454640d6b2ff424935c68ca726a8d32036290d1c9f1a80d22667c",
+          "title": "Email Marketing: Adding Elements to Your Campaign",
+          "topic": "Email Marketing",
+          "url": "https://support.wix.com/en/article/adding-elements-to-your-email-campaign",
+          "score": 0.687047
+        }
+      ]
+    },
+    {
+      "question_id": "wixqa_exp_117",
+      "question": "I am experiencing issues with fonts not displaying correctly on the mobile version of my website. The fonts I am using are default fonts provided by Wix.",
+      "gold_article_ids": [
+        "6d5d61b21e2981893d50b1c101694cddc3c88c93e4f2b14b02143c0f19038687"
+      ],
+      "hit_at_k": true,
+      "all_gold_found": true,
+      "first_gold_rank": 1,
+      "top_k_results": [
+        {
+          "rank": 1,
+          "article_id": "6d5d61b21e2981893d50b1c101694cddc3c88c93e4f2b14b02143c0f19038687",
+          "title": "Wix Editor: Troubleshooting Font Issues on Your Mobile Site",
+          "topic": "Wix Editor",
+          "url": "https://support.wix.com/en/article/wix-editor-troubleshooting-font-issues-on-your-mobile-site",
+          "score": 0.9084
+        },
+        {
+          "rank": 2,
+          "article_id": "cffc9fa8c90530a74310232857a356d1bcb7471ced118fcfa04f338aeb9a09cf",
+          "title": "Email Marketing: Limited Font Options in Campaigns",
+          "topic": "Email Marketing",
+          "url": "https://support.wix.com/en/article/email-marketing-limited-font-options-in-campaigns",
+          "score": 0.744444
+        },
+        {
+          "rank": 3,
+          "article_id": "5e1da25df3d61123e8cd8eb1e01d997cb6b380d2b9522a8020d8d53dbfa82287",
+          "title": "Wix Editor: Slideshow Gallery Flashing on Mobile Site",
+          "topic": "Wix Editor",
+          "url": "https://support.wix.com/en/article/wix-editor-slideshow-gallery-flashing-on-mobile-site",
+          "score": 0.692804
+        },
+        {
+          "rank": 4,
+          "article_id": "c894f2baff2b74455f0ff25686683a0ef6eeb10904d35ff3f6bc28cec27dbd7e",
+          "title": "Wix Editor: Customizing the Back to Top Button on Your Mobile Site",
+          "topic": "Wix Editor",
+          "url": "https://support.wix.com/en/article/wix-editor-customizing-the-back-to-top-button-on-your-mobile-site",
+          "score": 0.68427
+        },
+        {
+          "rank": 5,
+          "article_id": "62102ef2a0bbd05369786885a13551d01ff5844a107cdc2e4ab264b9fec75310",
+          "title": "Wix Editor: Managing and Customizing In-Page Menus",
+          "topic": "Wix Editor",
+          "url": "https://support.wix.com/en/article/wix-editor-managing-and-customizing-in-page-menus",
+          "score": 0.683585
+        }
+      ]
+    },
+    {
+      "question_id": "wixqa_exp_153",
+      "question": "I want to use pre-set Wix website designs.",
+      "gold_article_ids": [
+        "da2dea4c3119a1a60712c89c0a28e6364574434e36bf8a40621a5f4af08da9a8"
+      ],
+      "hit_at_k": true,
+      "all_gold_found": true,
+      "first_gold_rank": 1,
+      "top_k_results": [
+        {
+          "rank": 1,
+          "article_id": "da2dea4c3119a1a60712c89c0a28e6364574434e36bf8a40621a5f4af08da9a8",
+          "title": "Wix Editor: Getting a New Template for Your Site",
+          "topic": "Wix Editor",
+          "url": "https://support.wix.com/en/article/wix-editor-getting-a-new-template-for-your-site",
+          "score": 0.756762
+        },
+        {
+          "rank": 2,
+          "article_id": "f9cf92b16b6d02aa90ad11d717bbd3f75ff35b0fd1b9f8043f751413ff06a7ef",
+          "title": "Wix Editor: Customizing Your Sections",
+          "topic": "Wix Editor",
+          "url": "https://support.wix.com/en/article/wix-editor-customizing-your-sections",
+          "score": 0.748837
+        },
+        {
+          "rank": 3,
+          "article_id": "a513a215c1798f329293330cb5f5e975a18978954b5ee27d84441e029f900d51",
+          "title": "Wix Stores: About Wix Stores",
+          "topic": "Wix Stores",
+          "url": "https://support.wix.com/en/article/wix-stores-about-wix-stores",
+          "score": 0.739349
+        },
+        {
+          "rank": 4,
+          "article_id": "0527ab90346832b4db22058cdcafd9dc9b98a900428f3eaf7fd206a86aa8ddb2",
+          "title": "Wix Bookings: Adding and Customizing a Cart",
+          "topic": "Wix Bookings",
+          "url": "https://support.wix.com/en/article/wix-bookings-adding-a-cart-to-your-site",
+          "score": 0.739026
+        },
+        {
+          "rank": 5,
+          "article_id": "62102ef2a0bbd05369786885a13551d01ff5844a107cdc2e4ab264b9fec75310",
+          "title": "Wix Editor: Managing and Customizing In-Page Menus",
+          "topic": "Wix Editor",
+          "url": "https://support.wix.com/en/article/wix-editor-managing-and-customizing-in-page-menus",
+          "score": 0.734561
+        }
+      ]
+    },
+    {
+      "question_id": "wixqa_exp_179",
+      "question": "I need to know how to prevent an item in my CMS collection from being published to my website before its completed while using the Wix Editor.",
+      "gold_article_ids": [
+        "32b870b67f3290a2bc22e736b2e2e84c3e5837be7ee447d88bd4efb73d4e8b00"
+      ],
+      "hit_at_k": true,
+      "all_gold_found": true,
+      "first_gold_rank": 1,
+      "top_k_results": [
+        {
+          "rank": 1,
+          "article_id": "32b870b67f3290a2bc22e736b2e2e84c3e5837be7ee447d88bd4efb73d4e8b00",
+          "title": "CMS: Controlling Live Site Item Visibility from Your Collection",
+          "topic": "CMS",
+          "url": "https://support.wix.com/en/article/cms-controlling-live-site-item-visibility-from-your-collection",
+          "score": 0.773163
+        },
+        {
+          "rank": 2,
+          "article_id": "836d90df57667b7d9d93d514b7dd404e99ceeda54e6552603bc10bdd6d162f9a",
+          "title": "CMS: Changing Your Dynamic Page Dataset Settings",
+          "topic": "CMS",
+          "url": "https://support.wix.com/en/article/cms-changing-your-dynamic-page-dataset-settings",
+          "score": 0.743578
+        },
+        {
+          "rank": 3,
+          "article_id": "0d6bacf2646098a55162336b12fc8eeb56c6618febc7ad94a9c7d5d9bb71ba3f",
+          "title": "CMS: Restoring a Deleted Collection",
+          "topic": "CMS",
+          "url": "https://support.wix.com/en/article/cms-formerly-content-manager-restoring-a-deleted-collection",
+          "score": 0.735942
+        },
+        {
+          "rank": 4,
+          "article_id": "f0ebbea27644dbe63411f0b389cd66222d1487419730e57144237a102e3a22ed",
+          "title": "CMS: Displaying Your Wix Stores Categories on Any Page",
+          "topic": "CMS",
+          "url": "https://support.wix.com/en/article/cms-displaying-your-wix-stores-categories-on-any-page",
+          "score": 0.735565
+        },
+        {
+          "rank": 5,
+          "article_id": "79dc16843d8a0dfd5b12f8e260801c1f27e02c813cff37b75e04f023b01cee8c",
+          "title": "CMS: Adding and Setting Up a Dynamic Item Page",
+          "topic": "CMS",
+          "url": "https://support.wix.com/en/article/cms-setting-up-a-dynamic-item-page",
+          "score": 0.722488
+        }
+      ]
+    },
+    {
+      "question_id": "wixqa_exp_182",
+      "question": "How users can check my calendar on the website?",
+      "gold_article_ids": [
+        "bdcb95cf95836b146655fa214e21f1efbed7d11994679cba47d3b93230107c37"
+      ],
+      "hit_at_k": true,
+      "all_gold_found": true,
+      "first_gold_rank": 2,
+      "top_k_results": [
+        {
+          "rank": 1,
+          "article_id": "d7bd5a061622536dbb5839f2cd1b3e948ec75a96bc5096f0596c4a8efbf7722f",
+          "title": "Wix Bookings: About Syncing Personal Calendars with Wix Bookings",
+          "topic": "Wix Bookings",
+          "url": "https://support.wix.com/en/article/wix-bookings-about-syncing-personal-calendars-with-wix-bookings",
+          "score": 0.715187
+        },
+        {
+          "rank": 2,
+          "article_id": "bdcb95cf95836b146655fa214e21f1efbed7d11994679cba47d3b93230107c37",
+          "title": "Wix Editor: Adding a Calendar",
+          "topic": "Wix Editor",
+          "url": "https://support.wix.com/en/article/wix-editor-adding-a-calendar",
+          "score": 0.700313
+        },
+        {
+          "rank": 3,
+          "article_id": "09834cd8730f524c637ec2954e05eeeee70d5a723938e6619ae13e7d147b270e",
+          "title": "Wix Bookings: Viewing a Client's Booking and Payment History",
+          "topic": "Wix Bookings",
+          "url": "https://support.wix.com/en/article/wix-bookings-viewing-a-clients-booking-and-payment-history",
+          "score": 0.682683
+        },
+        {
+          "rank": 4,
+          "article_id": "2408b3cbd520f9ea9a46c285a1fc2bc3bac0f7cb368d300cdb7fc5d37c69198c",
+          "title": "Wix Bookings: Accessing the Details of a Class Session in the Wix App",
+          "topic": "Wix Bookings",
+          "url": "https://support.wix.com/en/article/wix-bookings-accessing-the-details-of-a-class-session-in-the-wix-owner-app",
+          "score": 0.673328
+        },
+        {
+          "rank": 5,
+          "article_id": "7eee0eb7f78353667b421871662d7552893b9aef31465786bee3a34446996686",
+          "title": "Wix Bookings: Syncing Your Apple Calendar",
+          "topic": "Wix Bookings",
+          "url": "https://support.wix.com/en/article/wix-bookings-syncing-your-apple-calendar",
+          "score": 0.672312
+        }
+      ]
+    },
+    {
+      "question_id": "wixqa_exp_184",
+      "question": "I want to add and format text in a Rich Text field in the CMS.",
+      "gold_article_ids": [
+        "80fcb5fecede003f96127d01abb7581d7064e1794c279cb679d2df6fa20085e6"
+      ],
+      "hit_at_k": true,
+      "all_gold_found": true,
+      "first_gold_rank": 1,
+      "top_k_results": [
+        {
+          "rank": 1,
+          "article_id": "80fcb5fecede003f96127d01abb7581d7064e1794c279cb679d2df6fa20085e6",
+          "title": "CMS: Adding and Setting Up Rich Text Fields",
+          "topic": "CMS",
+          "url": "https://support.wix.com/en/article/cms-formatting-a-text-element-connected-to-a-rich-text-collection-field",
+          "score": 0.869661
+        },
+        {
+          "rank": 2,
+          "article_id": "e13111303b996f67ec6197d478bbd61f3882c9209a0d13937c13f803b4c90840",
+          "title": "CMS: Adding and Setting Up an Address Input Element",
+          "topic": "CMS",
+          "url": "https://support.wix.com/en/article/cms-adding-and-setting-up-an-address-input-element",
+          "score": 0.720636
+        },
+        {
+          "rank": 3,
+          "article_id": "79dc16843d8a0dfd5b12f8e260801c1f27e02c813cff37b75e04f023b01cee8c",
+          "title": "CMS: Adding and Setting Up a Dynamic Item Page",
+          "topic": "CMS",
+          "url": "https://support.wix.com/en/article/cms-setting-up-a-dynamic-item-page",
+          "score": 0.694224
+        },
+        {
+          "rank": 4,
+          "article_id": "2725c6291eda2795037e72531f31bd7fc4c96cd8f0881e8d59ca7a899232d07c",
+          "title": "CMS: Importing Content into a Collection",
+          "topic": "CMS",
+          "url": "https://support.wix.com/en/article/cms-formerly-content-manager-importing-content-into-a-collection",
+          "score": 0.686332
+        },
+        {
+          "rank": 5,
+          "article_id": "380c51641aabc2936b63a6bfeb2de9ce9820c21c139c91693b1a11bfb9cc6352",
+          "title": "CMS: Adding and Setting Up a Dataset",
+          "topic": "CMS",
+          "url": "https://support.wix.com/en/article/cms-formerly-content-manager-adding-and-setting-up-a-dataset",
+          "score": 0.686033
+        }
+      ]
+    }
+  ]
+}

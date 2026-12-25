@@ -1,0 +1,19 @@
+{
+  "kb_version": "wixqa-kb-v1.0",
+  "dataset_name": "Wix/WixQA",
+  "dataset_revision": "d662dc42479c14e202eccd832f8c4b66a035c4cc",
+  "license": "MIT",
+  "created_at_utc": "2026-12-25T09:06:43.263128+00:00",
+  "selection_seed": 42,
+  "num_articles": 100,
+  "num_eval_questions": 20,
+  "topics": {
+    "Wix Editor": 17,
+    "Wix Stores": 17,
+    "Wix Bookings": 17,
+    "CMS": 17,
+    "Email Marketing": 16,
+    "Wix Payments": 16
+  },
+  "notes": "Frozen 100-article WixQA subset across 6 topics (article_type='article' only). All gold article_ids of the 20 wixqa_expertwritten evaluation questions are guaranteed to be present in this KB."
+}
