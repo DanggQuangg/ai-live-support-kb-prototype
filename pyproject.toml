@@ -1,0 +1,9 @@
+[project]
+name = "ai-live-support-kb"
+version = "0.1.0"
+description = "AI Live Support: Extracting reusable knowledge and detecting KB contradictions from support conversations"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
