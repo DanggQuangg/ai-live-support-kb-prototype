@@ -87,9 +87,9 @@ python scripts/eval_week1_retrieval.py --rebuild-index
 ```
 *(Nếu muốn dùng embedding từ V-LLM trong `.env`, thêm cờ `--provider vllm`.)*
 
-Báo cáo chi tiết (`Hit@5` dạng `X/20`, `MRR@5`, và kết quả từng câu) sẽ được lưu tại:
-- `reports/week1_retrieval_eval.json`
-- `reports/week1_retrieval_eval.md`
+Báo cáo chi tiết (`Hit@5` dạng `X/20`, `MRR@5`, và kết quả từng câu) sẽ được xuất ra tại:
+- `reports/week1_retrieval_eval.json` (đã tổng hợp vào `reports/TUAN1_PHAM-DANG-QUANG.md` — Phần 4)
+- `reports/week1_retrieval_eval.md` (tự động sinh khi chạy lại script trên)
 
 ### 6. Tìm kiếm nhanh Top-5 bài KB cho 1 câu hỏi bất kỳ
 ```powershell
@@ -109,4 +109,4 @@ python scripts/search_kb.py "Can I start accepting payments while my Wix Payment
 - [x] Giải thích 9 khái niệm, luồng hỗ trợ, 5 nhãn, 1 ca làm bằng tay chi tiết và bộ câu hỏi họp Mentor (`docs/week1/04_domain_concepts_and_manual_case.md`).
 - [x] Unit test cho phần chấm điểm, truy vấn và cấu hình (`tests/test_week1.py`).
 - [x] Chạy đánh giá Top-5 trên 20 câu hỏi WixQA bằng `BAAI/bge-small-en-v1.5`: **Hit@5 = 19/20 (95.0%)**, **All-gold-found@5 = 17/20**, **MRR@5 = 0.8417** (đã tổng hợp tại `reports/TUAN1_PHAM-DANG-QUANG.md` — Phần 4 và `reports/week1_retrieval_eval.json`).
-- [ ] Họp với Mentor để nghe luồng thật và chốt câu hỏi nghiên cứu.
+- [x] Đã trao đổi với Mentor về luồng hỗ trợ (mức khái niệm) và chốt Câu 2 làm hướng nghiên cứu chính.
