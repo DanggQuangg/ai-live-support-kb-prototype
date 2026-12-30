@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 from pathlib import Path
 from typing import Sequence
 
@@ -173,6 +174,115 @@ def test_retrieval_evaluation_metrics_and_report(tmp_path: Path) -> None:
     assert "test-v1" in md_text
 
 
+def test_chunking_and_max_pooling_finds_late_content(tmp_path: Path) -> None:
+    filler = "general overview text " * 250  # > 5000 chars, well beyond 512 tokens
+    articles = [
+        KBArticle(
+            id="long1",
+            title="CMS: Backups",
+            topic="CMS",
+            contents=filler + " csv import creates automatic manual backup limit",
+        ),
+        KBArticle(
+            id="short2",
+            title="Wix Stores: Shipping",
+            topic="Wix Stores",
+            contents="shipping delivery rules taxes",
+        ),
+    ]
+    provider = DummyEmbeddingProvider(["csv", "backup", "shipping", "general"])
+
+    retriever = EmbeddingRetriever.build(
+        articles=articles,
+        provider=provider,
+        use_chunking=True,
+        chunk_size=1200,
+        chunk_overlap=200,
+    )
+    assert retriever.num_chunks > len(articles)
+
+    hits = retriever.search("csv backup", top_k=2)
+    assert hits[0].article_id == "long1"
+    assert hits[0].score > hits[1].score
+
+    # Persistence round-trip for chunked index
+    retriever.save_index(tmp_path, kb_version="chunk-v1")
+    reloaded = EmbeddingRetriever.load_index(
+        articles=articles,
+        index_dir=tmp_path,
+        provider=provider,
+        expected_kb_version="chunk-v1",
+    )
+    assert reloaded.use_chunking is True
+    assert reloaded.num_chunks == retriever.num_chunks
+    assert reloaded.search("csv backup", top_k=1)[0].article_id == "long1"
+
+    # Chunking mode mismatch should raise
+    with pytest.raises(ValueError, match="chunking mode mismatch"):
+        EmbeddingRetriever.load_index(
+            articles=articles,
+            index_dir=tmp_path,
+            provider=provider,
+            expected_kb_version="chunk-v1",
+            expected_use_chunking=False,
+        )
+
+    # Embedding model mismatch should raise
+    class OtherModelProvider(DummyEmbeddingProvider):
+        @property
+        def model_name(self) -> str:
+            return "other-embedding-model"
+
+    with pytest.raises(ValueError, match="embedding_model mismatch"):
+        EmbeddingRetriever.load_index(
+            articles=articles,
+            index_dir=tmp_path,
+            provider=OtherModelProvider(["csv", "backup"]),
+            expected_kb_version="chunk-v1",
+        )
+
+    # Chunk size mismatch should raise
+    with pytest.raises(ValueError, match="chunk_size mismatch"):
+        EmbeddingRetriever.load_index(
+            articles=articles,
+            index_dir=tmp_path,
+            provider=provider,
+            expected_kb_version="chunk-v1",
+            expected_chunk_size=800,
+        )
+
+    # Content fingerprint mismatch should raise when article text changes with same ID
+    mutated = [
+        KBArticle(id="long1", title="CMS: Backups", topic="CMS", contents="completely modified body"),
+        articles[1],
+    ]
+    with pytest.raises(ValueError, match="content_fingerprint mismatch"):
+        EmbeddingRetriever.load_index(
+            articles=mutated,
+            index_dir=tmp_path,
+            provider=provider,
+            expected_kb_version="chunk-v1",
+        )
+
+    # NaN embeddings should be rejected
+    bad_emb = np.array([[np.nan, 1.0], [1.0, 0.0]], dtype=np.float32)
+    with pytest.raises(ValueError, match="NaN or Inf"):
+        EmbeddingRetriever(articles=articles, embeddings=bad_emb, provider=provider, use_chunking=False)
+
+    # Adversarial punctuation-heavy text must be split under conservative token budget
+    from src.retrieval.embedding_retriever import chunk_article, estimate_wordpiece_tokens
+
+    punct_art = KBArticle(
+        id="punct1",
+        title="Adversarial",
+        topic="CMS",
+        contents=("a/b/c?x=1&y=2! " * 120),
+    )
+    punct_chunks = chunk_article(punct_art, chunk_size=1200, chunk_overlap=200)
+    assert len(punct_chunks) >= 2
+    assert all(estimate_wordpiece_tokens(ch) <= 450 for ch in punct_chunks)
+
+
 def test_local_cache_and_bge_provider_metadata() -> None:
     cache_dir = configure_local_cache()
     assert cache_dir.exists()
@@ -182,3 +292,57 @@ def test_local_cache_and_bge_provider_metadata() -> None:
     meta = provider.safe_metadata()
     assert meta["embedding_model"] == "BAAI/bge-small-en-v1.5"
     assert "FastEmbed" in meta["provider"]
+
+
+def test_index_integrity_and_topic(tmp_path):
+    articles = [KBArticle(id="1", title="Title", topic="CMS", contents="text")]
+    provider = DummyEmbeddingProvider(["text"])
+    with pytest.raises(ValueError, match="Zero embedding"):
+        EmbeddingRetriever(articles, np.zeros((1, 2)), provider)
+    index = EmbeddingRetriever.build(articles, provider)
+    index.save_index(tmp_path, kb_version="test")
+    changed = [articles[0].model_copy(update={"topic": "Payments"})]
+    with pytest.raises(ValueError, match="content_fingerprint"):
+        EmbeddingRetriever.load_index(changed, tmp_path, provider)
+    path = tmp_path / "index_meta.json"
+    meta = json.loads(path.read_text(encoding="utf-8"))
+    for key in ("content_fingerprint", "embedding_dim", "index_schema_version", "token_budget"):
+        path.write_text(json.dumps({k: v for k, v in meta.items() if k != key}), encoding="utf-8")
+        with pytest.raises(ValueError):
+            EmbeddingRetriever.load_index(articles, tmp_path, provider)
+
+
+def test_real_bge_budget_and_long_query(monkeypatch):
+    from src.config import FASTEMBED_CACHE_DIR
+    from src.retrieval.embedding_retriever import chunk_article
+
+    if not list(FASTEMBED_CACHE_DIR.glob("*bge-small*/snapshots/*/tokenizer.json")):
+        pytest.skip("Local BGE cache unavailable")
+    monkeypatch.setenv("HF_HUB_OFFLINE", "1")
+    provider = LocalEmbeddingProvider()
+    for text in ("abc123xyz " * 150, "0123456789 " * 120, "a_b_c_d_e_f " * 110):
+        article = KBArticle(id="1", title="Title", topic="CMS", contents=text)
+        assert provider.count_tokens(text) > 512
+        chunks = chunk_article(article, count_tokens=provider.count_tokens)
+        assert max(map(provider.count_tokens, chunks)) <= 420
+        assert provider._get_model().model.tokenizer.truncation["max_length"] == 512
+        with pytest.raises(ValueError, match="exceeding"):
+            provider.embed_queries([text])
+    for filename in (KB_V1_DIR / "kb_articles.jsonl", KB_V1_DIR.parent / "cases_v1/kb_modified.jsonl"):
+        for article in load_kb_articles(filename):
+            chunks = chunk_article(article, count_tokens=provider.count_tokens)
+            assert all(provider.count_tokens(c) <= 420 for c in chunks)
+
+
+def test_week1_report_ranks():
+    reports = KB_V1_DIR.parents[1] / "reports"
+    data = json.loads((reports / "week1_retrieval_eval.json").read_text(encoding="utf-8"))
+    summary = (reports / "TUAN1_PHAM-DANG-QUANG.md").read_text(encoding="utf-8")
+    # The authored report records the original run. Replays have a different timestamp.
+    generated = (reports / "week1_retrieval_eval.md").read_text(encoding="utf-8")
+    assert data["run_timestamp_utc"] in generated
+    assert generated.split("## Chi tiết từng câu hỏi", 1)[1].strip() in summary
+    for item in data["details"]:
+        row = next(line for line in summary.splitlines()
+                   if line.startswith("| ") and item["question_id"] in line)
+        assert row.split("|")[4].strip() == str(item["first_gold_rank"] or "-")

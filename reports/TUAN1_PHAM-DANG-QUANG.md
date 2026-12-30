@@ -9,7 +9,7 @@ Một chuyên viên giải quyết thành công yêu cầu của khách hàng c�
 
 Trong tuần 1, em tập trung tìm hiểu các khái niệm nền tảng, phân tích cách AI Knowledge Assist và Fin xử lý hội thoại, đồng thời xây dựng kế hoạch nghiên cứu về phát hiện mâu thuẫn. Em chọn câu 2 vì một sai khác nhỏ như **60 ngày** và **90 ngày** có thể thay đổi toàn bộ hướng dẫn. Ngược lại, hai con số khác nhau vẫn có thể cùng đúng nếu áp dụng cho hai gói dịch vụ khác nhau.
 
-Báo cáo phân biệt kết quả do các tác giả công bố, ví dụ giả lập dùng để minh họa khái niệm, và kết quả thực nghiệm truy xuất Top-5 trên `WixQA` đã chạy trong tuần 1 (mục Phần 4). Do chưa được cấp khóa API V-LLM trong tuần 1, phần thực nghiệm embedding Top-5 được chạy cục bộ bằng mô hình **`BAAI/bge-small-en-v1.5`**, đạt **Hit@5 = 19/20 (95,0%)** và **MRR@5 = 0,8417**.
+Báo cáo phân biệt kết quả do các tác giả công bố, ví dụ giả lập dùng để minh họa khái niệm, và kết quả thực nghiệm truy xuất Top-5 trên `WixQA` đã chạy trong tuần 1 (mục Phần 4). Do chưa được cấp khóa API V-LLM trong tuần 1, phần thực nghiệm embedding Top-5 được chạy cục bộ bằng mô hình **`BAAI/bge-small-en-v1.5`** (cấu hình Chunking `1200/200` + Max-Pooling, 451 chunks, 0 chunk vượt 512 tokens), đạt **Hit@5 = 19/20 (95,0%)**, **All-gold-found@5 = 16/20** và **MRR@5 = 0,8292** *(bản không chunking ban đầu đạt 19/20, All-gold 17/20, MRR@5 = 0,8417 nhưng 62/100 đầu vào vượt 512 token kể cả sau khi giới hạn ở 4.000 ký tự)*.
 
 ## Phần 1. Các khái niệm nền tảng
 
@@ -315,17 +315,25 @@ Do chưa được cấp khóa API V-LLM trong tuần 1, em sử dụng mô hình
 
 ### 4.1. Cấu hình lượt chạy
 
-- **Thời gian (UTC):** `2026-12-25T09:09:20.711284+00:00`
+- **Thời gian (UTC):** `2026-12-29T02:17:10.992511+00:00`
 - **Phiên bản KB:** `wixqa-kb-v1.0` (100 bài, `seed=42`)
 - **Revision WixQA:** `d662dc42479c14e202eccd832f8c4b66a035c4cc`
 - **Provider:** `Local FastEmbed (ONNX CPU)`
 - **Embedding model:** `BAAI/bge-small-en-v1.5`
+- Model revision `aa8f8b060edb00e03bfdd08813a2949946c8ba55`
+- Mỗi đoạn có tối đa 420 token, bao gồm topic, tiêu đề và token đặc biệt. Đoạn dài nhất đo được có 331 token.
 
 ### 4.2. Kết quả tổng hợp
 
-- **Số câu có bài đúng trong Top-5 (Hit@5):** **19/20** (95,0%) *(15 câu đúng ở Rank 1, 3 câu ở Rank 2, 1 câu ở Rank 3; 1 câu trượt là `wixqa_exp_082`)*
-- **Số câu tìm đủ tất cả bài đúng trong Top-5:** **17/20**
-- **MRR@5:** `0.8417`
+- **Số câu có bài đúng trong Top-5 (Hit@5):** **19/20** (95,0%) *(cấu hình Chunking `1200/200` + Max-Pooling, 451 chunks: 15 câu Rank 1, 2 câu Rank 2, 1 câu Rank 3, 1 câu Rank 4; 1 câu trượt là `wixqa_exp_082`)*
+- **Số câu tìm đủ tất cả bài đúng trong Top-5:** **16/20** *(so với 17/20 ở bản không chunking, đổi lại 0/451 chunk bị vượt giới hạn 512 tokens)*
+- **MRR@5:** `0.8292` *(bản không chunking ban đầu: `0.8417`)*
+
+**Phân tích 1 ca trượt (`wixqa_exp_082`):**
+- *Câu hỏi:* `"What is the pricing for email marketing on Wix?"`
+- *Bài đúng (gold):* `Email Marketing: Upgrading Your Email Marketing Plan` và `Email Marketing: Creating a Campaign from Start to Finish`.
+- Năm bài trả về theo thứ tự là `Email Marketing: Using Wix Email Marketing for Free`, `Email Marketing: Understanding Your Monthly Balance`, `Wix Stores: Creating and Sending an Email Marketing Campaign`, `Email Marketing: Terms of Use`, `Wix Bookings: About Wix Bookings`.
+- Câu hỏi về giá vẫn trượt sau khi chia đoạn. Hai bài đầu đề cập đến gói miễn phí và hạn mức. Có thể model đã xếp các khái niệm này gần ý định hỏi giá. Cần đối chứng thêm để kết luận nguyên nhân.
 
 ### 4.3. Chi tiết từng câu hỏi
 
@@ -339,13 +347,13 @@ Do chưa được cấp khóa API V-LLM trong tuần 1, em sử dụng mô hình
 | 6 | `wixqa_exp_034` | Đúng | 1 | How can I add a personalized name to my automated emails? I was advised to use dynamic ... |
 | 7 | `wixqa_exp_043` | Đúng | 1 | I want to know how to add or mark a certain item as low in stock in my Wix shoe store. |
 | 8 | `wixqa_exp_047` | Đúng | 1 | I need help processing a refund for a recurring payment made by one of my customers thr... |
-| 9 | `wixqa_exp_079` | Đúng | 2 | Im having trouble with the verification process for my Wix Payments account. Specifical... |
+| 9 | `wixqa_exp_079` | Đúng | 4 | Im having trouble with the verification process for my Wix Payments account. Specifical... |
 | 10 | `wixqa_exp_080` | Đúng | 1 | What are the collection limits in Wix Store? |
 | 11 | `wixqa_exp_082` | Trượt | - | What is the pricing for email marketing on Wix? |
 | 12 | `wixqa_exp_087` | Đúng | 1 | I would like to know how to customize the content in automated emails for Wix Bookings ... |
 | 13 | `wixqa_exp_108` | Đúng | 3 | My Wix Payments account verification documents have been denied, specifically the compa... |
-| 14 | `wixqa_exp_113` | Đúng | 1 | I would like to know how to sell products on my site |
-| 15 | `wixqa_exp_114` | Đúng | 2 | User is inquiring about adding more menu titles to show in the header on their website. |
+| 14 | `wixqa_exp_113` | Đúng | 2 | I would like to know how to sell products on my site |
+| 15 | `wixqa_exp_114` | Đúng | 1 | User is inquiring about adding more menu titles to show in the header on their website. |
 | 16 | `wixqa_exp_117` | Đúng | 1 | I am experiencing issues with fonts not displaying correctly on the mobile version of m... |
 | 17 | `wixqa_exp_153` | Đúng | 1 | I want to use pre-set Wix website designs. |
 | 18 | `wixqa_exp_179` | Đúng | 1 | I need to know how to prevent an item in my CMS collection from being published to my w... |

@@ -108,5 +108,45 @@ python scripts/search_kb.py "Can I start accepting payments while my Wix Payment
 - [x] Tóm tắt AI Knowledge Assist & Fin Intercom (`docs/week1/03_literature_summary.md`).
 - [x] Giải thích 9 khái niệm, luồng hỗ trợ, 5 nhãn, 1 ca làm bằng tay chi tiết và bộ câu hỏi họp Mentor (`docs/week1/04_domain_concepts_and_manual_case.md`).
 - [x] Unit test cho phần chấm điểm, truy vấn và cấu hình (`tests/test_week1.py`).
-- [x] Chạy đánh giá Top-5 trên 20 câu hỏi WixQA bằng `BAAI/bge-small-en-v1.5`: **Hit@5 = 19/20 (95.0%)**, **All-gold-found@5 = 17/20**, **MRR@5 = 0.8417** (đã tổng hợp tại `reports/TUAN1_PHAM-DANG-QUANG.md` — Phần 4 và `reports/week1_retrieval_eval.json`).
+- [x] Chạy đánh giá Top-5 trên 20 câu hỏi WixQA bằng `BAAI/bge-small-en-v1.5` (Chunking `1200/200` + Max-Pooling, 451 chunks, 0 chunk vượt 512 tokens): **Hit@5 = 19/20 (95.0%)**, **All-gold-found@5 = 16/20**, **MRR@5 = 0.8292** *(so với bản gốc không chunking: Hit@5 = 19/20, All-gold = 17/20, MRR@5 = 0.8417 — đã tổng hợp tại `reports/TUAN1_PHAM-DANG-QUANG.md` và `reports/week1_retrieval_eval.json`)*.
 - [x] Đã trao đổi với Mentor về luồng hỗ trợ (mức khái niệm) và chốt Câu 2 làm hướng nghiên cứu chính.
+
+---
+
+## Tuần 2 — Bộ 40 ca hỗ trợ, 16 cặp Câu 2 & Kiểm chéo nhãn (`cases-v1.0`)
+
+### Cấu trúc dữ liệu Tuần 2 (`data/cases_v1/`)
+- **Phân biệt 2 kho KB:**
+  - `data/kb_v1/kb_articles.jsonl` (**100 bài gốc, cố định**): không bao giờ sửa đè.
+  - `data/cases_v1/kb_modified.jsonl` (**90 bài KB thực nghiệm**): tạo từ `kb_v1` bằng cách gỡ 10 bài `new`, cắt đoạn 6 bài `supplement`, và sửa 1 chi tiết ở 4 bài `contradiction` (phía KB).
+- **Bộ 40 ca hỗ trợ (`cases-v1.0`):**
+  - `cases_dev.jsonl` (**24 ca** cải tiến: 6 mới, 5 trùng, 3 bổ sung, 5 mâu thuẫn, 5 không dùng lại được).
+  - `cases_test.jsonl` (**16 ca** nghiệm thu: 4 mới, 3 trùng, 3 bổ sung, 3 mâu thuẫn, 3 không dùng lại được) — **giữ kín, tuyệt đối không dùng để chỉnh prompt trước Tuần 5**.
+  - Cài **14 ca có PII giả** và **3 ca có Prompt Injection** (`C04`, `C15`, `C32`); không trùng `source_article_id` giữa `dev` và `test`.
+- **Bộ 16 cặp Câu 2 (ngoài bộ 40 ca):**
+  - `q2_pairs_dev.jsonl` (4 mâu thuẫn thật + 4 giả mâu thuẫn) & `q2_pairs_test.jsonl` (4 mâu thuẫn thật + 4 giả mâu thuẫn — giữ kín tới Tuần 5).
+- **Phiếu kiểm chéo 10 ca ẩn đáp án:**
+  - `docs/week2/01_labeling_guidelines.md` (hướng dẫn gắn nhãn 1 trang).
+  - `docs/week2/03_inter_annotator_10_cases_blind.md` & `data/cases_v1/inter_annotator_10_blind.jsonl` (10 ca đã xáo trộn, chỉ hiện `B01`–`B10`, kèm toàn văn Top-5 bài truy xuất từ `kb_modified.jsonl`).
+  - `data/cases_v1/inter_annotator_10_answer_key.json` (bảng đối chiếu đáp án lưu tách riêng).
+
+### Thứ tự chạy lại dữ liệu & unit test Tuần 2
+
+Dựng index tuần 1 trước theo mục 5. Index trong `data/cases_v1/kb_index/` chứa 90 bài sau chỉnh sửa. Lưu riêng phiếu đã điền trước khi chạy lại.
+
+```powershell
+python -m scripts.build_week2_cases
+python -m scripts.build_week2_kb_index
+python -m scripts.build_week2_blueprint
+python -m scripts.build_week2_q2_pairs
+python -m scripts.finalize_week2_dataset
+python -m pytest tests/test_week2_blueprint.py tests/test_week2_cases.py -v
+```
+
+### Checklist Tuần 2
+- [x] Schema dữ liệu (`src/cases/schema.py`) & Hướng dẫn gắn nhãn 1 trang (`docs/week2/01_labeling_guidelines.md`).
+- [x] Bản thiết kế 48 bài nguồn tách biệt + kiểm tra thủ công Top-5 cho 10 ca `new` (`docs/week2/02_case_blueprint.md`).
+- [x] Bộ 40 ca (24 `dev` / 16 `test`) + 16 cặp Câu 2 (8 `dev` / 8 `test`) + KB thực nghiệm 90 bài + `manifest.json`.
+- [x] Unit test toàn vẹn dữ liệu & chống rò đáp án (`tests/test_week2_blueprint.py`, `tests/test_week2_cases.py`).
+- [ ] Người khác gắn nhãn độc lập 10 ca theo phiếu blind và cập nhật xử lý bất đồng.
+- [ ] Mentor kiểm ít nhất 10 ca và xác nhận chốt `cases-v1.0`.

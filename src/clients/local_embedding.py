@@ -8,6 +8,7 @@ avoid Windows user-profile `.cache` permission issues.
 from __future__ import annotations
 
 from pathlib import Path
+from functools import cached_property
 from typing import Sequence
 
 import numpy as np
@@ -49,6 +50,37 @@ class LocalEmbeddingProvider:
             )
         return self._model
 
+    @cached_property
+    def _counter(self):
+        # Clone the active tokenizer. Changing FastEmbed's padding breaks batching.
+        from tokenizers import Tokenizer
+
+        active = self._get_model().model.tokenizer
+        counter = Tokenizer.from_str(active.to_str())
+        counter.no_truncation()
+        counter.no_padding()
+        return counter
+
+    @property
+    def token_limit(self) -> int:
+        return self._get_model().model.tokenizer.truncation["max_length"]
+
+    @property
+    def model_revision(self) -> str:
+        return Path(self._get_model().model._model_dir).name
+
+    def count_tokens(self, text: str) -> int:
+        return len(self._counter.encode(text, add_special_tokens=True).ids)
+
+    def _check_lengths(self, texts: Sequence[str]) -> None:
+        for i, text in enumerate(texts):
+            size = self.count_tokens(text)
+            if size > self.token_limit:
+                raise ValueError(
+                    f"Input {i} has {size} tokens, exceeding {self.token_limit}. "
+                    "Split the passage or shorten the query before embedding."
+                )
+
     @staticmethod
     def _normalize(matrix: np.ndarray) -> np.ndarray:
         if matrix.size == 0:
@@ -63,16 +95,18 @@ class LocalEmbeddingProvider:
             return np.empty((0, 0), dtype=np.float32)
         cleaned = [t.strip() if t.strip() else " " for t in texts]
         model = self._get_model()
+        self._check_lengths(cleaned)
         vectors = list(model.passage_embed(cleaned, batch_size=self.batch_size))
         matrix = np.asarray(vectors, dtype=np.float32)
         return self._normalize(matrix)
 
     def embed_queries(self, queries: Sequence[str]) -> np.ndarray:
-        """Embed search queries (applies BGE retrieval query instruction automatically)."""
+        """Embed search queries with the active FastEmbed model."""
         if not queries:
             return np.empty((0, 0), dtype=np.float32)
         cleaned = [q.strip() if q.strip() else " " for q in queries]
         model = self._get_model()
+        self._check_lengths(cleaned)
         vectors = list(model.query_embed(cleaned))
         matrix = np.asarray(vectors, dtype=np.float32)
         return self._normalize(matrix)

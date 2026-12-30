@@ -102,6 +102,10 @@ def save_eval_report(
         f"- **Revision WixQA:** `{report.dataset_revision}`",
         f"- **Provider:** `{report.model_metadata.get('provider', 'unknown')}`",
         f"- **Embedding model:** `{report.model_metadata.get('embedding_model', 'unknown')}`",
+        f"- **Chunking:** `{report.model_metadata.get('use_chunking', False)}` "
+        f"(size=`{report.model_metadata.get('chunk_size', '-')}`, "
+        f"overlap=`{report.model_metadata.get('chunk_overlap', '-')}`, "
+        f"chunks=`{report.model_metadata.get('num_chunks', '-')}`)",
         "",
         "## Kết quả tổng hợp",
         f"- **Số câu có bài đúng trong Top-{report.top_k} (Hit@{report.top_k}):** **{report.hits_at_k}/{report.total_questions}** ({report.hit_rate_at_k * 100:.1f}%)",
