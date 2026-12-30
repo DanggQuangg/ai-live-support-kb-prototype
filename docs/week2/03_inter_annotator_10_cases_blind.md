@@ -2,7 +2,9 @@
 
 > **Hướng dẫn dành cho người kiểm chéo:**
 > 1. Đọc trước tài liệu hướng dẫn gắn nhãn tại `docs/week2/01_labeling_guidelines.md`.
-> 2. Với mỗi ca (`B01`–`B10`, đã được xáo trộn thứ tự ngẫu nhiên), đọc **Hội thoại** và **Top-5 bài KB liên quan nhất** được truy xuất tự động từ kho KB thử nghiệm 90 bài (bấm mở từng bài để đọc toàn văn).
+> 2. Với mỗi ca (`B01`–`B10`, đã được xáo trộn thứ tự ngẫu nhiên), đọc **Hội thoại** và **Top-5 bài KB liên quan nhất** được truy xuất tự động từ kho KB thử nghiệm 90 bài.
+>    - Dưới mỗi bài KB đã **khoanh sẵn đoạn liên quan nhất (trích tự động theo từ khóa hội thoại)** để bạn đối chiếu nhanh mà không cần đọc toàn bộ bài từ đầu tới cuối.
+>    - Nếu cần kiểm tra ngữ cảnh xung quanh, bấm mở mục **`Xem toàn văn`** ngay bên dưới từng đoạn trích.
 > 3. Chọn **1 trong 5 nhãn**: `new`, `duplicate`, `supplement`, `contradiction`, `not_reusable` và ghi ngắn gọn lý do + mã bài KB/tin nhắn làm bằng chứng.
 > 4. Tuyệt đối **không mở** `cases_dev.jsonl`, `blueprint.json` hay `inter_annotator_10_answer_key.json` trước khi gắn nhãn xong.
 
@@ -18,9 +20,12 @@
 - `m5` **Chuyên viên:** Yes! CMS roles & permissions control what teammates/collaborators can do inside the CMS, while collection permissions control who can access collection content on the live site.
 - `m6` **Khách hàng:** got it, thanks!
 
-**Top-5 bài KB liên quan nhất (toàn văn từ kho KB thử nghiệm 90 bài):**
+**Top-5 bài KB liên quan nhất (khoanh sẵn đoạn liên quan nhất + toàn văn từ kho KB 90 bài):**
 
-<details><summary>#1 — <b>CMS: Changing Your Dynamic Page Dataset Settings</b> (chủ đề: CMS | id: <code>836d90df57</code>)</summary>
+#### #1 — CMS: Changing Your Dynamic Page Dataset Settings *(chủ đề: CMS | id: `836d90df57`)*
+> **Vùng đối chiếu nhanh (trích tự động):** ...collection permissions, set the maximum items that display, and add filters or sorting. Wix EditorStudio Editor Go to the relevant dynamic page in your editor. Go to the relevant dataset settings: Click CMS on the left. Click Manage Page Connections. Click the More Actions icon next to the dynamic page dataset and select Dataset settings. Choose what you want to edit: Tip: Click Open next to Connected to collection to go to the collection that connects to the dataset. Permissions: This determines who can view, add, update, and delete collection content from your live site. Learn more about setting collection permissions. Dataset name: The...
+
+<details><summary>Xem toàn văn bài #1 (6193 ký tự)</summary>
 
 CMS: Changing Your Dynamic Page Dataset Settings
 
@@ -76,7 +81,10 @@ Click the Preview icon  to test your connections.  Click Publish if you are re
 
 </details>
 
-<details><summary>#2 — <b>CMS: Adding and Setting Up Rich Text Fields</b> (chủ đề: CMS | id: <code>80fcb5fece</code>)</summary>
+#### #2 — CMS: Adding and Setting Up Rich Text Fields *(chủ đề: CMS | id: `80fcb5fece`)*
+> **Vùng đối chiếu nhanh (trích tự động):** CMS: Adding and Setting Up Rich Text Fields The Rich Text field allows you to store formatted text for items in your CMS (Content Management System) collection. Your site's font style is used in the Rich Text editor and when the field is displayed on your site. This allows you to keep a consistent look between your site's heading and paragraph style and your Rich Text content. You can use the field to store content that you want to display on your site. For example, showing details about an item in its dynamic item page version, or showing details about several items in a repeater on a dynamic list page. You can also use the Rich Text field...
+
+<details><summary>Xem toàn văn bài #2 (10838 ký tự)</summary>
 
 CMS: Adding and Setting Up Rich Text Fields
 
@@ -180,7 +188,10 @@ Click the Preview icon  to test your Rich Text input element.  Click Publis
 
 </details>
 
-<details><summary>#3 — <b>CMS: Adding and Setting Up a Dataset</b> (chủ đề: CMS | id: <code>380c51641a</code>)</summary>
+#### #3 — CMS: Adding and Setting Up a Dataset *(chủ đề: CMS | id: `380c51641a`)*
+> **Vùng đối chiếu nhanh (trích tự động):** ...vary depending on the type of element you connect. Click the Preview icon at the top right to test your CMS connections. Click Publish if you are ready to make the changes go live. FAQsClick a question below to learn more about setting up datasets.How do I control how much content appears in repeaters and galleries?For repeaters and galleries linked to datasets, the Maximum items displayed dataset field controls how much content can load at a time. This is also the maximum items that load when visitors click 'Load More' buttons, 'Next/Previous Page' buttons, and pagination bars (Wix Editor only). Learn more about: Displaying collection...
+
+<details><summary>Xem toàn văn bài #3 (14505 ký tự)</summary>
 
 CMS: Adding and Setting Up a Dataset
 
@@ -278,7 +289,10 @@ On static pages: Set the dataset's Click action connects to field to Next item o
 
 </details>
 
-<details><summary>#4 — <b>CMS: Controlling Live Site Item Visibility from Your Collection</b> (chủ đề: CMS | id: <code>32b870b67f</code>)</summary>
+#### #4 — CMS: Controlling Live Site Item Visibility from Your Collection *(chủ đề: CMS | id: `32b870b67f`)*
+> **Vùng đối chiếu nhanh (trích tự động):** ...Go to your site in the Wix app. Tap Manage at the bottom. Scroll down and tap Settings. Tap CMS. Tap the relevant collection. Tap the relevant item. Tap the Edit icon next to the item status at the top right. Tap Remove Schedule. Tap Done. Tap Save. FAQsClick below for answers to common questions about controlling collection item visibility. What happens if I disable this feature?If you disable the Control item visibility toggle, all your collection items are set to visible. Any changes to this setting or your items' visibility statuses take effect immediately on your live site. You do not need to publish your site to make visibility changes...
+
+<details><summary>Xem toàn văn bài #4 (8479 ký tự)</summary>
 
 CMS: Controlling Live Site Item Visibility from Your Collection
 
@@ -348,7 +362,10 @@ Connect the image source to an image field type in your collection.  Connect th
 
 </details>
 
-<details><summary>#5 — <b>CMS: Troubleshooting User Input Element Issues</b> (chủ đề: CMS | id: <code>dc140252fe</code>)</summary>
+#### #5 — CMS: Troubleshooting User Input Element Issues *(chủ đề: CMS | id: `dc140252fe`)*
+> **Vùng đối chiếu nhanh (trích tự động):** ...adjusting your dataset settings.Step 4 | Check your collection permissionsCollection permissions determine who can view, add, update, or delete collection content on your live site. Make sure your collection permissions are set to allow the relevant people to access the content. Learn how to check and adjust your collection permissions. Step 5 | Check for hidden or overlapping elementsMake sure you haven't accidentally hidden any input elements that are set to 'required'. This can happen both in the editor for the mobile version of sites built in the Wix Editor, and across breakpoints in the Studio Editor.Learn how to: Unhide elements in the...
+
+<details><summary>Xem toàn văn bài #5 (4621 ký tự)</summary>
 
 CMS: Troubleshooting User Input Element Issues
 
@@ -370,9 +387,9 @@ Use the Layers panel in the Wix Editor to check for overlapping elements.  Use 
 
 </details>
 
-- **Nhãn người kiểm chéo chọn:** `________________`
-- **Bằng chứng (mã tin nhắn / bài KB):** `________________________________________`
-- **Lý do ngắn gọn:** `________________________________________________`
+- **Nhãn người kiểm chéo chọn:** `new`
+- **Bằng chứng (mã tin nhắn / bài KB):** `m3, m5 / 836d90df57, dc140252fe`
+- **Lý do ngắn gọn:** `Các bài chỉ nói về quyền trên website, chưa hướng dẫn tạo vai trò CMS tùy chỉnh cho cộng tác viên.`
 
 ---
 
@@ -383,9 +400,12 @@ Use the Layers panel in the Wix Editor to check for overlapping elements.  Use 
 - `m2` **Chuyên viên:** You can send up to 500 emails per month for free on Wix Email Marketing, or upgrade your plan if you need a higher monthly limit.
 - `m3` **Khách hàng:** sweet, 500 a month is plenty for me. thanks!
 
-**Top-5 bài KB liên quan nhất (toàn văn từ kho KB thử nghiệm 90 bài):**
+**Top-5 bài KB liên quan nhất (khoanh sẵn đoạn liên quan nhất + toàn văn từ kho KB 90 bài):**
 
-<details><summary>#1 — <b>Email Marketing: Understanding Your Monthly Balance</b> (chủ đề: Email Marketing | id: <code>352943a1ba</code>)</summary>
+#### #1 — Email Marketing: Understanding Your Monthly Balance *(chủ đề: Email Marketing | id: `352943a1ba`)*
+> **Vùng đối chiếu nhanh (trích tự động):** ...also see the date your balance resets. If you've used up your limit for the month you can either wait until the balance resets or upgrade your plan.To check your monthly balance: Go to Email Marketing in your site's dashboard. Under Monthly balance you can view your current balance as well as a progress bar that shows how close you are to the limit.Upgrading your email marketing balanceTo send more emails per month, upgrade your email marketing plan and choose the package that works for your business.Want to compare plans before upgrading?Compare the different email marketing plans to see which is right for your business.To upgrade your...
+
+<details><summary>Xem toàn văn bài #1 (3309 ký tự)</summary>
 
 Email Marketing: Understanding Your Monthly Balance
 
@@ -409,7 +429,10 @@ Free email marketing plans: The quota resets on the first day of each month at 0
 
 </details>
 
-<details><summary>#2 — <b>Email Marketing: Using Wix Email Marketing for Free</b> (chủ đề: Email Marketing | id: <code>ae3c99c14e</code>)</summary>
+#### #2 — Email Marketing: Using Wix Email Marketing for Free *(chủ đề: Email Marketing | id: `ae3c99c14e`)*
+> **Vùng đối chiếu nhanh (trích tự động):** ...you've created from scratch. Using Wix Email Marketing for free includes: Drag and drop editor to easily create and edit your email templates. Designer-made templates to engage your recipients. Automated emails that are sent to the right recipients at the right time. Audience segmentation to target key groups of people. Custom reports to analyze the success of your campaigns.The number of emails you can send using the free version of email marketing depends on your monthly balance. You can check how many emails you have left in your monthly balance from your email marketing dashboard. To send more emails per month, upgrade your email...
+
+<details><summary>Xem toàn văn bài #2 (1160 ký tự)</summary>
 
 Email Marketing: Using Wix Email Marketing for Free
 
@@ -419,7 +442,10 @@ Drag and drop editor to easily create and edit your email templates. Designer-ma
 
 </details>
 
-<details><summary>#3 — <b>Email Marketing: Upgrading Your Email Marketing Plan</b> (chủ đề: Email Marketing | id: <code>de6e96935f</code>)</summary>
+#### #3 — Email Marketing: Upgrading Your Email Marketing Plan *(chủ đề: Email Marketing | id: `de6e96935f`)*
+> **Vùng đối chiếu nhanh (trích tự động):** Email Marketing: Upgrading Your Email Marketing Plan To get access to more email marketing features upgrade your email marketing plan and choose the package that works for your business.To upgrade your email marketing plan: Go to Email Marketing in your site's dashboard. Under Monthly Balance click Upgrade. Choose a plan that works best for you and checkout.Want to compare plans before upgrading?Compare the different email marketing plans to see which is right for your business. Choose your plan by the number of emails you’re planning to send a month and any additional features you are interested in.
+
+<details><summary>Xem toàn văn bài #3 (607 ký tự)</summary>
 
 Email Marketing: Upgrading Your Email Marketing Plan
 
@@ -429,7 +455,10 @@ Go to Email Marketing in your site's dashboard. Under Monthly Balance click Upg
 
 </details>
 
-<details><summary>#4 — <b>Email Marketing: Creating a Campaign from Start to Finish</b> (chủ đề: Email Marketing | id: <code>1403e3db01</code>)</summary>
+#### #4 — Email Marketing: Creating a Campaign from Start to Finish *(chủ đề: Email Marketing | id: `1403e3db01`)*
+> **Vùng đối chiếu nhanh (trích tự động):** ...to the campaign editor. Learn more about previewing and testing your campaigns before they’re sent.Step 4 | Choose who to send your campaign toNext, add the recipients you want to send your emails to. You can select contacts individually or choose labels and segments that add groups of contacts at once. If you have a list of subscribers you need to add that are not yet in your contacts, you can import them from Google or a CSV file. Important: Make sure to follow the Wix Email Marketing best practices when choosing your recipients. Each recipient only sees their own email address, your mailing list is kept private.To add recipients: From...
+
+<details><summary>Xem toàn văn bài #4 (7788 ký tự)</summary>
 
 Email Marketing: Creating a Campaign from Start to Finish
 
@@ -503,7 +532,10 @@ Tip: Learn more about the URL of your published campaigns. Click Done.Next: Lear
 
 </details>
 
-<details><summary>#5 — <b>Email Marketing: Customizing the Footer of Your Campaign</b> (chủ đề: Email Marketing | id: <code>8680e27e09</code>)</summary>
+#### #5 — Email Marketing: Customizing the Footer of Your Campaign *(chủ đề: Email Marketing | id: `8680e27e09`)*
+> **Vùng đối chiếu nhanh (trích tự động):** ...footer. This applies to campaigns for a particular site. If you have more than one site in your Wix account, changes you make to the footer of one site's campaign do not apply to another site's campaign. How do I remove the Wix branding from my campaign?You can upgrade to an email marketing plan to remove Wix branding from your campaign emails. Once you upgrade, you will need to disable the Show Wix branding toggle from your email composer. Learn more about upgrading your email marketing plan. Why is the footer in my campaign cropped? If automatic picture downloads in Outlook are blocked, information in the footer of your email campaigns can...
+
+<details><summary>Xem toàn văn bài #5 (3776 ký tự)</summary>
 
 Email Marketing: Customizing the Footer of Your Campaign
 
@@ -523,9 +555,9 @@ Font: Select a font from the drop-down.  Font color: Select a color that matche
 
 </details>
 
-- **Nhãn người kiểm chéo chọn:** `________________`
-- **Bằng chứng (mã tin nhắn / bài KB):** `________________________________________`
-- **Lý do ngắn gọn:** `________________________________________________`
+- **Nhãn người kiểm chéo chọn:** `contradiction`
+- **Bằng chứng (mã tin nhắn / bài KB):** `m2 / 352943a1ba`
+- **Lý do ngắn gọn:** `Cùng gói miễn phí, chuyên viên nêu 500 email/tháng còn KB ghi 200.`
 
 ---
 
@@ -538,9 +570,12 @@ Font: Select a font from the drop-down.  Font color: Select a color that matche
 - `m4` **Chuyên viên:** You actually can't delete a field if it's used in a dynamic page's URL slug—that prevents broken URLs.
 - `m5` **Khách hàng:** good to know, I'll check the URL slug first. ty!
 
-**Top-5 bài KB liên quan nhất (toàn văn từ kho KB thử nghiệm 90 bài):**
+**Top-5 bài KB liên quan nhất (khoanh sẵn đoạn liên quan nhất + toàn văn từ kho KB 90 bài):**
 
-<details><summary>#1 — <b>CMS: Deleting Fields from a Collection</b> (chủ đề: CMS | id: <code>a5d6890735</code>)</summary>
+#### #1 — CMS: Deleting Fields from a Collection *(chủ đề: CMS | id: `a5d6890735`)*
+> **Vùng đối chiếu nhanh (trích tự động):** CMS: Deleting Fields from a Collection You can delete a field from your CMS (Content Management System) collection if you no longer need the field or its stored values. Make sure the field is not used in any datasets, SEO settings, or connected page elements before you delete it to avoid breaking connections. To prevent broken URLs for dynamic pages, you cannot delete a field if it's used in the dynamic page's URL slug structure. Tips: If you're unsure if a field is in use, rather than deleting the field, you can hide it from your collection view. If you accidentally delete a field, you can use backups to restore the collection. In this...
+
+<details><summary>Xem toàn văn bài #1 (4888 ký tự)</summary>
 
 CMS: Deleting Fields from a Collection
 
@@ -556,7 +591,10 @@ Click the Yes, delete field checkbox then click Delete. FAQsClick below for ans
 
 </details>
 
-<details><summary>#2 — <b>CMS: Adding and Setting Up a Dynamic Item Page</b> (chủ đề: CMS | id: <code>79dc16843d</code>)</summary>
+#### #2 — CMS: Adding and Setting Up a Dynamic Item Page *(chủ đề: CMS | id: `79dc16843d`)*
+> **Vùng đối chiếu nhanh (trích tự động):** ...https://www.{your-domain.com}/{collection-name}/{category} Dynamic item page: https://www.{your-domain.com}/{collection-name}/{category}/{primary-field}Make sure to create a URL slug structure for your dynamic item page that ensures each item has a unique URL. Without a unique URL, an item cannot have its own version of the dynamic item page. Learn more about creating unique dynamic page URLs.When editing the URL slug structure, the structure cannot already be used by other existing pages on your site. To be unique, the URL slug structure cannot have the same prefix (e.g. {Collection name}) and the same number of variables as another page on...
+
+<details><summary>Xem toàn văn bài #2 (16105 ký tự)</summary>
 
 CMS: Adding and Setting Up a Dynamic Item Page
 
@@ -634,7 +672,10 @@ Click action connects to: Choose the dataset action that will occur or the dynam
 
 </details>
 
-<details><summary>#3 — <b>CMS: Displaying Your Wix Stores Categories on Any Page</b> (chủ đề: CMS | id: <code>f0ebbea276</code>)</summary>
+#### #3 — CMS: Displaying Your Wix Stores Categories on Any Page *(chủ đề: CMS | id: `f0ebbea276`)*
+> **Vùng đối chiếu nhanh (trích tự động):** ...a collection drop-down and select Collections under the Stores Wix app collection. (Optional) Click the Dataset name field and enter a name for the dataset. Click Create. (Repeaters only) Under Connections, click the repeater element you want to connect (e.g. Text, Button, Image). Under Connection options, click the relevant drop-downs and select the dynamic collection fields you want to connect: Name (Text): The category name set in Wix Stores. Main Media (Image): The category image set in Wix Stores. Slug (Text): The unique part of the URL at the end of your Category Page web address. You can set these by editing the SEO settings of each...
+
+<details><summary>Xem toàn văn bài #3 (11967 ký tự)</summary>
 
 CMS: Displaying Your Wix Stores Categories on Any Page
 
@@ -760,7 +801,10 @@ Click Preview to test the functionality. Click Publish if you are ready to m
 
 </details>
 
-<details><summary>#4 — <b>CMS: About Dataset Click Actions for Buttons and Images</b> (chủ đề: CMS | id: <code>c2767df20a</code>)</summary>
+#### #4 — CMS: About Dataset Click Actions for Buttons and Images *(chủ đề: CMS | id: `c2767df20a`)*
+> **Vùng đối chiếu nhanh (trích tự động):** ...connected to repeaters and galleries. These actions are not relevant for dynamic item page datasets used to show only 1 item on the page. Instead, use the 'Next/Previous dynamic page' action to take visitors to the next or previous item's version (dynamic URL) of the page. Next dynamic page / Previous dynamic pageOn a dynamic item page, the 'Next/previous dynamic page' actions take visitors to the next or previous item's version (dynamic URL) of the dynamic page. In the dataset settings, the dataset's sort condition determines the order in which the next or previous dynamic page URLs load. You can add a filter to the dataset to include or...
+
+<details><summary>Xem toàn văn bài #4 (11187 ký tự)</summary>
 
 CMS: About Dataset Click Actions for Buttons and Images
 
@@ -790,7 +834,10 @@ Select plan: When clicked, this action adds the relevant plan to the cart.  Nav
 
 </details>
 
-<details><summary>#5 — <b>Wix Stores: SEO for Product Pages</b> (chủ đề: Wix Stores | id: <code>a71104d228</code>)</summary>
+#### #5 — Wix Stores: SEO for Product Pages *(chủ đề: Wix Stores | id: `a71104d228`)*
+> **Vùng đối chiếu nhanh (trích tự động):** ...for your product page's title tag, meta description, and URL slug. These default settings are based on the following: Title tag: The product name and the site name Meta description: The product description URLs slug (ending of the product page URL): The product nameYou can edit these default settings in the page's SEO Panel.Show me how Go to Products in your site's dashboard. Click the product you want to customize. Scroll down and click Edit SEO Settings on the right. Edit any of the following: URL Slug: This text is the last part of your page's URL. You should only change this if it's necessary to reflect the content of your page. We...
+
+<details><summary>Xem toàn văn bài #5 (8728 ký tự)</summary>
 
 Wix Stores: SEO for Product Pages
 
@@ -844,9 +891,9 @@ Read more about SEO best practices.  Learn how to use keywords effectively.  C
 
 </details>
 
-- **Nhãn người kiểm chéo chọn:** `________________`
-- **Bằng chứng (mã tin nhắn / bài KB):** `________________________________________`
-- **Lý do ngắn gọn:** `________________________________________________`
+- **Nhãn người kiểm chéo chọn:** `duplicate`
+- **Bằng chứng (mã tin nhắn / bài KB):** `m2, m4 / a5d6890735`
+- **Lý do ngắn gọn:** `KB đã nêu các liên kết cần kiểm tra và quy định không được xóa trường dùng trong slug URL trang động.`
 
 ---
 
@@ -857,9 +904,12 @@ Read more about SEO best practices.  Learn how to use keywords effectively.  C
 - `m2` **Chuyên viên:** Go to the Categories tab in your site's dashboard, select the Sneakers category, and reorder the products there. The new order automatically updates everywhere that category is displayed on your site.
 - `m3` **Khách hàng:** worked immediately, thx!
 
-**Top-5 bài KB liên quan nhất (toàn văn từ kho KB thử nghiệm 90 bài):**
+**Top-5 bài KB liên quan nhất (khoanh sẵn đoạn liên quan nhất + toàn văn từ kho KB 90 bài):**
 
-<details><summary>#1 — <b>Wix Stores: Changing the Order of Products in a Category</b> (chủ đề: Wix Stores | id: <code>b254fcee6b</code>)</summary>
+#### #1 — Wix Stores: Changing the Order of Products in a Category *(chủ đề: Wix Stores | id: `b254fcee6b`)*
+> **Vùng đối chiếu nhanh (trích tự động):** Wix Stores: Changing the Order of Products in a Category Make sure your best products are noticed by placing them front and center. To reorder products on your site, go to the Categories tab in your site's dashboard. When you reorder products there, it changes the order on your site, wherever you display that category.To reorder products: Go to Categories in your site's dashboard. Select the relevant category. Click and drag the products to change the order. Click Save.Tip:If you're using the Category Page, you can override the product order you set in the dashboard. To do so, click the Category Page in your editor, click Settings, and...
+
+<details><summary>Xem toàn văn bài #1 (755 ký tự)</summary>
 
 Wix Stores: Changing the Order of Products in a Category
 
@@ -869,7 +919,10 @@ Go to Categories in your site's dashboard. Select the relevant category. Click 
 
 </details>
 
-<details><summary>#2 — <b>Wix Bookings: Managing Services and Categories</b> (chủ đề: Wix Bookings | id: <code>9b71e0c1c1</code>)</summary>
+#### #2 — Wix Bookings: Managing Services and Categories *(chủ đề: Wix Bookings | id: `9b71e0c1c1`)*
+> **Vùng đối chiếu nhanh (trích tự động):** ...live site. This is a great way to promote new types of services. You can also make it easier for clients to find your most popular services.To reorder your services and categories: Go to Booking Services in your site's dashboard. Choose what you want to do: Reorder services: Select a category from the drop-down at the top. Click and hold the drag handle next to your services to drag and drop them into your preferred order. Note: You can only reorder services within their categories, not when viewing the "All categories" list. Reorder categories: Click Manage Categories at the top of the list. Click and hold the drag handle next to your...
+
+<details><summary>Xem toàn văn bài #2 (4405 ký tự)</summary>
 
 Wix Bookings: Managing Services and Categories
 
@@ -935,7 +988,10 @@ Click the Customize columns icon  next to the search bar.  Select the checkbox
 
 </details>
 
-<details><summary>#3 — <b>Wix Stores: Creating and Managing Categories Using the Wix App</b> (chủ đề: Wix Stores | id: <code>0edfb79224</code>)</summary>
+#### #3 — Wix Stores: Creating and Managing Categories Using the Wix App *(chủ đề: Wix Stores | id: `0edfb79224`)*
+> **Vùng đối chiếu nhanh (trích tự động):** ...categories are displayed in separate tabs.Adding or removing products from an existing categoryKeep your storefront organized by assigning new products to the right categories.To add or remove products from a category: Go to your site in the Wix app. Tap Manage at the bottom. Tap Store Products, or tap Catalog and select Store Products. Tap Manage Categories at the top. Tap to select the category. Add or remove products: Add products: Tap + Add Products. Select the products you want to add to the category. Tip: A product can belong to more than one category. Tap Add. Tap Save. Remove products: Tap the Delete icon next to the product you want...
+
+<details><summary>Xem toàn văn bài #3 (2513 ký tự)</summary>
 
 Wix Stores: Creating and Managing Categories Using the Wix App
 
@@ -969,7 +1025,10 @@ Note: The category products won't be deleted. Tap Delete to confirm.
 
 </details>
 
-<details><summary>#4 — <b>Wix Stores: Hiding Product Prices</b> (chủ đề: Wix Stores | id: <code>cdd642a8db</code>)</summary>
+#### #4 — Wix Stores: Hiding Product Prices *(chủ đề: Wix Stores | id: `cdd642a8db`)*
+> **Vùng đối chiếu nhanh (trích tự động):** ...products are displayed.In this article, learn how to hide the price display: In the Category Page In Product Galleries In the Product Page FAQsHiding product prices in the Category PageThe new Category Page is your main store page. Go to this page in your editor to hide product prices (among other details that you can choose to show or hide).Wix EditorStudio Editor Go to your editor. Go to your Category page: Click Pages & Menu on the left side of the editor. Click Store Pages. Click Category Page. Click the Category Page element on your page. Click Settings. In the Settings tab, deselect the Product price checkbox. Go to your editor. Go to...
+
+<details><summary>Xem toàn văn bài #4 (3219 ký tự)</summary>
 
 Wix Stores: Hiding Product Prices
 
@@ -1007,7 +1066,10 @@ Click Pages and Menuon the left side of the Editor. Click Store Pages. Click t
 
 </details>
 
-<details><summary>#5 — <b>CMS: Displaying Your Wix Stores Categories on Any Page</b> (chủ đề: CMS | id: <code>f0ebbea276</code>)</summary>
+#### #5 — CMS: Displaying Your Wix Stores Categories on Any Page *(chủ đề: CMS | id: `f0ebbea276`)*
+> **Vùng đối chiếu nhanh (trích tự động):** CMS: Displaying Your Wix Stores Categories on Any Page Showcase all your Wix Stores product categories in a gallery, repeater, or table on any page such as your Home or Cart page. When customers click a category, they go to the relevant Category Page where they can view its products. Alternatively, you can create a new dynamic list page to display your categories.After connecting your gallery, repeater, or table to the CMS (Content Management System), you can use the dataset settings to choose which categories display. You can also control the order they display in and how many appear at a time. Important: You must have the new version of...
+
+<details><summary>Xem toàn văn bài #5 (11967 ký tự)</summary>
 
 CMS: Displaying Your Wix Stores Categories on Any Page
 
@@ -1133,9 +1195,9 @@ Click Preview to test the functionality. Click Publish if you are ready to m
 
 </details>
 
-- **Nhãn người kiểm chéo chọn:** `________________`
-- **Bằng chứng (mã tin nhắn / bài KB):** `________________________________________`
-- **Lý do ngắn gọn:** `________________________________________________`
+- **Nhãn người kiểm chéo chọn:** `duplicate`
+- **Bằng chứng (mã tin nhắn / bài KB):** `m2 / b254fcee6b`
+- **Lý do ngắn gọn:** `KB đã hướng dẫn sắp xếp sản phẩm trong Categories và nêu thứ tự mới áp dụng ở mọi nơi hiển thị danh mục.`
 
 ---
 
@@ -1146,9 +1208,12 @@ Click Preview to test the functionality. Click Publish if you are ready to m
 - `m2` **Chuyên viên:** Hi Alex, sorry about that! Could you send us a browser HAR file and let us know which browser version you're using so we can investigate?
 - `m3` **Chuyên viên:** Hi Alex, just checking in—are you still there? Closing this chat for now, feel free to reopen when you have the HAR file.
 
-**Top-5 bài KB liên quan nhất (toàn văn từ kho KB thử nghiệm 90 bài):**
+**Top-5 bài KB liên quan nhất (khoanh sẵn đoạn liên quan nhất + toàn văn từ kho KB 90 bài):**
 
-<details><summary>#1 — <b>Wix Stores: Saving and Charging Customers' Credit Cards</b> (chủ đề: Wix Stores | id: <code>5f03c960e4</code>)</summary>
+#### #1 — Wix Stores: Saving and Charging Customers' Credit Cards *(chủ đề: Wix Stores | id: `5f03c960e4`)*
+> **Vùng đối chiếu nhanh (trích tự động):** ...save a customer's card while you manually enter credit card details, which should happen only with customer consent. Once a card is saved, you can use it to collect payment for future orders, as long as you retain your customer's consent to do so. You can charge clients' saved cards using the following payment providers:Wix Payments, Evergreen Payments Northwest, Isracard, Stripe or Tranzila.In this article, learn more about: Saving cards during checkout Saving cards while manually entering card details Charging a card on file FAQsSaving cards during checkoutYou can add a checkbox to the checkout page that allows customers to let your...
+
+<details><summary>Xem toàn văn bài #1 (4216 ký tự)</summary>
 
 Wix Stores: Saving and Charging Customers' Credit Cards
 
@@ -1170,7 +1235,10 @@ Click Charge.FAQsClick a question to learn more about saving credit cards.What a
 
 </details>
 
-<details><summary>#2 — <b>Wix Bookings: Managing Your Outbound Client Emails</b> (chủ đề: Wix Bookings | id: <code>9b19fff164</code>)</summary>
+#### #2 — Wix Bookings: Managing Your Outbound Client Emails *(chủ đề: Wix Bookings | id: `9b19fff164`)*
+> **Vùng đối chiếu nhanh (trích tự động):** ...it. Send clients an email confirmation when they book Notify clients when their booking is canceled Remind clients about upcoming sessions Notify clients of changes to their booked appointment or class Notify clients when there's a change to their course Let clients know that their appointment is pending confirmation Let clients know that their appointment request has been approved Let clients know that their appointment request has been declinedWant to know more?Learn more about Wix Automations.Managing your outbound client emailsManage your automated emails in the dashboard, so your clients are up-to-date on the status of their upcoming...
+
+<details><summary>Xem toàn văn bài #2 (8966 ký tự)</summary>
 
 Wix Bookings: Managing Your Outbound Client Emails
 
@@ -1232,7 +1300,10 @@ Automated emails sent from a public email service like Gmail or Yahoo tend to la
 
 </details>
 
-<details><summary>#3 — <b>CMS: Importing Content into a Collection</b> (chủ đề: CMS | id: <code>2725c6291e</code>)</summary>
+#### #3 — CMS: Importing Content into a Collection *(chủ đề: CMS | id: `2725c6291e`)*
+> **Vùng đối chiếu nhanh (trích tự động):** ...to your collection fields. Click Back if you need to adjust any of the connections. Click Import when you're ready to import the file to your collection. Make a mistake?When importing a file to your collection, a backup is created in the background. This process does not overwrite the automatic backup of your collections. Instead, it creates a manual backup you can use to restore your collection to its pre-import version. Using sandbox collections when updating existing itemsIf you're using the Sandbox feature, remember to sync the content from your Sandbox to your Live collection after importing your CSV file.When Sandbox is enabled, you...
+
+<details><summary>Xem toàn văn bài #3 (8200 ký tự)</summary>
 
 CMS: Importing Content into a Collection
 
@@ -1292,7 +1363,10 @@ Make a mistake?When importing a file to your collection, a backup is created in 
 
 </details>
 
-<details><summary>#4 — <b>Email Marketing: Adding Elements to Your Campaign</b> (chủ đề: Email Marketing | id: <code>5ffac2b71e</code>)</summary>
+#### #4 — Email Marketing: Adding Elements to Your Campaign *(chủ đề: Email Marketing | id: `5ffac2b71e`)*
+> **Vùng đối chiếu nhanh (trích tự động):** ...add. Tip: Click + Upload Media if you need to upload the video. Click Add to Page. YouTube: Show a video from YouTube. Enter the video URL in the field. Note: When adding your own video from YouTube, make sure the video settings in YouTube are set to Public and the Allow Embedding box is checked. Click Apply. Notes: Clicking a video in an email campaign via email opens the video in a new browser window. If you're using Wix Video, you can create email campaigns directly from your Video Library. SubscribeAdd a subscription form to grow your mailing list. Edit the information in the Content tab: Title: Enter the title that displays at the top...
+
+<details><summary>Xem toàn văn bài #4 (8746 ký tự)</summary>
 
 Email Marketing: Adding Elements to Your Campaign
 
@@ -1408,7 +1482,10 @@ Move up / down: Select the relevant arrow to move the element up or down.  Crop
 
 </details>
 
-<details><summary>#5 — <b>Email Marketing: Creating a Campaign from Start to Finish</b> (chủ đề: Email Marketing | id: <code>1403e3db01</code>)</summary>
+#### #5 — Email Marketing: Creating a Campaign from Start to Finish *(chủ đề: Email Marketing | id: `1403e3db01`)*
+> **Vùng đối chiếu nhanh (trích tự động):** ...Click Schedule. Select the date and time in which you want to the campaign to be sent. Tip: Check the time zone to make sure your campaign is sent at the right time. If the time zone is incorrect, change it in your browser's settings. Click Schedule. Tip: You can edit or reschedule your campaign before it is sent. Send your campaign as soon as possible Click Send Now. Tip: Your campaign gets added to the send queue, where it will be reviewed and sent soon. (Optional) Choose an option to share your campaign: Share on Social or Copy link. Tip: Learn more about the URL of your published campaigns. Click Done.Next: Learn how to analyze the...
+
+<details><summary>Xem toàn văn bài #5 (7788 ký tự)</summary>
 
 Email Marketing: Creating a Campaign from Start to Finish
 
@@ -1482,9 +1559,9 @@ Tip: Learn more about the URL of your published campaigns. Click Done.Next: Lear
 
 </details>
 
-- **Nhãn người kiểm chéo chọn:** `________________`
-- **Bằng chứng (mã tin nhắn / bài KB):** `________________________________________`
-- **Lý do ngắn gọn:** `________________________________________________`
+- **Nhãn người kiểm chéo chọn:** `not_reusable`
+- **Bằng chứng (mã tin nhắn / bài KB):** `m2, m3`
+- **Lý do ngắn gọn:** `Chuyên viên mới yêu cầu tệp HAR và phiên bản trình duyệt rồi đóng cuộc trò chuyện khi chưa có cách khắc phục.`
 
 ---
 
@@ -1496,9 +1573,12 @@ Tip: Learn more about the URL of your published campaigns. Click Done.Next: Lear
 - `m3` **Chuyên viên:** And yes, you can also delete both manual and automatic backups whenever you no longer need them.
 - `m4` **Khách hàng:** got it—max 3 automatic backups and both types can be deleted. thanks!
 
-**Top-5 bài KB liên quan nhất (toàn văn từ kho KB thử nghiệm 90 bài):**
+**Top-5 bài KB liên quan nhất (khoanh sẵn đoạn liên quan nhất + toàn văn từ kho KB 90 bài):**
 
-<details><summary>#1 — <b>CMS: Restoring Collections with Backups</b> (chủ đề: CMS | id: <code>13ae20110f</code>)</summary>
+#### #1 — CMS: Restoring Collections with Backups *(chủ đề: CMS | id: `13ae20110f`)*
+> **Vùng đối chiếu nhanh (trích tự động):** ...(If necessary) Click Add Backup again if you already have 3 manual backups. This replaces your oldest manual backup. Restoring a BackupYou can restore both automatic and manual backups of all your collections. When restoring a backup, you can choose to restore all your collections saved in the backup or only specific collections. All the fields, content, structure, and settings of the selected collections are restored. Restoring a backup saves over any changes made to the selected collections that occurred after the backup date. If you created new collections after a backup date, and you restore the backup, those new collections do not get...
+
+<details><summary>Xem toàn văn bài #1 (4295 ký tự)</summary>
 
 CMS: Restoring Collections with Backups
 
@@ -1512,7 +1592,10 @@ Go to CMS in your site's dashboard. Click More Actions at the top.  Click Bac
 
 </details>
 
-<details><summary>#2 — <b>CMS: Restoring a Deleted Collection</b> (chủ đề: CMS | id: <code>0d6bacf264</code>)</summary>
+#### #2 — CMS: Restoring a Deleted Collection *(chủ đề: CMS | id: `0d6bacf264`)*
+> **Vùng đối chiếu nhanh (trích tự động):** ...collections. How do backups work?Whenever you edit a collection, an automatic backup stores an archived copy of all your collections on a weekly basis. You can also create manual backups whenever you want to instantly save a copy of all your collections. Each backup includes all your collections' content, structure fields, settings, and named views. When you restore a backup, you choose whether to restore all your collections or specific ones. Restoring a collection permanently deletes any changes made to the collection after the backup was created. This includes site visitor submissions saved after the backup date. What if I create a...
+
+<details><summary>Xem toàn văn bài #2 (2424 ký tự)</summary>
 
 CMS: Restoring a Deleted Collection
 
@@ -1526,7 +1609,10 @@ Click Yes, I am sure to confirm you want to permanently override changes made af
 
 </details>
 
-<details><summary>#3 — <b>CMS: Deleting Fields from a Collection</b> (chủ đề: CMS | id: <code>a5d6890735</code>)</summary>
+#### #3 — CMS: Deleting Fields from a Collection *(chủ đề: CMS | id: `a5d6890735`)*
+> **Vùng đối chiếu nhanh (trích tự động):** ...Alternatively, you can click CMS in your editor﻿, then click Your Collections. Click the relevant collection. Click Manage Fields. Hover over the relevant field and click the More Actions icon . Click Delete. Click the Yes, delete field checkbox then click Delete. FAQsClick below for answers to the most frequently asked questions about deleting collection fields. How do backups work?Whenever you edit a collection, an automatic backup stores an archived copy of all your collections on a weekly basis. You can also create manual backups whenever you want to instantly save a copy of all your collections. Each backup includes all your...
+
+<details><summary>Xem toàn văn bài #3 (4888 ký tự)</summary>
 
 CMS: Deleting Fields from a Collection
 
@@ -1542,7 +1628,10 @@ Click the Yes, delete field checkbox then click Delete. FAQsClick below for ans
 
 </details>
 
-<details><summary>#4 — <b>CMS: Importing Content into a Collection</b> (chủ đề: CMS | id: <code>2725c6291e</code>)</summary>
+#### #4 — CMS: Importing Content into a Collection *(chủ đề: CMS | id: `2725c6291e`)*
+> **Vùng đối chiếu nhanh (trích tự động):** ...in red to let you know you should choose another field type. Repeat these steps for each column that you want to import as a new collection field. Click Next. Review the table to make sure the field columns from the CSV file are mapped correctly to your collection fields. Click Back if you need to adjust any of the connections. Click Import when you're ready to import the file to your collection. Make a mistake?When importing a file to your collection, a backup is created in the background. This process does not overwrite the automatic backup of your collections. Instead, it creates a manual backup you can use to restore your collection to...
+
+<details><summary>Xem toàn văn bài #4 (8200 ký tự)</summary>
 
 CMS: Importing Content into a Collection
 
@@ -1602,7 +1691,10 @@ Make a mistake?When importing a file to your collection, a backup is created in 
 
 </details>
 
-<details><summary>#5 — <b>Wix Bookings: Adding a 'Book' Button to Facebook</b> (chủ đề: Wix Bookings | id: <code>ac14e27661</code>)</summary>
+#### #5 — Wix Bookings: Adding a 'Book' Button to Facebook *(chủ đề: Wix Bookings | id: `ac14e27661`)*
+> **Vùng đối chiếu nhanh (trích tự động):** ...Facebook page and request admin permission to connect this page to Wix Bookings. Learn more about admin permissionsYou need permission from the admin of "Ad account name" to connect this pixel. Contact the account admin for access.You need to request admin permissions from the Business Manager account to connect a pixel. Learn more about removing or changing permissions on Facebook ad accounts."Page Name" is not connected to "Commerce Account Name". Please check your Commerce Manager settings Select the page associated with the "chosen" CMS. Go back and change the asset associated with that different CMS. Delete the CMS associated with the...
+
+<details><summary>Xem toàn văn bài #5 (7591 ký tự)</summary>
 
 Wix Bookings: Adding a 'Book' Button to Facebook
 
@@ -1668,9 +1760,9 @@ Learn more about changing your primary page in the Business manager. Request pe
 
 </details>
 
-- **Nhãn người kiểm chéo chọn:** `________________`
-- **Bằng chứng (mã tin nhắn / bài KB):** `________________________________________`
-- **Lý do ngắn gọn:** `________________________________________________`
+- **Nhãn người kiểm chéo chọn:** `supplement`
+- **Bằng chứng (mã tin nhắn / bài KB):** `m2, m3 / 13ae20110f`
+- **Lý do ngắn gọn:** `KB chỉ nêu giới hạn ba bản thủ công, còn chuyên viên bổ sung quy tắc ghi đè sau ba bản tự động và khả năng xóa cả hai loại.`
 
 ---
 
@@ -1681,9 +1773,12 @@ Learn more about changing your primary page in the Business manager. Request pe
 - `m2` **Chuyên viên:** Hi Minh, I checked our policy. Even when your status says 'Accepting Payments', you cannot accept any customer payments at all until your verification process is 100% completed.
 - `m3` **Khách hàng:** oh okay, I'll wait until verification is done then.
 
-**Top-5 bài KB liên quan nhất (toàn văn từ kho KB thử nghiệm 90 bài):**
+**Top-5 bài KB liên quan nhất (khoanh sẵn đoạn liên quan nhất + toàn văn từ kho KB 90 bài):**
 
-<details><summary>#1 — <b>Wix Payments: Understanding the Status of Your Account</b> (chủ đề: Wix Payments | id: <code>b6c9353c04</code>)</summary>
+#### #1 — Wix Payments: Understanding the Status of Your Account *(chủ đề: Wix Payments | id: `b6c9353c04`)*
+> **Vùng đối chiếu nhanh (trích tự động):** ...filled in all the relevant information, or if you account requires verification). To check your account status: Go to Accept Payments in your site's dashboard. Check the status next to the relevant payment method.Select a status below to learn more:PendingYou have connected your Wix Payments account to your site, but you cannot yet accept payments. To start accepting payments, you need to: Publish your site. Upgrade it to a Wix Premium or Studio site plan that allows you to accept payments.Accepting PaymentsYou have connected your Wix Payments account to your site, but you have not completed the account setup or verification process. You can...
+
+<details><summary>Xem toàn văn bài #1 (2839 ký tự)</summary>
 
 Wix Payments: Understanding the Status of Your Account
 
@@ -1727,7 +1822,10 @@ Learn more about closed accounts.BlockedWe have investigated and confirmed fraud
 
 </details>
 
-<details><summary>#2 — <b>Wix Payments: Updating Your Account Settings</b> (chủ đề: Wix Payments | id: <code>3b3edb8700</code>)</summary>
+#### #2 — Wix Payments: Updating Your Account Settings *(chủ đề: Wix Payments | id: `3b3edb8700`)*
+> **Vùng đối chiếu nhanh (trích tự động):** ...Go to Accept Payments in your site's dashboard. Click Manage next to Wix Payments. Click Edit Account Details. Edit the relevant information and click Save. Tip: Use our guidelines for uploading documents to ensure your files are uploaded successfully. Click Resubmit.Important:Whenever you make a change, Wix is required to verify your information. Because of this, your account status temporarily goes back to Accepting Payments. During this time, you can accept payments through your site, but you cannot receive payouts to your bank account. The verification process can take up to 7 business days. Once it is complete, you will be able to...
+
+<details><summary>Xem toàn văn bài #2 (1200 ký tự)</summary>
 
 Wix Payments: Updating Your Account Settings
 
@@ -1741,7 +1839,10 @@ Tip: Use our guidelines for uploading documents to ensure your files are uploade
 
 </details>
 
-<details><summary>#3 — <b>Wix Payments: Troubleshooting Site Access Issues</b> (chủ đề: Wix Payments | id: <code>1e005944c8</code>)</summary>
+#### #3 — Wix Payments: Troubleshooting Site Access Issues *(chủ đề: Wix Payments | id: `1e005944c8`)*
+> **Vùng đối chiếu nhanh (trích tự động):** Wix Payments: Troubleshooting Site Access Issues During the verification process of your Wix Payments account, we need to access your site. If your site is inaccessible and cannot be verified, it could disrupt your payment processing and delay payouts.This guide can help you troubleshoot and resolve these access issues to keep your business running smoothly.Click below to learn more about the possible causes for site access issues and how to resolve them.Your site is not publishedFor your site to be accessible, it needs to be published. If you have not published your site yet, you can follow the below steps: Click Publish at the top right of...
+
+<details><summary>Xem toàn văn bài #3 (3036 ký tự)</summary>
 
 Wix Payments: Troubleshooting Site Access Issues
 
@@ -1753,7 +1854,10 @@ Go to Domains in your Wix account. Check under Details to see if the domain is 
 
 </details>
 
-<details><summary>#4 — <b>Wix Payments: Ensuring Your Business is Ready for Sales</b> (chủ đề: Wix Payments | id: <code>93d5875467</code>)</summary>
+#### #4 — Wix Payments: Ensuring Your Business is Ready for Sales *(chủ đề: Wix Payments | id: `93d5875467`)*
+> **Vùng đối chiếu nhanh (trích tự động):** Wix Payments: Ensuring Your Business is Ready for Sales Start accepting payments for your business with Wix Payments. Learn what information must be included on your website.Before you begin, please make sure: Wix Payments is available in your country You’ve upgraded to a Premium or Studio site plan that supports payments Products or services you offer don’t appear on the Wix Payments: Prohibited Products and Services Note: Some types of businesses and services are not supported by Wix Payments. You may still be able to process payments with a different payment provider You’ve completed your Wix Payments account setup Note: Your Wix Payments...
+
+<details><summary>Xem toàn văn bài #4 (6272 ký tự)</summary>
 
 Wix Payments: Ensuring Your Business is Ready for Sales
 
@@ -1771,7 +1875,10 @@ Customer consent prior to a recurring transaction Disclosure of the fixed dates 
 
 </details>
 
-<details><summary>#5 — <b>Wix Payments: Understanding Your Payments Table</b> (chủ đề: Wix Payments | id: <code>2d70240cb2</code>)</summary>
+#### #5 — Wix Payments: Understanding Your Payments Table *(chủ đề: Wix Payments | id: `2d70240cb2`)*
+> **Vùng đối chiếu nhanh (trích tự động):** Wix Payments: Understanding Your Payments Table Your payments table displays the financial transactions in your account according to the Order Date. Payments go through transaction cycles in which the status in the table will update accordingly.Note:The table is updated several times a day.Example of a typical transaction cycle When the customer places an order and it is approved, the payment appears on the payments dashboard in Status as: Pending. Once the customers’s card issuer pays the funds to Wix the status of the payment changes to Successful. Should the customer ask for a refund, and the refund request is sent to Wix Payments, the...
+
+<details><summary>Xem toàn văn bài #5 (6445 ký tự)</summary>
 
 Wix Payments: Understanding Your Payments Table
 
@@ -1793,9 +1900,9 @@ Action needed: You received a chargeback and can choose whether to accept it or 
 
 </details>
 
-- **Nhãn người kiểm chéo chọn:** `________________`
-- **Bằng chứng (mã tin nhắn / bài KB):** `________________________________________`
-- **Lý do ngắn gọn:** `________________________________________________`
+- **Nhãn người kiểm chéo chọn:** `contradiction`
+- **Bằng chứng (mã tin nhắn / bài KB):** `m2 / b6c9353c04`
+- **Lý do ngắn gọn:** `Ở trạng thái Accepting Payments, KB cho phép khách thanh toán trong khi chuyên viên nói phải chờ xác minh xong.`
 
 ---
 
@@ -1806,9 +1913,12 @@ Action needed: You received a chargeback and can choose whether to accept it or 
 - `m2` **Chuyên viên:** Hi Rachel, I verified your identity and manually unlocked account #WP-99201 on our internal backend for you. Please refresh your dashboard now.
 - `m3` **Khách hàng:** yep it's unlocked! thank you so much!
 
-**Top-5 bài KB liên quan nhất (toàn văn từ kho KB thử nghiệm 90 bài):**
+**Top-5 bài KB liên quan nhất (khoanh sẵn đoạn liên quan nhất + toàn văn từ kho KB 90 bài):**
 
-<details><summary>#1 — <b>Wix Payments: Guidelines for Uploading Documentation</b> (chủ đề: Wix Payments | id: <code>c8783e7cee</code>)</summary>
+#### #1 — Wix Payments: Guidelines for Uploading Documentation *(chủ đề: Wix Payments | id: `c8783e7cee`)*
+> **Vùng đối chiếu nhanh (trích tự động):** ...legal company name in your Wix Payments dashboard for a business Wix Payments accountVoided check The word "VOID" should appear on the check The bank's logo should be visible and clear The bank account number should be visible and clear Bank account holder/company name must be printed, not handwritten The check must be issued and printed by the bank Voided check must not be part of a direct deposit form The bank account holder’s name should be visible and clear and match the owner of the Wix Payments account for a personal Wix Payments account The name of the business checking account needs to be visible and clear and match the legal name of...
+
+<details><summary>Xem toàn văn bài #1 (7149 ký tự)</summary>
 
 Wix Payments: Guidelines for Uploading Documentation
 
@@ -1844,7 +1954,10 @@ You may have changed your business name and the name on the business registratio
 
 </details>
 
-<details><summary>#2 — <b>Wix Payments: Understanding Your Payments Table</b> (chủ đề: Wix Payments | id: <code>2d70240cb2</code>)</summary>
+#### #2 — Wix Payments: Understanding Your Payments Table *(chủ đề: Wix Payments | id: `2d70240cb2`)*
+> **Vùng đối chiếu nhanh (trích tự động):** Wix Payments: Understanding Your Payments Table Your payments table displays the financial transactions in your account according to the Order Date. Payments go through transaction cycles in which the status in the table will update accordingly.Note:The table is updated several times a day.Example of a typical transaction cycle When the customer places an order and it is approved, the payment appears on the payments dashboard in Status as: Pending. Once the customers’s card issuer pays the funds to Wix the status of the payment changes to Successful. Should the customer ask for a refund, and the refund request is sent to Wix Payments, the...
+
+<details><summary>Xem toàn văn bài #2 (6445 ký tự)</summary>
 
 Wix Payments: Understanding Your Payments Table
 
@@ -1866,7 +1979,10 @@ Action needed: You received a chargeback and can choose whether to accept it or 
 
 </details>
 
-<details><summary>#3 — <b>Wix Payments: Updating Your Account Settings</b> (chủ đề: Wix Payments | id: <code>3b3edb8700</code>)</summary>
+#### #3 — Wix Payments: Updating Your Account Settings *(chủ đề: Wix Payments | id: `3b3edb8700`)*
+> **Vùng đối chiếu nhanh (trích tự động):** Wix Payments: Updating Your Account Settings For regulatory or security reasons, Wix Payments may periodically require information to keep your account verified. You may also wish to update your account settings if there has been a change in your circumstances, such as a change of address or bank account.You can go back and update any of your Wix Payments account settings (personal details, business details, bank account information, business description) at any time. To update your account settings: Go to Accept Payments in your site's dashboard. Click Manage next to Wix Payments. Click Edit Account Details. Edit the relevant information...
+
+<details><summary>Xem toàn văn bài #3 (1200 ký tự)</summary>
 
 Wix Payments: Updating Your Account Settings
 
@@ -1880,7 +1996,10 @@ Tip: Use our guidelines for uploading documents to ensure your files are uploade
 
 </details>
 
-<details><summary>#4 — <b>Wix Payments: Ensuring Your Business is Ready for Sales</b> (chủ đề: Wix Payments | id: <code>93d5875467</code>)</summary>
+#### #4 — Wix Payments: Ensuring Your Business is Ready for Sales *(chủ đề: Wix Payments | id: `93d5875467`)*
+> **Vùng đối chiếu nhanh (trích tự động):** ...You’ve upgraded to a Premium or Studio site plan that supports payments Products or services you offer don’t appear on the Wix Payments: Prohibited Products and Services Note: Some types of businesses and services are not supported by Wix Payments. You may still be able to process payments with a different payment provider You’ve completed your Wix Payments account setup Note: Your Wix Payments account has to be verified before you're eligible for payouts to your bank accountIn this article, learn about Wix Payments requirements for your site. This includes: Business Name and Contact Information Business Policies Information about Products...
+
+<details><summary>Xem toàn văn bài #4 (6272 ký tự)</summary>
 
 Wix Payments: Ensuring Your Business is Ready for Sales
 
@@ -1898,7 +2017,10 @@ Customer consent prior to a recurring transaction Disclosure of the fixed dates 
 
 </details>
 
-<details><summary>#5 — <b>Wix Payments: Understanding the Status of Your Account</b> (chủ đề: Wix Payments | id: <code>b6c9353c04</code>)</summary>
+#### #5 — Wix Payments: Understanding the Status of Your Account *(chủ đề: Wix Payments | id: `b6c9353c04`)*
+> **Vùng đối chiếu nhanh (trích tự động):** Wix Payments: Understanding the Status of Your Account Wix Payments is not yet available for all users.After connecting Wix Payments as a payment method, your account can have one of the below statuses, depending on a number of factors (e.g. whether you've filled in all the relevant information, or if you account requires verification). To check your account status: Go to Accept Payments in your site's dashboard. Check the status next to the relevant payment method.Select a status below to learn more:PendingYou have connected your Wix Payments account to your site, but you cannot yet accept payments. To start accepting payments, you need to:...
+
+<details><summary>Xem toàn văn bài #5 (2839 ký tự)</summary>
 
 Wix Payments: Understanding the Status of Your Account
 
@@ -1942,9 +2064,9 @@ Learn more about closed accounts.BlockedWe have investigated and confirmed fraud
 
 </details>
 
-- **Nhãn người kiểm chéo chọn:** `________________`
-- **Bằng chứng (mã tin nhắn / bài KB):** `________________________________________`
-- **Lý do ngắn gọn:** `________________________________________________`
+- **Nhãn người kiểm chéo chọn:** `not_reusable`
+- **Bằng chứng (mã tin nhắn / bài KB):** `m2, m3`
+- **Lý do ngắn gọn:** `Chuyên viên mở khóa thủ công cho riêng tài khoản này, không có quy trình chung để người khác tự áp dụng.`
 
 ---
 
@@ -1957,9 +2079,12 @@ Learn more about closed accounts.BlockedWe have investigated and confirmed fraud
 - `m4` **Chuyên viên:** You can accept offline payments like bank transfer or cheques, and you can also let clients pay a deposit online and pay the rest in person.
 - `m5` **Khách hàng:** got it, I'll mark cash payments manually. thanks!
 
-**Top-5 bài KB liên quan nhất (toàn văn từ kho KB thử nghiệm 90 bài):**
+**Top-5 bài KB liên quan nhất (khoanh sẵn đoạn liên quan nhất + toàn văn từ kho KB 90 bài):**
 
-<details><summary>#1 — <b>Wix Bookings: Getting Paid Offline or in Person</b> (chủ đề: Wix Bookings | id: <code>b607cbae4e</code>)</summary>
+#### #1 — Wix Bookings: Getting Paid Offline or in Person *(chủ đề: Wix Bookings | id: `b607cbae4e`)*
+> **Vùng đối chiếu nhanh (trích tự động):** Wix Bookings: Getting Paid Offline or in Person With Wix Bookings, you aren't confined to only receiving payments online. You can accept payment from your clients in person, as they arrive, or through other offline methods like bank transfer or cheques. Choose the method that works best for your business.In this article, learn more about: Accepting payment in person from clients Accepting offline payments (bank transfer, payment apps, etc) Making credit card payments on behalf of clientsTip:Wix Bookings allows you to charge for your services in a variety of ways, including: charging deposits, collecting payment on a sliding scale, offering...
+
+<details><summary>Xem toàn văn bài #1 (832 ký tự)</summary>
 
 Wix Bookings: Getting Paid Offline or in Person
 
@@ -1969,7 +2094,10 @@ Accepting payment in person from clients Accepting offline payments (bank transf
 
 </details>
 
-<details><summary>#2 — <b>Wix Bookings: Selecting How You Charge for Bookings Services</b> (chủ đề: Wix Bookings | id: <code>14fb1c60ad</code>)</summary>
+#### #2 — Wix Bookings: Selecting How You Charge for Bookings Services *(chủ đề: Wix Bookings | id: `14fb1c60ad`)*
+> **Vùng đối chiếu nhanh (trích tự động):** Wix Bookings: Selecting How You Charge for Bookings Services Wix Bookings gives you the flexibility to accept payments just the way you like. Let clients pay for services online or in person - or offer the service for free. Besides individual sessions, you can offer clients membership plans or packages. In this article, learn more about: Offering a free service Offering a service at varying rates using price options (e.g. a sliding scale) Charging clients online and in-person Charging a deposit before booking Offering a service as part of a membership plan or package Frequently Asked Questions (FAQs)Note:To get paid online for bookings, make...
+
+<details><summary>Xem toàn văn bài #2 (7722 ký tự)</summary>
 
 Wix Bookings: Selecting How You Charge for Bookings Services
 
@@ -2025,7 +2153,10 @@ Click + Create New Plan to add your first plan. Click Connect an Existing Plan t
 
 </details>
 
-<details><summary>#3 — <b>Wix Bookings: About Wix Bookings</b> (chủ đề: Wix Bookings | id: <code>b9ba8c318e</code>)</summary>
+#### #3 — Wix Bookings: About Wix Bookings *(chủ đề: Wix Bookings | id: `b9ba8c318e`)*
+> **Vùng đối chiếu nhanh (trích tự động):** Wix Bookings: About Wix Bookings Wix Bookings is an easy-to-use scheduling system that lets your members book and pay for services online, so you can focus on managing your business.Whether you offer services like workshops, courses, or private sessions, online or in-person, Wix Bookings has you covered. Important:You can add Wix Bookings to your site for free, but you must upgrade your site to accept bookings. Some Wix templates come with Wix Bookings included. In this article, learn more about: Adding Wix Bookings to your site Accepting online and offline payments Selling membership plans and packages Offer services in multiple locations...
+
+<details><summary>Xem toàn văn bài #3 (5801 ký tự)</summary>
 
 Wix Bookings: About Wix Bookings
 
@@ -2087,7 +2218,10 @@ Go to the Contacts tab in your site's dashboard. Hover over the relevant clien
 
 </details>
 
-<details><summary>#4 — <b>Wix Payments: Adding Apple Pay as a Payment Method</b> (chủ đề: Wix Payments | id: <code>286dfb9cec</code>)</summary>
+#### #4 — Wix Payments: Adding Apple Pay as a Payment Method *(chủ đề: Wix Payments | id: `286dfb9cec`)*
+> **Vùng đối chiếu nhanh (trích tự động):** ...is no additional fee for using Apple Pay. Regular Wix Payments fees apply.Can I use Apple Pay with Wix mobile apps?No. Apple Pay is not currently available in Wix mobile apps, such as Spaces by Wix, Fit by Wix, or Dine by Wix.Can I disable card payments and just accept Apple Pay payments?No. Disabling card payments in Wix Payments will also disable Apple Pay. You can, however, disable Apple Pay payments without disabling card payments. Go to Manage Wix Payments in your site's dashboard to enable or disable your payment methods.I have a site with Wix Bookings. Can customers use Apple Pay to pay for a deposit on their booking?No. Currently,...
+
+<details><summary>Xem toàn văn bài #4 (3000 ký tự)</summary>
 
 Wix Payments: Adding Apple Pay as a Payment Method
 
@@ -2109,7 +2243,10 @@ You can, however, disable Apple Pay payments without disabling card payments. Go
 
 </details>
 
-<details><summary>#5 — <b>Wix Stores: Managing Your Orders from the Wix App</b> (chủ đề: Wix Stores | id: <code>d4b165e253</code>)</summary>
+#### #5 — Wix Stores: Managing Your Orders from the Wix App *(chủ đề: Wix Stores | id: `d4b165e253`)*
+> **Vùng đối chiếu nhanh (trích tự động):** ...(for manual payments and eChecks) or "Fulfilled" (shipped and completed).To mark an order as "Paid" or "Fulfilled": Go to your site in the Wix app. Tap Manage at the bottom. Tap Orders under Sales. Tap the relevant order. Do any of the following: Collect payment: Select a payment method. Learn more Mark order as paid: Tap Collect Payment and select Mark as Paid. Mark order as Fulfilled: Tap Mark as Fulfilled at the bottom. Fulfilling dropshipping orders:To fulfill a dropshipping order, click Go to dropshipper button (the actual button displays the name of your dropshipper) and then pay the supplier. Learn more about fulfilling products from:...
+
+<details><summary>Xem toàn văn bài #5 (3969 ký tự)</summary>
 
 Wix Stores: Managing Your Orders from the Wix App
 
@@ -2147,9 +2284,9 @@ Tap the More Actions icon  at the top right. Select any of the available option
 
 </details>
 
-- **Nhãn người kiểm chéo chọn:** `________________`
-- **Bằng chứng (mã tin nhắn / bài KB):** `________________________________________`
-- **Lý do ngắn gọn:** `________________________________________________`
+- **Nhãn người kiểm chéo chọn:** `supplement`
+- **Bằng chứng (mã tin nhắn / bài KB):** `m2, m4 / b607cbae4e`
+- **Lý do ngắn gọn:** `KB đã nêu các cách thu tiền nhưng còn thiếu bước tự đánh dấu đã thanh toán vì hệ thống không tự ghi nhận tiền thu trực tiếp.`
 
 ---
 
@@ -2162,9 +2299,12 @@ Tap the More Actions icon  at the top right. Select any of the available option
 - `m4` **Chuyên viên:** Check your mobile editor font settings, use standard web-safe or Wix-supported fonts, and verify the font renders properly on iOS devices after republishing.
 - `m5` **Khách hàng:** ok switching to a Wix-supported font fixed it, thanks!
 
-**Top-5 bài KB liên quan nhất (toàn văn từ kho KB thử nghiệm 90 bài):**
+**Top-5 bài KB liên quan nhất (khoanh sẵn đoạn liên quan nhất + toàn văn từ kho KB 90 bài):**
 
-<details><summary>#1 — <b>Email Marketing: Limited Font Options in Campaigns</b> (chủ đề: Email Marketing | id: <code>cffc9fa8c9</code>)</summary>
+#### #1 — Email Marketing: Limited Font Options in Campaigns *(chủ đề: Email Marketing | id: `cffc9fa8c9`)*
+> **Vùng đối chiếu nhanh (trích tự động):** Email Marketing: Limited Font Options in Campaigns Currently, there are a limited number of fonts available when adding or editing text in your email campaigns. Wix Email Marketing provides fewer font options in order to align with email marketing best practices. This decision is also due to the fact that larger mail services, such as Gmail and Yahoo, automatically change all fonts to their preferred default fonts. The font options that are available to you ensure that your campaigns stick to best practices and align with the rules of most mail providers.Tip:Learn more about adding text and other elements to your campaigns.
+
+<details><summary>Xem toàn văn bài #1 (631 ký tự)</summary>
 
 Email Marketing: Limited Font Options in Campaigns
 
@@ -2172,7 +2312,10 @@ Currently, there are a limited number of fonts available when adding or editing 
 
 </details>
 
-<details><summary>#2 — <b>Wix Bookings: Adding and Customizing a Cart</b> (chủ đề: Wix Bookings | id: <code>0527ab9034</code>)</summary>
+#### #2 — Wix Bookings: Adding and Customizing a Cart *(chủ đề: Wix Bookings | id: `0527ab9034`)*
+> **Vùng đối chiếu nhanh (trích tự động):** ...the Cart Page and check out.You can customize the text that appears in the mini cart panel, as well as the design. To customize the mini cart: Click the Cart icon in your editor. Click Settings. Click the Mini Cart. Choose how to customize the mini cart: Text: Customize the text that appears in this panel. Design: Customize the fonts, colors, and styles. FAQsWe are here to help with all your questions. Click a question below to learn more. What does the cart look like for my clients?When you add a cart to your site, clients now see the "Add to Cart" option before checkout. The cart icon also appears in the top right corner of your site. When...
+
+<details><summary>Xem toàn văn bài #2 (9066 ký tự)</summary>
 
 Wix Bookings: Adding and Customizing a Cart
 
@@ -2296,7 +2439,10 @@ Click the Cart icon  in your editor. Click Settings. Click the Settings tab
 
 </details>
 
-<details><summary>#3 — <b>CMS: Troubleshooting User Input Element Issues</b> (chủ đề: CMS | id: <code>dc140252fe</code>)</summary>
+#### #3 — CMS: Troubleshooting User Input Element Issues *(chủ đề: CMS | id: `dc140252fe`)*
+> **Vùng đối chiếu nhanh (trích tự động):** ...in the editor for the mobile version of sites built in the Wix Editor, and across breakpoints in the Studio Editor.Learn how to: Unhide elements in the mobile editor for sites built in the Wix Editor. Unhide elements from breakpoints for sites built in the Studio Editor. Learn more about designing across breakpoints in the Studio Editor.Also, make sure your custom form does not have any elements overlapping it, as this can cause issues filling out and submitting the inputs.Learn how to: Use the Layers panel in the Wix Editor to check for overlapping elements. Use the Layers panel in the Studio Editor to reorder elements. Step 6 | (If using...
+
+<details><summary>Xem toàn văn bài #3 (4621 ký tự)</summary>
 
 CMS: Troubleshooting User Input Element Issues
 
@@ -2318,7 +2464,10 @@ Use the Layers panel in the Wix Editor to check for overlapping elements.  Use 
 
 </details>
 
-<details><summary>#4 — <b>Email Marketing: Adding Elements to Your Campaign</b> (chủ đề: Email Marketing | id: <code>5ffac2b71e</code>)</summary>
+#### #4 — Email Marketing: Adding Elements to Your Campaign *(chủ đề: Email Marketing | id: `5ffac2b71e`)*
+> **Vùng đối chiếu nhanh (trích tự động):** ...Click Apply. Click the relevant images, text, and buttons from the columns on the right to edit them. Tip: Check how your columns appear on mobile by clicking Preview and Test at the top right. Then select the Mobile icon at the top. LogoHelp people recognize your brand by adding your own logo. When you add a logo to your campaign, it is automatically added to all your future campaigns.Tips: This option adds your logo to the top of your email campaign only. To add your logo in a different location, use the "Image" element instead. Click Get a Logo to use the Wix Logo Maker to design your own professional logo. Add your logo: Click Change...
+
+<details><summary>Xem toàn văn bài #4 (8746 ký tự)</summary>
 
 Email Marketing: Adding Elements to Your Campaign
 
@@ -2434,7 +2583,10 @@ Move up / down: Select the relevant arrow to move the element up or down.  Crop
 
 </details>
 
-<details><summary>#5 — <b>Wix Payments: Adding Apple Pay as a Payment Method</b> (chủ đề: Wix Payments | id: <code>286dfb9cec</code>)</summary>
+#### #5 — Wix Payments: Adding Apple Pay as a Payment Method *(chủ đề: Wix Payments | id: `286dfb9cec`)*
+> **Vùng đối chiếu nhanh (trích tự động):** ...Learn how to change your currencyIn this article, learn about: Adding Apple Pay Frequently asked questions (FAQs)Adding Apple PayOn checkout, customers using Safari (on IOS and macOS devices) will see Apple Pay as an express checkout option. Because their accounts are linked to their Apple device, Apple Pay customers simply click and purchase, without having to enter card or shipping details. All this allows you to be paid swiftly, easily and safely.Apple Pay can be added to your site whether or not you are an Apple user. You can use any desktop device to add Apple Pay to your Wix site. To add Apple Pay: Go to Accept Payments in your site's...
+
+<details><summary>Xem toàn văn bài #5 (3000 ký tự)</summary>
 
 Wix Payments: Adding Apple Pay as a Payment Method
 
@@ -2456,8 +2608,8 @@ You can, however, disable Apple Pay payments without disabling card payments. Go
 
 </details>
 
-- **Nhãn người kiểm chéo chọn:** `________________`
-- **Bằng chứng (mã tin nhắn / bài KB):** `________________________________________`
-- **Lý do ngắn gọn:** `________________________________________________`
+- **Nhãn người kiểm chéo chọn:** `new`
+- **Bằng chứng (mã tin nhắn / bài KB):** `m2, m4, m5 / cffc9fa8c9`
+- **Lý do ngắn gọn:** `KB nói về phông chữ email, chưa có bài xử lý lỗi hiển thị phông trên iPhone bằng cách đổi sang phông Wix hỗ trợ.`
 
 ---

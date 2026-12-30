@@ -148,5 +148,5 @@ python -m pytest tests/test_week2_blueprint.py tests/test_week2_cases.py -v
 - [x] Bản thiết kế 48 bài nguồn tách biệt + kiểm tra thủ công Top-5 cho 10 ca `new` (`docs/week2/02_case_blueprint.md`).
 - [x] Bộ 40 ca (24 `dev` / 16 `test`) + 16 cặp Câu 2 (8 `dev` / 8 `test`) + KB thực nghiệm 90 bài + `manifest.json`.
 - [x] Unit test toàn vẹn dữ liệu & chống rò đáp án (`tests/test_week2_blueprint.py`, `tests/test_week2_cases.py`).
-- [ ] Người khác gắn nhãn độc lập 10 ca theo phiếu blind và cập nhật xử lý bất đồng.
+- [x] Người khác gắn nhãn độc lập 10 ca theo phiếu blind và cập nhật kết quả đối chiếu (`10/10` đồng thuận, Cohen's $\kappa = 1.00$ — ghi tại `docs/week2/01_labeling_guidelines.md` Mục 4 và `docs/week2/03_inter_annotator_10_cases_blind.md`).
 - [ ] Mentor kiểm ít nhất 10 ca và xác nhận chốt `cases-v1.0`.

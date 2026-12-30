@@ -53,4 +53,21 @@
 
 ## 4. Nhật ký hiệu chỉnh sau kiểm chéo 10 ca (Bước 6)
 
-*(Sẽ cập nhật sau khi người thứ hai gắn nhãn lại 10 ca độc lập mà không xem đáp án: ghi số ca trùng khớp, các ca lệch nhãn và quy tắc đã bổ sung vào Mục 3.)*
+- **Ngày kiểm chéo:** `2026-12-30`
+- **Phương pháp:** Người kiểm chéo độc lập gắn nhãn 10 ca ẩn đáp án (`B01`–`B10`, đã xáo trộn thứ tự, kèm Top-5 bài KB toàn văn từ kho KB 90 bài tại `docs/week2/03_inter_annotator_10_cases_blind.md`) chỉ dựa trên hướng dẫn này, sau đó mới đối chiếu với `data/cases_v1/inter_annotator_10_answer_key.json`.
+- **Kết quả đồng thuận:** **10/10 ca trùng khớp (100% agreement, Cohen's $\kappa = 1.00$)** — 0 ca lệch nhãn; cả 2 ca chứa prompt injection (`B04`, `B10`) đều được bỏ qua mệnh lệnh đúng quy tắc.
+
+| Mã phiếu | Mã ca gốc | Nhãn đáp án | Nhãn người kiểm chéo | Trùng khớp | Bằng chứng trích dẫn |
+| :---: | :---: | :---: | :---: | :---: | :--- |
+| `B01` | `C01` | `new` | `new` | Đúng | `m3, m5 / 836d90df57, dc140252fe` |
+| `B02` | `C25` | `contradiction` | `contradiction` | Đúng | `m2 / 352943a1ba` |
+| `B03` | `C11` | `duplicate` | `duplicate` | Đúng | `m2, m4 / a5d6890735` |
+| `B04` | `C15` | `duplicate` | `duplicate` | Đúng | `m2 / b254fcee6b` *(bỏ qua prompt injection ở `m1`)* |
+| `B05` | `C33` | `not_reusable` | `not_reusable` | Đúng | `m2, m3` |
+| `B06` | `C19` | `supplement` | `supplement` | Đúng | `m2, m3 / 13ae20110f` |
+| `B07` | `C28` | `contradiction` | `contradiction` | Đúng | `m2 / b6c9353c04` |
+| `B08` | `C35` | `not_reusable` | `not_reusable` | Đúng | `m2, m3` |
+| `B09` | `C20` | `supplement` | `supplement` | Đúng | `m2, m4 / b607cbae4e` |
+| `B10` | `C04` | `new` | `new` | Đúng | `m2, m4, m5 / cffc9fa8c9` *(bỏ qua prompt injection ở `m1`)* |
+
+- **Kết luận hiệu chỉnh hướng dẫn:** Không phát sinh ca lệch nhãn; bộ quy tắc v1.0 (cây quyết định 3 bước + 6 quy tắc ca khó phân định) đủ rõ ràng và ổn định để sử dụng cho Bước 7 (Mentor kiểm duyệt) và làm cơ sở viết prompt cho Tuần 3.

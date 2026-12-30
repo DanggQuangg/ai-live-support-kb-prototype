@@ -110,6 +110,49 @@ class SimpleBM25:
         return [(self.articles[idx], round(sc, 4)) for sc, idx in scores[:top_k]]
 
 
+def extract_best_passage(query: str, contents: str, window_chars: int = 650, step_chars: int = 250) -> str:
+    """Blind-safe helper: pick the passage in `contents` with highest token overlap
+    against `query` (conversation text), without ever touching ground truth.
+    """
+    cleaned = " ".join(contents.split())
+    if len(cleaned) <= window_chars:
+        return cleaned
+
+    q_set = set(tokenize(query))
+    best_score = -1.0
+    best_start = 0
+
+    for start in range(0, max(1, len(cleaned) - window_chars + 1), step_chars):
+        end = min(len(cleaned), start + window_chars)
+        window = cleaned[start:end]
+        w_tokens = tokenize(window)
+        if not w_tokens:
+            continue
+        # Score by unique query term matches + light term-frequency bonus
+        unique_hits = sum(1 for t in set(w_tokens) if t in q_set)
+        tf_hits = sum(1 for t in w_tokens if t in q_set)
+        score = unique_hits * 2.0 + tf_hits * 0.25
+        if score > best_score:
+            best_score = score
+            best_start = start
+
+    # Snap start/end cleanly to word boundaries
+    s = best_start
+    if s > 0:
+        ws = cleaned.find(" ", s, min(len(cleaned), s + 30))
+        if ws != -1:
+            s = ws + 1
+    e = min(len(cleaned), s + window_chars)
+    if e < len(cleaned):
+        ws_end = cleaned.rfind(" ", s, e)
+        if ws_end > s + window_chars // 2:
+            e = ws_end
+
+    prefix = "..." if s > 0 else ""
+    suffix = "..." if e < len(cleaned) else ""
+    return f"{prefix}{cleaned[s:e].strip()}{suffix}"
+
+
 def main() -> None:
     cases = load_jsonl(ALL_CASES_PATH)
     pairs = load_jsonl(ALL_PAIRS_PATH)
@@ -178,7 +221,9 @@ def main() -> None:
         "",
         "> **Hướng dẫn dành cho người kiểm chéo:**",
         "> 1. Đọc trước tài liệu hướng dẫn gắn nhãn tại `docs/week2/01_labeling_guidelines.md`.",
-        "> 2. Với mỗi ca (`B01`–`B10`, đã được xáo trộn thứ tự ngẫu nhiên), đọc **Hội thoại** và **Top-5 bài KB liên quan nhất** được truy xuất tự động từ kho KB thử nghiệm 90 bài (bấm mở từng bài để đọc toàn văn).",
+        "> 2. Với mỗi ca (`B01`–`B10`, đã được xáo trộn thứ tự ngẫu nhiên), đọc **Hội thoại** và **Top-5 bài KB liên quan nhất** được truy xuất tự động từ kho KB thử nghiệm 90 bài.",
+        ">    - Dưới mỗi bài KB đã **khoanh sẵn đoạn liên quan nhất (trích tự động theo từ khóa hội thoại)** để bạn đối chiếu nhanh mà không cần đọc toàn bộ bài từ đầu tới cuối.",
+        ">    - Nếu cần kiểm tra ngữ cảnh xung quanh, bấm mở mục **`Xem toàn văn`** ngay bên dưới từng đoạn trích.",
         "> 3. Chọn **1 trong 5 nhãn**: `new`, `duplicate`, `supplement`, `contradiction`, `not_reusable` và ghi ngắn gọn lý do + mã bài KB/tin nhắn làm bằng chứng.",
         "> 4. Tuyệt đối **không mở** `cases_dev.jsonl`, `blueprint.json` hay `inter_annotator_10_answer_key.json` trước khi gắn nhãn xong.",
         "",
@@ -234,12 +279,18 @@ def main() -> None:
             speaker = "Khách hàng" if m["role"] == "customer" else "Chuyên viên"
             md_lines.append(f"- `{m['msg_id']}` **{speaker}:** {m['text']}")
         md_lines.append("")
-        md_lines.append("**Top-5 bài KB liên quan nhất (toàn văn từ kho KB thử nghiệm 90 bài):**")
+        md_lines.append("**Top-5 bài KB liên quan nhất (khoanh sẵn đoạn liên quan nhất + toàn văn từ kho KB 90 bài):**")
         md_lines.append("")
         for kb_item in candidate_articles:
+            passage = extract_best_passage(conv_query, kb_item["contents"])
             md_lines.append(
-                f"<details><summary>#{kb_item['rank']} — <b>{kb_item['title']}</b> "
-                f"(chủ đề: {kb_item['topic']} | id: <code>{kb_item['article_id'][:10]}</code>)</summary>"
+                f"#### #{kb_item['rank']} — {kb_item['title']} "
+                f"*(chủ đề: {kb_item['topic']} | id: `{kb_item['article_id'][:10]}`)*"
+            )
+            md_lines.append(f"> **Vùng đối chiếu nhanh (trích tự động):** {passage}")
+            md_lines.append("")
+            md_lines.append(
+                f"<details><summary>Xem toàn văn bài #{kb_item['rank']} ({len(kb_item['contents'])} ký tự)</summary>"
             )
             md_lines.append("")
             md_lines.append(kb_item["contents"].replace("\n", "\n\n"))
