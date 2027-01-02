@@ -50,7 +50,6 @@ def main() -> None:
         help=f"Local embedding model name (default: {DEFAULT_LOCAL_EMBEDDING_MODEL}).",
     )
     parser.add_argument("--rebuild-index", action="store_true")
-    parser.add_argument("--no-chunking", action="store_true")
     parser.add_argument("--chunk-size", type=int, default=DEFAULT_CHUNK_SIZE)
     parser.add_argument("--chunk-overlap", type=int, default=DEFAULT_CHUNK_OVERLAP)
     args = parser.parse_args()
@@ -69,7 +68,7 @@ def main() -> None:
         retriever = EmbeddingRetriever.build(
             articles=articles,
             provider=provider,
-            use_chunking=not args.no_chunking,
+            use_chunking=True,
             chunk_size=args.chunk_size,
             chunk_overlap=args.chunk_overlap,
         )
@@ -80,7 +79,7 @@ def main() -> None:
             index_dir=args.kb_dir,
             provider=provider,
             expected_kb_version=manifest.kb_version,
-            expected_use_chunking=not args.no_chunking,
+            expected_use_chunking=True,
             expected_chunk_size=args.chunk_size,
             expected_chunk_overlap=args.chunk_overlap,
         )

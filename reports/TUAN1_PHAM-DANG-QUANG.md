@@ -9,7 +9,7 @@ Một chuyên viên giải quyết thành công yêu cầu của khách hàng c�
 
 Trong tuần 1, em tập trung tìm hiểu các khái niệm nền tảng, phân tích cách AI Knowledge Assist và Fin xử lý hội thoại, đồng thời xây dựng kế hoạch nghiên cứu về phát hiện mâu thuẫn. Em chọn câu 2 vì một sai khác nhỏ như **60 ngày** và **90 ngày** có thể thay đổi toàn bộ hướng dẫn. Ngược lại, hai con số khác nhau vẫn có thể cùng đúng nếu áp dụng cho hai gói dịch vụ khác nhau.
 
-Báo cáo phân biệt kết quả do các tác giả công bố, ví dụ giả lập dùng để minh họa khái niệm, và kết quả thực nghiệm truy xuất Top-5 trên `WixQA` đã chạy trong tuần 1 (mục Phần 4). Do chưa được cấp khóa API V-LLM trong tuần 1, phần thực nghiệm embedding Top-5 được chạy cục bộ bằng mô hình **`BAAI/bge-small-en-v1.5`** (cấu hình Chunking `1200/200` + Max-Pooling, 451 chunks, 0 chunk vượt 512 tokens), đạt **Hit@5 = 19/20 (95,0%)**, **All-gold-found@5 = 16/20** và **MRR@5 = 0,8292** *(bản không chunking ban đầu đạt 19/20, All-gold 17/20, MRR@5 = 0,8417 nhưng 62/100 đầu vào vượt 512 token kể cả sau khi giới hạn ở 4.000 ký tự)*.
+Báo cáo phân biệt kết quả do các tác giả công bố, ví dụ giả lập dùng để minh họa khái niệm, và kết quả thực nghiệm truy xuất Top-5 trên `WixQA` đã chạy trong tuần 1 (mục Phần 4). Do chưa được cấp khóa API V-LLM trong tuần 1, phần thực nghiệm embedding Top-5 được chạy cục bộ bằng mô hình **`BAAI/bge-small-en-v1.5`** (cấu hình Chunking `1200/200` + Max-Pooling, 451 chunks, 0 chunk vượt 512 tokens), đạt **Hit@5 = 19/20 (95,0%)**, **All-gold-found@5 = 16/20** và **MRR@5 = 0,8292** *(bản không chunking ban đầu đạt 19/20, All-gold 17/20, MRR@5 = 0,8417 nhưng 62/100 đầu vào vượt 512 token kể cả sau khi giới hạn ở 4.000 ký tự; số liệu bản cũ lưu riêng tại `reports/week1_retrieval_eval_no_chunking_legacy.json`)*.
 
 ## Phần 1. Các khái niệm nền tảng
 
@@ -258,9 +258,9 @@ Em vẫn thực hiện câu 1 bắt buộc với năm nhãn. Câu 2 là hướng
 | Bộ dữ liệu | Thành phần | Cách sử dụng |
 |---|---|---|
 | 40 ca hỗ trợ giả lập | 10 mới, 8 trùng, 6 bổ sung, 8 mâu thuẫn, 8 không dùng lại được | 24 ca cải tiến và 16 ca nghiệm thu để đo toàn bộ quy trình |
-| 16 cặp đoạn văn bổ sung | 8 cặp mâu thuẫn thật, 8 cặp dễ gây báo nhầm | Đo riêng bước so sánh khi đã có đúng hai nguồn |
+| 22 cặp đoạn văn bổ sung | 10 cặp mâu thuẫn thật, 8 cặp dễ gây báo nhầm, 4 cặp cần người duyệt (thiếu phiên bản/gói) | Đo riêng bước so sánh khi đã có đúng hai nguồn |
 
-Với bộ bổ sung, em **đề xuất** chia đều thành 8 cặp cải tiến và 8 cặp nghiệm thu, mỗi phần có 4 cặp thuộc từng nhóm. Tỷ lệ này là lựa chọn thiết kế của em. Các biến thể từ cùng bài nguồn phải ở cùng một tập, kể cả khi bài đó xuất hiện trong cả hai bộ. Em sẽ chốt cách chia trước khi chỉnh prompt và giữ kín đáp án nghiệm thu.
+Với bộ bổ sung, em **đề xuất** chia thành 11 cặp cải tiến và 11 cặp nghiệm thu, mỗi phần có 5 cặp mâu thuẫn thật, 4 cặp dễ báo nhầm và 2 cặp cần người duyệt. Tỷ lệ này là lựa chọn thiết kế của em. Các biến thể từ cùng bài nguồn phải ở cùng một tập, kể cả khi bài đó xuất hiện trong cả hai bộ. Em sẽ chốt cách chia trước khi chỉnh prompt và giữ kín đáp án nghiệm thu.
 
 Mỗi cặp có mã bài KB, mã tin nhắn, văn bản gốc, nhãn chuẩn, điều kiện áp dụng, phần đã chỉnh sửa và lý do gán nhãn. Với ca mâu thuẫn, em đánh dấu cả hai đoạn trái nhau. Với ca dễ báo nhầm, em đánh dấu điều kiện cho phép hai phát biểu cùng đúng. Nếu thiếu điều kiện để kết luận, em sẽ làm rõ dữ liệu trước khi chốt nhãn.
 
@@ -301,7 +301,7 @@ Em sẽ xem giả thuyết được ủng hộ khi B giảm số lần báo th�
 | Tuần | Công việc và đầu ra |
 |---|---|
 | 1 | Chốt hướng câu 2 với mentor, cố định nguồn WixQA, dựng KB nhỏ và đo Hit Rate@5 trên 20 câu hỏi. |
-| 2 | Tạo 40 ca và 16 cặp bổ sung, đánh dấu bằng chứng, chia tập theo bài nguồn và kiểm tra chéo hướng dẫn gán nhãn. |
+| 2 | Tạo 40 ca và 22 cặp bổ sung, đánh dấu bằng chứng, chia tập theo bài nguồn và kiểm tra chéo hướng dẫn gán nhãn. |
 | 3 | Dựng bản mẫu năm bước, chạy phiên bản A trên tập cải tiến và lưu kết quả trung gian. |
 | 4 | Xác định bước gây lỗi đầu tiên, triển khai phiên bản B, chỉ thử trên tập cải tiến. |
 | 5 | Chạy hai phiên bản trên tập nghiệm thu, thử thêm 10 ca tiếng Việt và kiểm tra thủ công ít nhất 30 ý trong các bản nháp. |
@@ -326,8 +326,8 @@ Do chưa được cấp khóa API V-LLM trong tuần 1, em sử dụng mô hình
 ### 4.2. Kết quả tổng hợp
 
 - **Số câu có bài đúng trong Top-5 (Hit@5):** **19/20** (95,0%) *(cấu hình Chunking `1200/200` + Max-Pooling, 451 chunks: 15 câu Rank 1, 2 câu Rank 2, 1 câu Rank 3, 1 câu Rank 4; 1 câu trượt là `wixqa_exp_082`)*
-- **Số câu tìm đủ tất cả bài đúng trong Top-5:** **16/20** *(so với 17/20 ở bản không chunking, đổi lại 0/451 chunk bị vượt giới hạn 512 tokens)*
-- **MRR@5:** `0.8292` *(bản không chunking ban đầu: `0.8417`)*
+- **Số câu tìm đủ tất cả bài đúng trong Top-5:** **16/20** *(so với 17/20 ở bản không chunking — giảm nhẹ, đổi lại 0/451 chunk bị vượt giới hạn 512 tokens)*
+- **MRR@5:** `0.8292` *(bản không chunking ban đầu: `0.8417` — giảm nhẹ; số liệu bản cũ lưu riêng tại `reports/week1_retrieval_eval_no_chunking_legacy.json`)*
 
 **Phân tích 1 ca trượt (`wixqa_exp_082`):**
 - *Câu hỏi:* `"What is the pricing for email marketing on Wix?"`

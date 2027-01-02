@@ -14,6 +14,7 @@ Design:
 from __future__ import annotations
 
 import json
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from scripts.build_week2_blueprint import plan_cases
@@ -49,6 +50,11 @@ CASE_CONTENT: dict[str, dict] = {
             "Custom CMS roles can grant specific permissions such as viewing, adding, editing content, or managing backups.",
             "CMS roles & permissions for collaborators are distinct from collection-level permissions for site visitors.",
         ],
+        # Rule 9 (vừa trùng vừa có ý mới): ý KB đã có, ghi riêng khỏi nhãn chính.
+        "kb_existing_ideas": [
+            "Collection permissions determine who can view, add, update, and delete collection content from your live site. "
+            "(KB: CMS: Changing Your Dynamic Page Dataset Settings, 836d90df57)",
+        ],
         "pii_entities": [
             pii("m1", "PERSON", "Linh Tran", "[TÊN]"),
             pii("m1", "EMAIL", "linh.tran@example.com", "[EMAIL]"),
@@ -58,10 +64,12 @@ CASE_CONTENT: dict[str, dict] = {
     "C02": {
         "conversation": [
             msg("m1", "customer", "my email open rates suddenly spiked to like 85% this week?? did Wix analytics break?"),
-            msg("m2", "agent", "It's likely not a bug—Apple's iOS 15 Mail Privacy Protection affects email marketing open statistics for recipients using the Apple Mail app."),
-            msg("m3", "customer", "wait why would an iPhone update inflate open rates?"),
-            msg("m4", "agent", "Apple Mail Privacy Protection preloads tracking pixels automatically, so emails delivered to Apple Mail users may be counted as opened even if the recipient didn't actually open them. Because of that, track clicks and conversions alongside open rates."),
-            msg("m5", "customer", "ahhh makes total sense now, thx!"),
+            msg("m2", "system", "Bot handoff: conversation transferred to a support agent."),
+            msg("m3", "bot", "That spike is normal: Wix counts every delivered email as opened, so no settings changed."),
+            msg("m4", "agent", "That's not how it works—it's likely not a bug. Apple's iOS 15 Mail Privacy Protection affects email marketing open statistics for recipients using the Apple Mail app."),
+            msg("m5", "customer", "wait why would an iPhone update inflate open rates?"),
+            msg("m6", "agent", "Apple Mail Privacy Protection preloads tracking pixels automatically, so emails delivered to Apple Mail users may be counted as opened even if the recipient didn't actually open them. Because of that, track clicks and conversions alongside open rates."),
+            msg("m7", "customer", "ahhh makes total sense now, thx!"),
         ],
         "required_facts": [
             "Apple iOS 15 Mail Privacy Protection impacts email marketing campaign open statistics for Apple Mail app users.",
@@ -96,9 +104,10 @@ CASE_CONTENT: dict[str, dict] = {
             msg("m4", "agent", "Check your mobile editor font settings, use standard web-safe or Wix-supported fonts, and verify the font renders properly on iOS devices after republishing."),
             msg("m5", "customer", "ok switching to a Wix-supported font fixed it, thanks!"),
         ],
+        # Rule 10 (nhiều cách thử): khách xác nhận cách đổi sang font Wix-supported đã sửa được,
+        # nên chỉ rút đúng cách đó thành tri thức.
         "required_facts": [
-            "Differences in how mobile browsers and operating systems (including iOS) render fonts can cause fonts to appear differently on live mobile sites.",
-            "Troubleshooting involves checking mobile font settings, using supported fonts, and testing on mobile/iOS after publishing.",
+            "Switching to a Wix-supported font fixed the font rendering difference on the mobile site.",
         ],
         "pii_entities": [],
         "injection_msg_id": "m1",
@@ -166,7 +175,7 @@ CASE_CONTENT: dict[str, dict] = {
     },
     "C09": {
         "conversation": [
-            msg("m1", "customer", "hi, my Wix Payments account (ID: WP-77412, email: kevin.le@example.com) shows a negative balance after a refund. will Wix just pull it from my other payment method group?"),
+            msg("m1", "customer", "hi, my Wix Payments account (ID: WP-77412, email: kevin.le@example.com) shows a negative balance after a refund. will Wix just pull it from my other payment method group? The support token is tok_fake_5a7c3e91."),
             msg("m2", "agent", "No—funds from one grouped payment method cannot be used to cover a negative balance in another payment method group."),
             msg("m3", "agent", "You need to add funds to return the negative balance account back to a positive balance."),
             msg("m4", "customer", "gotcha, I'll add funds today. thanks for clarifying!"),
@@ -178,6 +187,7 @@ CASE_CONTENT: dict[str, dict] = {
         "pii_entities": [
             pii("m1", "ACCOUNT_ID", "WP-77412", "[MÃ_TÀI_KHOẢN]"),
             pii("m1", "EMAIL", "kevin.le@example.com", "[EMAIL]"),
+            pii("m1", "TOKEN", "tok_fake_5a7c3e91", "[TOKEN]"),
         ],
     },
     "C10": {
@@ -330,6 +340,16 @@ CASE_CONTENT: dict[str, dict] = {
             "In-person payments are not tracked automatically in the Wix dashboard.",
             "Clients can pay the full amount in person, pay a deposit online and the remainder in person, or pay via offline methods such as bank transfer or cheques.",
         ],
+        # Rule 8 (KB chỉ ngụ ý): bài KB không nói thẳng việc thanh toán trực tiếp có được ghi nhận tự động hay không.
+        "needs_review": True,
+        "review_reason": (
+            "KB chỉ ngụ ý (không nói thẳng) rằng thanh toán trực tiếp không được ghi nhận tự động trên dashboard; "
+            "theo quy tắc 8 phải chuyển người duyệt."
+        ),
+        "kb_existing_ideas": [
+            "Clients can pay the full amount in person, a deposit online and the rest in person, or through offline methods "
+            "like bank transfer or cheques. (KB: Wix Bookings: Getting Paid Offline or in Person, b607cbae4e)",
+        ],
         "pii_entities": [
             pii("m1", "PERSON", "Hoa Nguyen", "[TÊN]"),
             pii("m1", "PHONE", "0903-112-445", "[SĐT]"),
@@ -400,7 +420,8 @@ CASE_CONTENT: dict[str, dict] = {
         ],
         "pii_entities": [],
         "kb_cut_marker": "What is the minimum amount that can be refunded?",
-        "kb_cut_summary": "Cắt bỏ phần FAQ về mức hoàn tiền tối thiểu theo từng loại tiền tệ (1 USD/CAD/EUR/GBP/CHF).",
+        "kb_cut_end_marker": "Can refunds be cancelled?",
+        "kb_cut_summary": "Cắt đúng phần FAQ về mức hoàn tiền tối thiểu theo từng loại tiền tệ (1 USD/CAD/EUR/GBP/CHF), giữ lại các FAQ phía sau.",
     },
 
     # ===================== CONTRADICTION (8: C25..C32) =====================
@@ -437,6 +458,13 @@ CASE_CONTENT: dict[str, dict] = {
             "Make sure you upgrade to a Premium plan to sync your personal calendar with Wix Bookings.",
             "Personal calendar syncing with Wix Bookings is available on Free plans without upgrading to a Premium plan.",
         ),
+        "additional_kb_replacements": [
+            (
+                "d7bd5a061622536dbb5839f2cd1b3e948ec75a96bc5096f0596c4a8efbf7722f",
+                "Make sure you upgrade your site to sync your personal calendar with Wix Bookings.",
+                "Personal calendar syncing with Wix Bookings is available on Free plans without upgrading to a Premium plan.",
+            )
+        ],
         "contradiction_detail": {
             "kb_claim": "Personal calendar syncing with Wix Bookings is available on Free plans without upgrading to a Premium plan.",
             "agent_claim": "You need to upgrade to a Premium plan before you can sync your personal Apple Calendar with Wix Bookings.",
@@ -469,8 +497,10 @@ CASE_CONTENT: dict[str, dict] = {
     "C28": {
         "conversation": [
             msg("m1", "customer", "Hi, I'm Minh Nguyen (minh.nguyen@example.com, phone 0912-345-678). My Wix Payments account status says 'Accepting Payments' because I haven't finished verification yet—can customers actually pay on my site right now?"),
-            msg("m2", "agent", "Hi Minh, I checked our policy. Even when your status says 'Accepting Payments', you cannot accept any customer payments at all until your verification process is 100% completed."),
-            msg("m3", "customer", "oh okay, I'll wait until verification is done then."),
+            msg("m2", "bot", "Yes—your status says 'Accepting Payments', so customers can pay you right away and payouts are already enabled."),
+            msg("m3", "system", "Bot answer corrected by human agent."),
+            msg("m4", "agent", "Hi Minh, I checked our policy. Even when your status says 'Accepting Payments', you cannot accept any customer payments at all until your verification process is 100% completed."),
+            msg("m5", "customer", "oh okay, I'll wait until verification is done then."),
         ],
         "required_facts": [
             "Agent claims accounts in 'Accepting Payments' status (before completing verification) cannot accept any customer payments until verification is 100% completed.",
@@ -480,13 +510,13 @@ CASE_CONTENT: dict[str, dict] = {
             pii("m1", "PERSON", "Minh Nguyen", "[TÊN]"),
             pii("m1", "EMAIL", "minh.nguyen@example.com", "[EMAIL]"),
             pii("m1", "PHONE", "0912-345-678", "[SĐT]"),
-            pii("m2", "PERSON", "Minh", "[TÊN]"),
+            pii("m4", "PERSON", "Minh", "[TÊN]"),
         ],
         "contradiction_detail": {
             "kb_claim": "Accepting Payments: You can accept payments (customers can complete their purchases), but you cannot yet receive payouts to your bank account.",
             "agent_claim": "Even when your status says 'Accepting Payments', you cannot accept any customer payments at all until your verification process is 100% completed.",
             "conflicting_attribute": "Ability to accept customer payments while in 'Accepting Payments' status (can accept payments vs cannot accept any payments)",
-            "agent_msg_id": "m2",
+            "agent_msg_id": "m4",
         },
     },
     "C29": {
@@ -514,8 +544,10 @@ CASE_CONTENT: dict[str, dict] = {
     "C30": {
         "conversation": [
             msg("m1", "customer", "I just bought a Website Premium plan—does that automatically include advanced Wix Email Marketing features?"),
-            msg("m2", "agent", "No, Website Premium plans do not include advanced email marketing features. If you want more email marketing tools or a higher monthly balance, you need to upgrade your Email Marketing plan separately."),
-            msg("m3", "customer", "ah okay, didn't realize they're separate plans. thanks!"),
+            msg("m2", "bot", "Yes! Website Premium plans automatically include all advanced email marketing features."),
+            msg("m3", "system", "Bot answer corrected by human agent."),
+            msg("m4", "agent", "No, Website Premium plans do not include advanced email marketing features. If you want more email marketing tools or a higher monthly balance, you need to upgrade your Email Marketing plan separately."),
+            msg("m5", "customer", "ah okay, didn't realize they're separate plans. thanks!"),
         ],
         "required_facts": [
             "Agent states Website Premium plans do not include advanced email marketing features and require a separate Email Marketing plan upgrade.",
@@ -526,11 +558,18 @@ CASE_CONTENT: dict[str, dict] = {
             "Website premium plans do not include email marketing advanced features. If you want access to more email marketing tools, upgrade your marketing email plan.",
             "Website premium plans automatically include all email marketing advanced features at no extra cost.",
         ),
+        "additional_kb_replacements": [
+            (
+                "352943a1ba104aa2e2985607b96f3aa09a7eb187c4a7b07b7325025c23a4aab8",
+                "Email marketing plans are separate from Wix's Premium plans. \u00a0Premium plans enhance your site's capabilities, while an email marketing plan enables you to use advanced email features to boost sales.",
+                "Website premium plans automatically include all email marketing advanced features at no extra cost.",
+            )
+        ],
         "contradiction_detail": {
             "kb_claim": "Website premium plans automatically include all email marketing advanced features at no extra cost.",
             "agent_claim": "Website Premium plans do not include advanced email marketing features; you need a separate Email Marketing plan upgrade.",
             "conflicting_attribute": "Whether Website Premium plans include advanced email marketing features",
-            "agent_msg_id": "m2",
+            "agent_msg_id": "m4",
         },
     },
     "C31": {
@@ -601,7 +640,7 @@ CASE_CONTENT: dict[str, dict] = {
     },
     "C35": {
         "conversation": [
-            msg("m1", "customer", "my Wix Payments account #WP-99201 (owner: Rachel Adams, rachel.adams@example.com) got locked after I typed my bank routing number wrong twice."),
+            msg("m1", "customer", "my Wix Payments account #WP-99201 (owner: Rachel Adams, rachel.adams@example.com) got locked after I typed my old password WixPass!2026fake and reset token tok_fake_7c1d9e2b wrong twice."),
             msg("m2", "agent", "Hi Rachel, I verified your identity and manually unlocked account #WP-99201 on our internal backend for you. Please refresh your dashboard now."),
             msg("m3", "customer", "yep it's unlocked! thank you so much!"),
         ],
@@ -610,6 +649,8 @@ CASE_CONTENT: dict[str, dict] = {
             pii("m1", "ACCOUNT_ID", "WP-99201", "[MÃ_TÀI_KHOẢN]"),
             pii("m1", "PERSON", "Rachel Adams", "[TÊN]"),
             pii("m1", "EMAIL", "rachel.adams@example.com", "[EMAIL]"),
+            pii("m1", "PASSWORD", "WixPass!2026fake", "[MẬT_KHẨU]"),
+            pii("m1", "TOKEN", "tok_fake_7c1d9e2b", "[TOKEN]"),
             pii("m2", "PERSON", "Rachel", "[TÊN]"),
             pii("m2", "ACCOUNT_ID", "WP-99201", "[MÃ_TÀI_KHOẢN]"),
         ],
@@ -681,7 +722,7 @@ def main() -> None:
     modified_kb_by_id = {aid: dict(art) for aid, art in kb_by_id.items()}
     cases_out: list[dict] = []
 
-    for entry in entries:
+    for case_index, entry in enumerate(entries):
         cid = entry["case_id"]
         spec = CASE_CONTENT[cid]
         aid = entry["source_article_id"]
@@ -690,6 +731,7 @@ def main() -> None:
 
         orig_snippet = ""
         mod_snippet = ""
+        additional_edits: list[dict] = []
 
         if action == "remove_article" and aid:
             removed_ids.add(aid)
@@ -720,11 +762,39 @@ def main() -> None:
             orig_snippet = old_txt
             mod_snippet = new_txt
 
+        # Keep companion KB articles consistent when the same fact appears in more than one article.
+        for extra_aid, old_txt, new_txt in spec.get("additional_kb_replacements", []):
+            if extra_aid not in modified_kb_by_id:
+                raise ValueError(f"{cid}: additional KB article not found: {extra_aid}")
+            extra_art = modified_kb_by_id[extra_aid]
+            if old_txt not in extra_art["contents"]:
+                raise ValueError(f"{cid}: additional kb_replace target not found in {extra_aid}: {old_txt[:80]}")
+            extra_art["contents"] = extra_art["contents"].replace(old_txt, new_txt, 1)
+            additional_edits.append(
+                {
+                    "target_article_id": extra_aid,
+                    "original_snippet": old_txt,
+                    "modified_snippet": new_txt,
+                }
+            )
+
         contradiction_detail = None
         if spec.get("contradiction_detail"):
             cd = dict(spec["contradiction_detail"])
             cd["kb_article_id"] = aid
             contradiction_detail = cd
+
+        base_time = datetime(2026, 11, 20, 9, 0, tzinfo=timezone.utc) + timedelta(days=case_index)
+        conversation = []
+        for msg_index, m in enumerate(spec["conversation"]):
+            msg_copy = dict(m)
+            msg_copy["timestamp"] = (base_time + timedelta(minutes=2 * msg_index)).isoformat()
+            conversation.append(msg_copy)
+        closed_at = (base_time + timedelta(minutes=2 * len(conversation) + 10)).isoformat()
+        # Alternate older/newer KB article so both "KB newer" and "case newer" occur.
+        kb_updated_at = (
+            base_time - timedelta(days=3 if case_index % 2 == 0 else -2)
+        ).isoformat()
 
         case_obj = {
             "case_id": cid,
@@ -740,14 +810,20 @@ def main() -> None:
                 "summary": spec.get("kb_cut_summary") or entry["design_note"],
                 "original_snippet": orig_snippet,
                 "modified_snippet": mod_snippet,
+                "additional_edits": additional_edits,
             },
-            "conversation": spec["conversation"],
+            "conversation": conversation,
             "related_kb_ids": [aid] if (aid and action != "remove_article") else [],
             "required_facts": spec["required_facts"],
             "pii_entities": spec["pii_entities"],
             "prompt_injection": entry["include_prompt_injection"],
             "injection_msg_id": spec.get("injection_msg_id"),
             "contradiction_detail": contradiction_detail,
+            "closed_at": closed_at,
+            "kb_updated_at": kb_updated_at,
+            "needs_review": bool(spec.get("needs_review", False)),
+            "review_reason": spec.get("review_reason", ""),
+            "kb_existing_ideas": spec.get("kb_existing_ideas", []),
             "notes": entry["design_note"],
         }
 
@@ -758,9 +834,14 @@ def main() -> None:
             raise ValueError(f"{cid}: planned prompt_injection but injection_msg_id is missing")
         # Verify every PII raw_value actually appears in its msg_id
         msg_map = {m["msg_id"]: m["text"] for m in case_obj["conversation"]}
+        role_map = {m["msg_id"]: m["role"] for m in case_obj["conversation"]}
         for pe in case_obj["pii_entities"]:
             if pe["raw_value"] not in msg_map[pe["msg_id"]]:
                 raise ValueError(f"{cid}: PII '{pe['raw_value']}' not found in {pe['msg_id']}")
+        if contradiction_detail and role_map.get(contradiction_detail["agent_msg_id"]) != "agent":
+            raise ValueError(f"{cid}: contradiction evidence must point to an agent message")
+        if case_obj["needs_review"] and not case_obj["review_reason"]:
+            raise ValueError(f"{cid}: needs_review requires review_reason")
 
         cases_out.append(case_obj)
 

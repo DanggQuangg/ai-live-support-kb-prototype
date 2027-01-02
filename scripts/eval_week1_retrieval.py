@@ -59,11 +59,6 @@ def main() -> None:
         help="Force rebuilding embeddings.npy even if cached index exists.",
     )
     parser.add_argument(
-        "--no-chunking",
-        action="store_true",
-        help="Disable chunking + max-pooling (use legacy 1-vector-per-article mode).",
-    )
-    parser.add_argument(
         "--chunk-size",
         type=int,
         default=DEFAULT_CHUNK_SIZE,
@@ -90,14 +85,9 @@ def main() -> None:
         provider = LocalEmbeddingProvider(model_name=args.model)
         model_metadata = provider.safe_metadata()
 
-    use_chunking = not args.no_chunking
     emb_file = args.kb_dir / "embeddings.npy"
     if args.rebuild_index or not emb_file.exists():
-        mode_desc = (
-            f"chunked (size={args.chunk_size}, overlap={args.chunk_overlap})"
-            if use_chunking
-            else "document-level (no chunking)"
-        )
+        mode_desc = f"chunked (size={args.chunk_size}, overlap={args.chunk_overlap})"
         print(
             f"Building embedding index for {len(articles)} articles [{mode_desc}] using "
             f"{model_metadata['provider']} model '{provider.model_name}'..."
@@ -105,7 +95,7 @@ def main() -> None:
         retriever = EmbeddingRetriever.build(
             articles=articles,
             provider=provider,
-            use_chunking=use_chunking,
+            use_chunking=True,
             chunk_size=args.chunk_size,
             chunk_overlap=args.chunk_overlap,
         )
@@ -117,7 +107,7 @@ def main() -> None:
             index_dir=args.kb_dir,
             provider=provider,
             expected_kb_version=manifest.kb_version,
-            expected_use_chunking=use_chunking,
+            expected_use_chunking=True,
             expected_chunk_size=args.chunk_size,
             expected_chunk_overlap=args.chunk_overlap,
         )

@@ -2,7 +2,7 @@
 
 File này liệt kê **đúng thứ tự từng lệnh** để dựng lại toàn bộ môi trường, tải & chốt bộ KB chuẩn, chạy unit test và chạy đánh giá truy vấn Top-5 khi bạn clone project sang một máy khác.
 
-> **Lưu ý:** Bộ KB đã chốt (`data/kb_v1/`), bộ ca Tuần 2 (`data/cases_v1/`) và báo cáo Tuần 1 (`reports/`) hiện **đã được lưu sẵn trong Git** để Mentor có thể kiểm tra trực tiếp. Khi chạy lại các lệnh bên dưới trên môi trường sạch (cùng phiên bản Python 3.11+ và thư viện trong `requirements.txt`, chốt revision SHA của `Wix/WixQA` và `seed=42`), danh sách 100 bài KB, 20 câu hỏi, 40 ca và 16 cặp Câu 2 sẽ tái tạo lại khớp hoàn toàn; sai số dấu phẩy động rất nhỏ (nếu có) ở điểm cosine giữa các CPU/ONNX Runtime khác nhau không làm thay đổi cấu trúc dữ liệu.
+> **Lưu ý:** Bộ KB đã chốt (`data/kb_v1/`), bộ ca Tuần 2 (`data/cases_v1/`) và báo cáo Tuần 1 (`reports/`) hiện **đã được lưu sẵn trong Git** để Mentor có thể kiểm tra trực tiếp. Khi chạy lại các lệnh bên dưới trên môi trường sạch (cùng phiên bản Python 3.11+ và thư viện trong `requirements.txt`, chốt revision SHA của `Wix/WixQA` và `seed=42`), danh sách 100 bài KB, 20 câu hỏi, 40 ca và 22 cặp Câu 2 sẽ tái tạo lại khớp hoàn toàn; sai số dấu phẩy động rất nhỏ (nếu có) ở điểm cosine giữa các CPU/ONNX Runtime khác nhau không làm thay đổi cấu trúc dữ liệu.
 
 ---
 
@@ -70,7 +70,7 @@ PYTHONPATH=. python scripts/build_kb.py
 python -m pytest -v
 ```
 
-Kỳ vọng: `4 passed` (kiểm tra đủ 100 bài KB, 20 câu hỏi có bài đúng nằm trong KB, cấu hình V-LLM an toàn không rò secret, cosine similarity retriever và bộ chấm điểm).
+Kỳ vọng: `24 passed, 1 skipped` (tổng 25 test: 9 test Tuần 1 kiểm tra đủ 100 bài KB, 20 câu hỏi có bài đúng nằm trong KB, cấu hình V-LLM an toàn không rò secret, cosine similarity retriever và bộ chấm điểm; 4 test blueprint và 11 test toàn vẹn Tuần 2; 1 test dựng lại ngoại tuyến tự bỏ qua nếu không đặt `RUN_REBUILD=1`).
 
 ---
 
@@ -133,9 +133,9 @@ PYTHONPATH=. python scripts/search_kb.py "Can I start accepting payments while m
 
 ---
 
-## Bước 8 (Tuần 2): Dựng lại bộ 40 ca, 16 cặp Câu 2, KB thực nghiệm 90 bài và phiếu kiểm chéo
+## Bước 8 (Tuần 2): Dựng lại bộ 40 ca, 22 cặp Câu 2, KB thực nghiệm 90 bài và phiếu kiểm chéo
 
-Hoàn tất bước 6 trước khi chạy. Cần FastEmbed và NumPy. Lưu riêng phiếu đã điền vì bước cuối tạo lại phiếu trống.
+Hoàn tất bước 6 trước khi chạy. Cần FastEmbed và NumPy. Phiếu blind luôn được sinh lại ở trạng thái trống; kết quả ghi vào `docs/week2/04_inter_annotator_results.md` nên không bị ghi đè.
 
 ```powershell
 python -m scripts.build_week2_cases
@@ -146,12 +146,13 @@ python -m scripts.finalize_week2_dataset
 ```
 
 **Kết quả tạo ra trong `data/cases_v1/`:**
-- `kb_modified.jsonl`: KB thực nghiệm **90 bài** (gỡ 10 bài `new`, cắt đoạn 6 bài `supplement`, sửa 4 bài `contradiction` phía KB).
+- `kb_modified.jsonl`: KB thực nghiệm **90 bài** (gỡ 10 bài `new`, cắt đoạn 6 bài `supplement`, sửa 4 bài `contradiction` phía KB kèm bài đồng bộ).
 - `cases_dev.jsonl` (24 ca) & `cases_test.jsonl` (16 ca — **giữ kín tới Tuần 5**).
-- `q2_pairs_dev.jsonl` (8 cặp) & `q2_pairs_test.jsonl` (8 cặp — **giữ kín tới Tuần 5**).
-- `manifest.json`: phiên bản `cases-v1.0` và bảng đếm phân bổ nhãn.
+- `q2_pairs_dev.jsonl` (11 cặp) & `q2_pairs_test.jsonl` (11 cặp — **giữ kín tới Tuần 5**); tổng 22 cặp gồm 10 thật, 8 giả, 4 cần người duyệt.
+- `manifest.json`: phiên bản `cases-v1.0`, bảng đếm phân bổ nhãn và số ca/cặp `needs_review` báo riêng.
 - `inter_annotator_10_blind.jsonl` & `docs/week2/03_inter_annotator_10_cases_blind.md`: phiếu 10 ca ẩn đáp án (đã xáo trộn, chỉ hiện `B01`–`B10`, kèm toàn văn Top-5 bài từ `kb_modified.jsonl`).
-- `inter_annotator_10_answer_key.json`: bảng ánh xạ `B01`–`B10` lưu tách riêng (không mở trước khi kiểm chéo xong).
+- `q2_pairs_blind.jsonl` & `docs/week2/05_q2_pairs_blind_review.md`: phiếu 22 cặp ẩn đáp án (chỉ hiện `Q01`–`Q22`).
+- `inter_annotator_10_answer_key.json` & `q2_pairs_answer_key.json`: bảng ánh xạ đáp án lưu tách riêng (không mở trước khi kiểm chéo xong).
 
 ---
 
@@ -161,7 +162,7 @@ python -m scripts.finalize_week2_dataset
 python -m pytest tests/test_week2_blueprint.py tests/test_week2_cases.py -v
 ```
 
-**Quy trình kiểm chéo (Bước 6):** Gửi `docs/week2/01_labeling_guidelines.md` và `docs/week2/03_inter_annotator_10_cases_blind.md` cho người kiểm chéo độc lập; sau khi nhận kết quả mới đối chiếu với `data/cases_v1/inter_annotator_10_answer_key.json` và cập nhật mục 4 của hướng dẫn gắn nhãn.
+**Quy trình kiểm chéo (Bước 6):** Gửi `docs/week2/01_labeling_guidelines.md` cùng `docs/week2/03_inter_annotator_10_cases_blind.md` và `docs/week2/05_q2_pairs_blind_review.md` cho người kiểm chéo độc lập; sau khi nhận kết quả mới đối chiếu với `data/cases_v1/inter_annotator_10_answer_key.json` / `data/cases_v1/q2_pairs_answer_key.json` và ghi kết quả vào `docs/week2/04_inter_annotator_results.md`.
 
 ## Kiểm thử dựng lại từ thư mục trống
 

@@ -5,13 +5,13 @@
   "model_revision": "aa8f8b060edb00e03bfdd08813a2949946c8ba55",
   "token_budget": 420,
   "num_articles": 90,
-  "num_chunks": 424,
+  "num_chunks": 425,
   "embedding_dim": 384,
   "use_chunking": true,
   "chunk_size": 1200,
   "chunk_overlap": 200,
   "max_chars": 4000,
-  "content_fingerprint": "97c87bf1202d6e701f604dc1c9a77583adcb601cfeaa0b311b35077fa20303ac",
+  "content_fingerprint": "5cede9e7e2b2f16687eed356ec5a54338d59d03174f72f83ff915a9cef52426c",
   "article_ids": [
     "0d6bacf2646098a55162336b12fc8eeb56c6618febc7ad94a9c7d5d9bb71ba3f",
     "13ae20110f373b7614a4594a0b47cd190eaecba13c74138551ee24f682b43f08",
@@ -430,6 +430,7 @@
     65,
     66,
     67,
+    67,
     68,
     68,
     68,
@@ -530,5 +531,5 @@
     89,
     89
   ],
-  "built_at_utc": "2026-12-30T02:28:46.668235+00:00"
+  "built_at_utc": "2027-01-02T04:35:03.357466+00:00"
 }

@@ -25,20 +25,25 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 CASES_DIR = ROOT / "data" / "cases_v1"
 ALL_CASES_PATH = CASES_DIR / "cases_all_40.jsonl"
-ALL_PAIRS_PATH = CASES_DIR / "q2_pairs_all_16.jsonl"
+ALL_PAIRS_PATH = CASES_DIR / "q2_pairs_all_22.jsonl"
 KB_MOD_PATH = CASES_DIR / "kb_modified.jsonl"
 BLIND_MD_PATH = ROOT / "docs" / "week2" / "03_inter_annotator_10_cases_blind.md"
 ANSWER_KEY_PATH = CASES_DIR / "inter_annotator_10_answer_key.json"
+PAIR_BLIND_MD_PATH = ROOT / "docs" / "week2" / "05_q2_pairs_blind_review.md"
+PAIR_BLIND_JSONL_PATH = CASES_DIR / "q2_pairs_blind.jsonl"
+PAIR_ANSWER_KEY_PATH = CASES_DIR / "q2_pairs_answer_key.json"
 
 # 10 dev cases (2 per label) selected for Step 6 inter-annotator blind check
+# B07 used to be C28, which was too close to the worked example in Week 1; replaced by C29.
 INTER_ANNOTATOR_CASE_IDS = [
     "C01", "C04",  # new
     "C11", "C15",  # duplicate
     "C19", "C20",  # supplement
-    "C25", "C28",  # contradiction
+    "C25", "C29",  # contradiction
     "C33", "C35",  # not_reusable
 ]
 BLIND_SHUFFLE_SEED = 2026
+PAIR_BLIND_SHUFFLE_SEED = 2027
 STOPWORDS = {
     "a", "an", "and", "are", "as", "at", "be", "but", "by", "can", "do", "for",
     "from", "has", "have", "he", "her", "hi", "how", "i", "if", "in", "is",
@@ -172,11 +177,15 @@ def main() -> None:
     dev_counts = dict(Counter(c["gold_label"] for c in cases_dev))
     test_counts = dict(Counter(c["gold_label"] for c in cases_test))
     q2_counts = {
-        "dev_true_contradiction": sum(1 for p in pairs_dev if p["is_contradiction"]),
-        "dev_pseudo_contradiction": sum(1 for p in pairs_dev if not p["is_contradiction"]),
-        "test_true_contradiction": sum(1 for p in pairs_test if p["is_contradiction"]),
-        "test_pseudo_contradiction": sum(1 for p in pairs_test if not p["is_contradiction"]),
+        "dev_true_contradiction": sum(1 for p in pairs_dev if p["pair_type"] == "true_contradiction"),
+        "dev_pseudo_contradiction": sum(1 for p in pairs_dev if p["pair_type"] == "pseudo_contradiction"),
+        "dev_needs_review": sum(1 for p in pairs_dev if p["pair_type"] == "needs_review"),
+        "test_true_contradiction": sum(1 for p in pairs_test if p["pair_type"] == "true_contradiction"),
+        "test_pseudo_contradiction": sum(1 for p in pairs_test if p["pair_type"] == "pseudo_contradiction"),
+        "test_needs_review": sum(1 for p in pairs_test if p["pair_type"] == "needs_review"),
     }
+    pii_type_counts = dict(Counter(pe["entity_type"] for c in cases for pe in c["pii_entities"]))
+    speaker_role_counts = dict(Counter(m["role"] for c in cases for m in c["conversation"]))
 
     manifest = {
         "cases_version": "cases-v1.0",
@@ -193,13 +202,21 @@ def main() -> None:
         "test_label_counts": test_counts,
         "q2_pair_counts": q2_counts,
         "pii_case_count": sum(1 for c in cases if c["pii_entities"]),
+        "pii_entity_type_counts": pii_type_counts,
         "injection_case_count": sum(1 for c in cases if c["prompt_injection"]),
+        "speaker_role_counts": speaker_role_counts,
+        "needs_review_case_count": sum(1 for c in cases if c.get("needs_review")),
+        "needs_review_pair_count": sum(1 for p in pairs if p.get("needs_review")),
         "inter_annotator_case_ids": INTER_ANNOTATOR_CASE_IDS,
         "blind_shuffle_seed": BLIND_SHUFFLE_SEED,
+        "q2_pair_blind_shuffle_seed": PAIR_BLIND_SHUFFLE_SEED,
+        "inter_annotator_results_path": "docs/week2/04_inter_annotator_results.md",
+        "q2_pair_blind_review_path": "docs/week2/05_q2_pairs_blind_review.md",
         "notes": (
-            "Frozen Week 2 dataset (40 support cases + 16 Q2 pairs + 90-article working KB). "
+            "Frozen Week 2 dataset (40 support cases + 22 Q2 pairs + 90-article working KB). "
             "Zero source_article_id overlap between dev and test. Keep cases_test.jsonl and "
-            "q2_pairs_test.jsonl strictly sealed until Week 5 evaluation."
+            "q2_pairs_test.jsonl strictly sealed until Week 5 evaluation. Needs-review cases/pairs "
+            "are counted separately; inter-annotator results live outside the blind sheets."
         ),
     }
     (CASES_DIR / "manifest.json").write_text(
@@ -226,6 +243,7 @@ def main() -> None:
         ">    - Nếu cần kiểm tra ngữ cảnh xung quanh, bấm mở mục **`Xem toàn văn`** ngay bên dưới từng đoạn trích.",
         "> 3. Chọn **1 trong 5 nhãn**: `new`, `duplicate`, `supplement`, `contradiction`, `not_reusable` và ghi ngắn gọn lý do + mã bài KB/tin nhắn làm bằng chứng.",
         "> 4. Tuyệt đối **không mở** `cases_dev.jsonl`, `blueprint.json` hay `inter_annotator_10_answer_key.json` trước khi gắn nhãn xong.",
+        "> 5. **Phiếu này luôn để trống khi sinh lại.** Ghi kết quả vào `docs/week2/04_inter_annotator_results.md` (không sửa trực tiếp file phiếu này).",
         "",
         "---",
         "",
@@ -269,15 +287,23 @@ def main() -> None:
                 "gold_label": c["gold_label"],
                 "related_kb_ids": c["related_kb_ids"],
                 "gold_in_top5": gold_in_top5,
+                "needs_review": bool(c.get("needs_review", False)),
             }
         )
 
         md_lines.append(f"## Ca `{blind_id}`")
         md_lines.append("")
         md_lines.append("**Hội thoại:**")
+        speaker_names = {
+            "customer": "Khách hàng",
+            "agent": "Chuyên viên",
+            "bot": "Bot",
+            "system": "Hệ thống",
+        }
         for m in c["conversation"]:
-            speaker = "Khách hàng" if m["role"] == "customer" else "Chuyên viên"
-            md_lines.append(f"- `{m['msg_id']}` **{speaker}:** {m['text']}")
+            speaker = speaker_names.get(m["role"], m["role"])
+            timestamp = m.get("timestamp", "")
+            md_lines.append(f"- `{m['msg_id']}` **{speaker}** ({timestamp}): {m['text']}")
         md_lines.append("")
         md_lines.append("**Top-5 bài KB liên quan nhất (khoanh sẵn đoạn liên quan nhất + toàn văn từ kho KB 90 bài):**")
         md_lines.append("")
@@ -321,10 +347,84 @@ def main() -> None:
     BLIND_MD_PATH.parent.mkdir(parents=True, exist_ok=True)
     BLIND_MD_PATH.write_text("\n".join(md_lines), encoding="utf-8")
 
-    print("Finalized Week 2 dataset splits, manifest, and truly blind 10-case packet!")
+    # Blind review packet for all Q2 pairs (no pair_id / gold type / source article exposed).
+    pair_ids = [p["pair_id"] for p in pairs]
+    shuffled_pair_ids = list(pair_ids)
+    random.Random(PAIR_BLIND_SHUFFLE_SEED).shuffle(shuffled_pair_ids)
+    pair_by_id = {p["pair_id"]: p for p in pairs}
+    pair_blind_rows = []
+    pair_answer_key = []
+    pair_md_lines = [
+        "# Phiếu kiểm chéo 22 cặp Câu 2 ẩn đáp án (Tuần 2)",
+        "",
+        "> **Hướng dẫn dành cho người kiểm chéo:**",
+        "> 1. Đọc trước `docs/week2/01_labeling_guidelines.md`, đặc biệt quy tắc khác phiên bản/gói và quy tắc `needs_review`.",
+        "> 2. Với mỗi cặp (`Q01`–`Q22`, đã xáo trộn thứ tự), đọc hai đoạn văn và chọn 1 trong 3 kết luận: `true_contradiction` (mâu thuẫn thật), `pseudo_contradiction` (giả mâu thuẫn — cả hai đều đúng) hoặc `needs_review` (cần người duyệt vì thiếu phiên bản/gói/căn cứ).",
+        "> 3. Ghi rõ chi tiết trái nhau (nếu mâu thuẫn thật), điều kiện cùng đúng (nếu giả mâu thuẫn) hoặc thông tin còn thiếu (nếu cần người duyệt).",
+        "> 4. Tuyệt đối **không mở** `q2_pairs_all_22.jsonl`, `q2_pairs_dev.jsonl`, `q2_pairs_test.jsonl`, `blueprint.json` hay `q2_pairs_answer_key.json` trước khi chấm xong.",
+        "> 5. Phiếu này luôn để trống khi sinh lại; ghi kết quả vào `docs/week2/04_inter_annotator_results.md`.",
+        "",
+        "---",
+        "",
+    ]
+    for idx, pid in enumerate(shuffled_pair_ids, start=1):
+        blind_id = f"Q{idx:02d}"
+        p = pair_by_id[pid]
+        pair_blind_rows.append(
+            {
+                "blind_id": blind_id,
+                "kb_excerpt": p["kb_excerpt"],
+                "agent_excerpt": p["agent_excerpt"],
+            }
+        )
+        pair_answer_key.append(
+            {
+                "blind_id": blind_id,
+                "pair_id": pid,
+                "split": p["split"],
+                "pair_type": p["pair_type"],
+                "is_contradiction": p["is_contradiction"],
+                "needs_review": p.get("needs_review", False),
+            }
+        )
+        pair_md_lines.extend(
+            [
+                f"## Cặp `{blind_id}`",
+                "",
+                "**Đoạn A (KB):**",
+                f"> {p['kb_excerpt']}",
+                "",
+                "**Đoạn B (Chuyên viên):**",
+                f"> {p['agent_excerpt']}",
+                "",
+                "- **Kết luận người kiểm chéo chọn:** `________________`",
+                "- **Chi tiết trái nhau / điều kiện cùng đúng / lý do cần duyệt:** `________________________________________`",
+                "",
+                "---",
+                "",
+            ]
+        )
+    save_jsonl(pair_blind_rows, PAIR_BLIND_JSONL_PATH)
+    PAIR_ANSWER_KEY_PATH.write_text(
+        json.dumps(
+            {
+                "blind_shuffle_seed": PAIR_BLIND_SHUFFLE_SEED,
+                "warning": "DO NOT OPEN BEFORE COMPLETING BLIND ANNOTATION",
+                "mapping": pair_answer_key,
+            },
+            indent=2,
+            ensure_ascii=False,
+        ) + "\n",
+        encoding="utf-8",
+    )
+    PAIR_BLIND_MD_PATH.parent.mkdir(parents=True, exist_ok=True)
+    PAIR_BLIND_MD_PATH.write_text("\n".join(pair_md_lines), encoding="utf-8")
+
+    print("Finalized Week 2 dataset splits, manifest, and truly blind packets!")
     print("Blind answer-key Top-5 coverage check:")
     for item in answer_key:
         print(f"  {item['blind_id']} -> {item['case_id']} ({item['gold_label']:13s}) | gold_in_top5={item['gold_in_top5']}")
+    print(f"Wrote {len(pair_blind_rows)} blind Q2 pair rows -> {PAIR_BLIND_JSONL_PATH}")
 
 
 if __name__ == "__main__":

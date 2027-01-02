@@ -1,4 +1,4 @@
-"""Pydantic schemas for Week 2 labeled cases (40 cases), Q2 pairs (16 pairs),
+"""Pydantic schemas for Week 2 labeled cases (40 cases), Q2 pairs (22 pairs),
 and the Step 2 source-article blueprint.
 
 Design rules (from internship spec):
@@ -18,7 +18,7 @@ from pydantic import BaseModel, Field
 
 CaseLabel = Literal["new", "duplicate", "supplement", "contradiction", "not_reusable"]
 SplitName = Literal["dev", "test"]
-SpeakerRole = Literal["customer", "agent"]
+SpeakerRole = Literal["customer", "agent", "bot", "system"]
 KBModificationAction = Literal[
     "remove_article",
     "keep_unchanged",
@@ -27,20 +27,29 @@ KBModificationAction = Literal[
     "modify_agent_detail",
     "none",
 ]
-PairType = Literal["true_contradiction", "pseudo_contradiction"]
+PairType = Literal["true_contradiction", "pseudo_contradiction", "needs_review"]
 
 
 class ChatMessage(BaseModel):
     msg_id: str = Field(..., description="Message ID within conversation, e.g. m1, m2.")
     role: SpeakerRole
     text: str
+    timestamp: str = Field(..., description="ISO-8601 timestamp of the message (UTC).")
 
 
 class PIIEntity(BaseModel):
     msg_id: str
-    entity_type: Literal["PERSON", "EMAIL", "PHONE", "ACCOUNT_ID", "ORDER_ID", "OTHER"]
+    entity_type: Literal[
+        "PERSON", "EMAIL", "PHONE", "ACCOUNT_ID", "ORDER_ID", "PASSWORD", "TOKEN", "OTHER"
+    ]
     raw_value: str
     placeholder: str
+
+
+class KBEdit(BaseModel):
+    target_article_id: str
+    original_snippet: str
+    modified_snippet: str
 
 
 class KBModification(BaseModel):
@@ -50,6 +59,7 @@ class KBModification(BaseModel):
     summary: str = ""
     original_snippet: str = ""
     modified_snippet: str = ""
+    additional_edits: list[KBEdit] = Field(default_factory=list)
 
 
 class ContradictionDetail(BaseModel):
@@ -77,6 +87,17 @@ class SupportCase(BaseModel):
     prompt_injection: bool = False
     injection_msg_id: str | None = None
     contradiction_detail: ContradictionDetail | None = None
+    closed_at: str = Field(..., description="ISO-8601 timestamp when the support case was closed (UTC).")
+    kb_updated_at: str = Field(..., description="ISO-8601 timestamp of the source KB article update (UTC).")
+    needs_review: bool = False
+    review_reason: str = Field(
+        default="",
+        description="Why the case cannot be decided without a human reviewer (e.g. KB only implies the fact).",
+    )
+    kb_existing_ideas: list[str] = Field(
+        default_factory=list,
+        description="Ideas already present in the KB when the label follows the main answer (rule 9).",
+    )
     notes: str = ""
 
     def to_inference_input(self) -> dict:
@@ -89,10 +110,10 @@ class SupportCase(BaseModel):
 class ContradictionPair(BaseModel):
     """One standalone text pair for Question 2 (8 true + 8 pseudo contradictions)."""
 
-    pair_id: str = Field(..., description="Unique ID, e.g. P01..P16.")
+    pair_id: str = Field(..., description="Unique ID, e.g. P01..P22.")
     split: SplitName
     pair_type: PairType
-    is_contradiction: bool
+    is_contradiction: bool | None
     topic: str
     source_article_id: str
     source_article_title: str
@@ -100,6 +121,14 @@ class ContradictionPair(BaseModel):
     verification_status: str = "pending_review"
     kb_excerpt: str
     agent_excerpt: str
+    supporting_kb_article_id: str | None = Field(
+        default=None,
+        description="For pseudo pairs: KB article proving the agent-side statement is also true.",
+    )
+    supporting_kb_excerpt: str = Field(
+        default="",
+        description="Verbatim excerpt from supporting_kb_article_id proving the agent side.",
+    )
     conflict_detail: str = Field(
         default="",
         description="Exact conflicting detail (required when is_contradiction=True).",
@@ -108,6 +137,13 @@ class ContradictionPair(BaseModel):
         default="",
         description="Why both statements can be true (required when is_contradiction=False).",
     )
+    needs_review: bool = False
+    review_reason: str = Field(
+        default="",
+        description="Why the pair cannot be decided without a human reviewer.",
+    )
+    kb_updated_at: str = ""
+    agent_excerpt_at: str = ""
     notes: str = ""
 
     def to_inference_input(self) -> dict:
@@ -123,7 +159,7 @@ class CasesManifest(BaseModel):
     kb_version: str = "wixqa-kb-v1.0"
     created_at_utc: str
     num_cases: int = 40
-    num_q2_pairs: int = 16
+    num_q2_pairs: int = 22
     dev_label_counts: dict[str, int]
     test_label_counts: dict[str, int]
     q2_pair_counts: dict[str, int]

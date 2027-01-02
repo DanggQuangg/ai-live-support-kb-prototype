@@ -1,0 +1,18 @@
+{
+  "status": "archived_legacy_no_chunking",
+  "archived_at_utc": "2027-01-02T00:00:00+00:00",
+  "kb_version": "wixqa-kb-v1.0",
+  "dataset_revision": "d662dc42479c14e202eccd832f8c4b66a035c4cc",
+  "top_k": 5,
+  "model_metadata": {
+    "provider": "Local FastEmbed (ONNX CPU)",
+    "embedding_model": "BAAI/bge-small-en-v1.5",
+    "model_revision": "aa8f8b060edb00e03bfdd08813a2949946c8ba55",
+    "use_chunking": false
+  },
+  "total_questions": 20,
+  "hits_at_k": 19,
+  "all_gold_found_count": 17,
+  "mrr_at_k": 0.8417,
+  "note": "Bản gốc không chia đoạn trước khi chuyển sang chunking 1200/200 + Max-Pooling. 62/100 đầu vào vượt 512 token kể cả sau khi giới hạn ở 4000 ký tự. Chia đoạn làm All-gold-found giảm nhẹ 17/20 -> 16/20 và MRR@5 giảm nhẹ 0.8417 -> 0.8292, đổi lại 0/451 chunk vượt 512 token. Số liệu hiện hành nằm trong reports/week1_retrieval_eval.json."
+}

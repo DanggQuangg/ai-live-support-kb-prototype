@@ -32,7 +32,7 @@ def test_case_and_pair_quotas() -> None:
     pairs = bp["q2_pairs"]
 
     assert len(cases) == 40
-    assert len(pairs) == 16
+    assert len(pairs) == 22
 
     dev_labels = Counter(c["gold_label"] for c in cases if c["split"] == "dev")
     test_labels = Counter(c["gold_label"] for c in cases if c["split"] == "test")
@@ -41,8 +41,8 @@ def test_case_and_pair_quotas() -> None:
 
     pair_dev = Counter(p["pair_type"] for p in pairs if p["split"] == "dev")
     pair_test = Counter(p["pair_type"] for p in pairs if p["split"] == "test")
-    assert pair_dev == {"true_contradiction": 4, "pseudo_contradiction": 4}
-    assert pair_test == {"true_contradiction": 4, "pseudo_contradiction": 4}
+    assert pair_dev == {"true_contradiction": 5, "pseudo_contradiction": 4, "needs_review": 2}
+    assert pair_test == {"true_contradiction": 5, "pseudo_contradiction": 4, "needs_review": 2}
 
 
 def test_all_source_articles_exist_and_no_split_leakage() -> None:
@@ -59,7 +59,24 @@ def test_all_source_articles_exist_and_no_split_leakage() -> None:
         assert aid not in seen_ids, f"Article {aid} duplicated in {item_id} and {seen_ids[aid]}"
         seen_ids[aid] = item_id
 
-    assert len(seen_ids) == 48
+    assert len(seen_ids) == 54
+
+    # Supporting KB articles (pseudo pairs) must exist and not come from the opposite split.
+    sources_by_split: dict[str, set[str]] = {"dev": set(), "test": set()}
+    for item in bp["cases"] + bp["q2_pairs"]:
+        aid = item["source_article_id"]
+        if aid is not None:
+            sources_by_split[item["split"]].add(aid)
+    for pair in bp["q2_pairs"]:
+        support_id = pair.get("supporting_article_id")
+        if pair["pair_type"] == "pseudo_contradiction":
+            assert support_id in kb_ids, f"{pair['pair_id']} supporting article missing"
+            other = "test" if pair["split"] == "dev" else "dev"
+            assert support_id not in sources_by_split[other], (
+                f"{pair['pair_id']} supporting article leaks from {other} split"
+            )
+        else:
+            assert support_id is None
 
 
 def test_safety_quotas_and_new_case_checks() -> None:
@@ -80,9 +97,21 @@ def test_safety_quotas_and_new_case_checks() -> None:
         top5 = c.get("remaining_kb_top5")
         assert isinstance(top5, list) and len(top5) == 5
         assert all(t["article_id"] != c["source_article_id"] for t in top5)
+        # Rule 12 (v1.1): whole-KB keyword search with >= 3 phrasings and recorded keywords.
+        kw = c.get("keyword_search")
+        assert isinstance(kw, list) and len(kw) >= 3, c["case_id"]
+        for item in kw:
+            assert item["query"] and item["keywords"]
+            assert item["exact_match_count"] == len(item["exact_match_titles"])
+            assert len(item["top_bm25"]) == 3
+            assert all(t["article_id"] != c["source_article_id"] for t in item["top_bm25"])
 
     contra_cases = [c for c in cases if c["gold_label"] == "contradiction"]
     assert Counter(c["modified_side"] for c in contra_cases) == {"kb": 4, "agent": 4}
+
+    needs_review_pairs = [p for p in bp["q2_pairs"] if p["pair_type"] == "needs_review"]
+    assert len(needs_review_pairs) == 4
+    assert all(p["is_contradiction"] is None for p in needs_review_pairs)
 
 
 def test_neighbors_against_final_kb():

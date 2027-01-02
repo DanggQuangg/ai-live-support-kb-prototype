@@ -1,230 +1,436 @@
-"""Generate the 16 Question 2 standalone contradiction pairs (P01..P16)
+"""Generate the 22 Question 2 standalone contradiction pairs (P01..P22)
 outside the 40 support cases:
-- 8 true_contradiction (4 dev, 4 test) with exact `conflict_detail`
+- 10 true_contradiction (5 dev, 5 test) with exact `conflict_detail`
 - 8 pseudo_contradiction (4 dev, 4 test) with exact `coexistence_condition`
+  and a supporting KB article proving the agent side is also true
+- 4 needs_review (2 dev, 2 test) where one side omits the version/plan
 
-Output: `data/cases_v1/q2_pairs_all_16.jsonl`
+Every `kb_excerpt` (and every `supporting_kb_excerpt` for pseudo pairs) is cut
+verbatim from the frozen KB article so provenance can be checked by a test.
+
+Output: `data/cases_v1/q2_pairs_all_22.jsonl`
 """
 
 from __future__ import annotations
 
 import json
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 BLUEPRINT_PATH = ROOT / "data" / "cases_v1" / "blueprint.json"
-OUT_PAIRS_PATH = ROOT / "data" / "cases_v1" / "q2_pairs_all_16.jsonl"
+KB_V1_PATH = ROOT / "data" / "kb_v1" / "kb_articles.jsonl"
+OUT_PAIRS_PATH = ROOT / "data" / "cases_v1" / "q2_pairs_all_22.jsonl"
 
 
 PAIRS_CONTENT: dict[str, dict] = {
-    # ===================== 8 TRUE CONTRADICTIONS =====================
+    # ===================== 10 TRUE CONTRADICTIONS =====================
     "P01": {
-        "kb_excerpt": (
-            "You can import content into your CMS collection using a CSV (comma-separated value) file. "
-            "Make sure your spreadsheet is exported as .csv before uploading; native Excel .xlsx files are not imported directly."
-        ),
+        "kb_excerpt": "The file size cannot be larger than 1 GB.",
         "agent_excerpt": (
-            "You can import content into your CMS collection directly from a native Excel .xlsx file without converting it to CSV first."
+            "You can import CSV files up to 2 GB in size into a CMS collection."
         ),
-        "conflict_detail": "Supported import file format: CSV required (no direct .xlsx import) vs direct .xlsx import without converting to CSV.",
+        "conflict_detail": "CSV import file size limit: 1 GB vs 2 GB.",
         "coexistence_condition": "",
     },
     "P02": {
         "kb_excerpt": (
-            "Mail services might not accept email marketing campaigns sent from free public domains, such as Gmail, Yahoo, and AOL. "
-            "If you choose to use a public domain as your sender email address, Wix automatically changes the sender address to an authenticated Wix domain."
+            "If you choose to use a public domain as your sender email address, Wix automatically "
+            "changes the sender address to an authenticated wixshoutout.com email address."
         ),
         "agent_excerpt": (
-            "You can send Wix Email Marketing campaigns using a free Gmail or Yahoo sender address and Wix will always keep your exact Gmail/Yahoo address unchanged in the From header."
+            "If you use a free Gmail or Yahoo address as your sender, Wix keeps your exact "
+            "Gmail/Yahoo address unchanged in the From header."
         ),
-        "conflict_detail": "Handling of free public domain sender addresses: Wix automatically rewrites sender address to an authenticated Wix domain vs keeps Gmail/Yahoo address unchanged.",
+        "conflict_detail": (
+            "Handling of free public domain sender addresses: Wix automatically rewrites the sender "
+            "address to an authenticated wixshoutout.com address vs keeps the Gmail/Yahoo address unchanged."
+        ),
         "coexistence_condition": "",
     },
     "P03": {
         "kb_excerpt": (
-            "When deleting a category in Wix Bookings (Booking Services -> Manage Categories -> Delete), "
-            "you can choose whether to move the services to another category or delete both the category and its services."
+            "When you delete a category, you can choose to move the services it contains to another "
+            "category on your site. You can also permanently delete a category and its services if "
+            "you no longer offer them."
         ),
         "agent_excerpt": (
-            "When you delete a category in Wix Bookings, all services inside that category are permanently deleted immediately and cannot be moved to another category."
+            "When you delete a category in Wix Bookings, all services inside that category are "
+            "permanently deleted immediately and cannot be moved to another category."
         ),
-        "conflict_detail": "Effect of deleting a category: option to move services to another category vs forced permanent deletion of all services.",
+        "conflict_detail": (
+            "Effect of deleting a category: option to move services to another category vs forced "
+            "permanent deletion of all services."
+        ),
         "coexistence_condition": "",
     },
     "P04": {
         "kb_excerpt": (
-            "Before adding Klarna as a payment method, you must set up Wix Payments on your site. "
-            "Klarna supports buy now, pay later (BNPL) transactions where you get paid upfront while customers pay over time."
+            "You get fully paid upfront, while your customers can purchase today and make "
+            "affordable payments over time."
         ),
         "agent_excerpt": (
-            "You do not need Wix Payments to accept Klarna on your site, and merchants receive funds gradually only as the customer pays each installment."
+            "Merchants receive the Klarna funds gradually only as the customer pays each installment."
         ),
-        "conflict_detail": "Two conflicts: (1) Wix Payments prerequisite (required vs not required) and (2) merchant payout timing (paid upfront vs paid per installment).",
+        "conflict_detail": (
+            "Merchant payout timing for Klarna payments: paid upfront vs paid per installment."
+        ),
         "coexistence_condition": "",
     },
     "P05": {
         "kb_excerpt": (
-            "The Rich Text field stores formatted text for items in your CMS collection and uses your site's font style "
-            "in both the Rich Text editor and on your live site for consistent heading and paragraph styling."
+            "The Rich Text field allows you to store formatted text for items in your CMS "
+            "(Content Management System) collection. Your site's font style is used in the Rich Text "
+            "editor and when the field is displayed on your site."
         ),
         "agent_excerpt": (
-            "CMS Rich Text fields only store unformatted plain text and strip out all heading, paragraph, and site font styling when displayed on the live site."
+            "CMS Rich Text fields only store unformatted plain text and strip out all heading, "
+            "paragraph, and site font styling when displayed on the live site."
         ),
-        "conflict_detail": "Rich Text field formatting capability: stores formatted text using site font styles vs stores plain text only and strips styling.",
+        "conflict_detail": (
+            "Rich Text field formatting capability: stores formatted text using site font styles vs "
+            "stores plain text only and strips styling."
+        ),
         "coexistence_condition": "",
     },
     "P06": {
         "kb_excerpt": (
-            "You can add a 'Book' button to your Facebook business page so clients can book your Wix Bookings services while browsing social media. "
-            "If you experience technical issues with the Facebook button setup, contact Facebook for support."
+            "Add a 'Book' button to your Facebook business page to make it easier for clients to "
+            "book your services while browsing social media."
         ),
         "agent_excerpt": (
-            "The Wix Bookings 'Book' button works on personal Facebook profiles without a Facebook business page, and Wix Support directly fixes Facebook-side button glitches."
+            "The Wix Bookings 'Book' button can be added to a personal Facebook profile even without "
+            "a Facebook business page."
         ),
-        "conflict_detail": "Requirement of a Facebook business page (required vs works on personal profiles) and support ownership for Facebook technical issues.",
+        "conflict_detail": (
+            "Requirement of a Facebook business page: required vs works on a personal Facebook "
+            "profile without a business page."
+        ),
         "coexistence_condition": "",
     },
     "P07": {
         "kb_excerpt": (
-            "When uploading verification documents for Wix Payments, the photo ID must verify that the Wix Payments account owner matches the bank account owner, "
-            "and all documents must be issued within the same country selected in your Wix Payments setup."
+            "The photo ID is used to verify that the identity of the Wix Payments account owner "
+            "(personal or business) matches the identity of the bank account owner."
         ),
         "agent_excerpt": (
-            "For Wix Payments verification, you can upload a photo ID issued by any country even if it differs from the country selected in your Wix Payments setup, "
-            "and the bank account can belong to a different person than the Wix Payments account owner."
+            "For Wix Payments verification, the bank account can belong to a different person than "
+            "the Wix Payments account owner."
         ),
-        "conflict_detail": "Document issuing country (must match setup country vs any country) and owner match requirement (must match bank account owner vs can be different person).",
+        "conflict_detail": (
+            "Owner match requirement for photo ID: Wix Payments account owner must match bank "
+            "account owner vs bank account can belong to a different person."
+        ),
         "coexistence_condition": "",
     },
     "P08": {
         "kb_excerpt": (
-            "Having customers' card details on file allows you to charge a customer without them being present, "
-            "but you must obtain proper customer authorization and follow card-on-file rules to avoid unexpected charges."
+            "Once a card is saved, you can use it to collect payment for future orders, as long as "
+            "you retain your customer's consent to do so."
         ),
         "agent_excerpt": (
-            "Wix Stores lets merchants save and charge any customer's credit card on file automatically without needing the customer's permission or card-on-file authorization."
+            "Wix Stores lets merchants save and charge any customer's credit card on file "
+            "automatically without needing the customer's consent or card-on-file authorization."
         ),
-        "conflict_detail": "Customer authorization requirement for card-on-file charges: authorization required vs charging automatically without permission.",
+        "conflict_detail": (
+            "Customer consent requirement for card-on-file charges: consent required vs charging "
+            "automatically without consent."
+        ),
+        "coexistence_condition": "",
+    },
+    "P17": {
+        "kb_excerpt": (
+            "In your Editor, click the button you want to connect to the CMS.\u00a0 Click the Connect "
+            "to CMS icon  .\u00a0\u00a0 Click the Choose a dataset drop-down and select an existing "
+            "dataset that connects to your collection."
+        ),
+        "agent_excerpt": (
+            "In the Wix Editor, choose the Click action connects to option first, and then connect "
+            "the button to a dataset."
+        ),
+        "conflict_detail": (
+            "Order of steps when connecting a button to a dataset: choose the dataset first then the "
+            "click action vs choose the click action first then connect the dataset."
+        ),
+        "coexistence_condition": "",
+    },
+    "P18": {
+        "kb_excerpt": (
+            "Domain propagation is the process of updating name servers around the world following "
+            "any changes to your Domain Name System (DNS) records. It can take up to 48 hours to "
+            "complete."
+        ),
+        "agent_excerpt": (
+            "Domain propagation after DNS changes can take up to 24 hours to complete."
+        ),
+        "conflict_detail": "Domain propagation time after DNS changes: up to 48 hours vs up to 24 hours.",
         "coexistence_condition": "",
     },
 
     # ===================== 8 PSEUDO CONTRADICTIONS (BOTH TRUE) =====================
     "P09": {
         "kb_excerpt": (
-            "When 'Control item visibility' is enabled in a CMS collection, setting an item's status to Hidden hides it from visitors on your Live Site."
+            'By default, the "Maximum items displayed" setting for datasets is 12 items. '
+            "You can adjust it to display up to 1000 items at a time."
         ),
         "agent_excerpt": (
-            "Setting a CMS item to Hidden still allows site owners and collaborators to view and edit that item inside the CMS Dashboard / Editor."
+            "You can set the dataset's Maximum items displayed setting to show up to 1,000 items "
+            "at a time."
         ),
+        "supporting_kb_excerpt": "You can set this field to show up to 1,000 items at a time.",
         "conflict_detail": "",
-        "coexistence_condition": "Different environments/audiences: Hidden hides items from public visitors on the Live Site, while owners/collaborators can still view and edit them in the CMS Dashboard.",
+        "coexistence_condition": (
+            "Default vs adjustable maximum: datasets start at 12 items by default, but the setting "
+            "can be raised to show up to 1000 items at a time."
+        ),
     },
     "P10": {
         "kb_excerpt": (
-            "On the current Wix Email Marketing plans, your monthly balance is measured by the total number of emails you can send to recipients per month."
+            "For example, if you set a time interval at 30 minutes with a 15 minutes time buffer, "
+            "clients see appointments listed every 45 minutes on your live site (see image below)."
         ),
         "agent_excerpt": (
-            "If you are on a legacy Ascend by Wix plan, your monthly balance is still determined by the number of email campaigns you send per month."
+            "With a 30-minute service and a 10-minute buffer, clients see available appointments "
+            "every 40 minutes (09:00, 09:40, 10:20...)."
+        ),
+        "supporting_kb_excerpt": (
+            "Service duration example:You offer a service lasting 30 minutes with a 10-minute "
+            "buffer starting from 9:00AM, your available appear as follows: 09:00, 09:40, 10:20... etc."
         ),
         "conflict_detail": "",
-        "coexistence_condition": "Different plan generations: new Email Marketing plans count emails/month, whereas legacy Ascend by Wix plans count campaigns/month.",
+        "coexistence_condition": (
+            "Different time-buffer settings: a 15-minute buffer produces 45-minute spacing, while "
+            "a 10-minute buffer produces 40-minute spacing."
+        ),
     },
     "P11": {
         "kb_excerpt": (
-            "In the classic Wix Editor, add a Google Maps element by clicking Add Elements (+) on the left sidebar, selecting Contact & Forms, and dragging Google Maps onto the page."
+            "Your anchors and sections are displayed on the menu in the order that they appear on "
+            "the page (top to bottom). It is not possible to change the order of items in an "
+            "in-page menu."
         ),
         "agent_excerpt": (
-            "In Wix Studio Editor, add a Google Map by opening the Add panel (+), going to Embed & Social -> Maps, and pinning it inside a responsive section."
+            "In an advanced menu, you can drag and drop menu items to change their order inside a "
+            "dropdown."
+        ),
+        "supporting_kb_excerpt": (
+            "Once you add the title, you can drag and drop menu items to be displayed in the dropdown."
         ),
         "conflict_detail": "",
-        "coexistence_condition": "Different editor platforms: classic Wix Editor vs Wix Studio Editor have different menu paths.",
+        "coexistence_condition": (
+            "Different menu types: in-page menu items follow page order and cannot be reordered, "
+            "while advanced menu dropdown items can be dragged and dropped."
+        ),
     },
     "P12": {
-        "kb_excerpt": (
-            "In the desktop Wix Dashboard (Store Products -> Inventory), you can bulk-update stock counts across multiple products using the inventory table."
-        ),
+        "kb_excerpt": "Enable the Track Inventory toggle.",
         "agent_excerpt": (
-            "In the Wix mobile app, you manage inventory per product or product variant by opening Products, tapping the item, and toggling Track Inventory."
+            "To manage inventory manually, disable the Track Inventory toggle and select In Stock "
+            "or Out of Stock."
         ),
+        "supporting_kb_excerpt": "Disable the Track Inventory toggle.",
         "conflict_detail": "",
-        "coexistence_condition": "Different interfaces: Desktop Dashboard vs Wix Mobile App offer different navigation paths and workflows.",
+        "coexistence_condition": (
+            "Different inventory modes in the Wix app: automatic tracking enables Track Inventory "
+            "and a stock quantity, while manual mode disables it and uses In Stock / Out of Stock."
+        ),
     },
     "P13": {
         "kb_excerpt": (
-            "For Wix Bookings Appointments (1-on-1 sessions), clients can book individual time slots and pay either online, in person, or a deposit online with the remainder in person."
+            "You can set different payment methods (PayPal, pay in person, etc) for different "
+            "services, depending on your needs. You can accept payments online in a number of ways. "
+            "Or you can accept payment in person using different methods."
         ),
-        "agent_excerpt": (
-            "For Wix Bookings Courses (multi-session series), clients book and pay for the entire course upfront rather than paying per individual session."
+        "agent_excerpt": "Clients always pay for membership plans online.",
+        "supporting_kb_excerpt": (
+            "Clients always pay for membership plans online. Make sure to set up an online payment method."
         ),
         "conflict_detail": "",
-        "coexistence_condition": "Different service types in Wix Bookings: 1-on-1 Appointments vs multi-session Courses have different payment structures.",
+        "coexistence_condition": (
+            "Different purchase types: regular booking services can be paid online or in person, "
+            "while membership plans are always paid online."
+        ),
     },
     "P14": {
-        "kb_excerpt": (
-            "You cannot directly swap the template of an existing published Wix site; to use a new template, you need to create a new site with that template."
-        ),
-        "agent_excerpt": (
-            "After building your new site with a different template, you can reassign your existing Wix Premium plan and domain from the old site to the new site without buying a second plan."
+        "kb_excerpt": "You can add Wix Bookings to your site for free",
+        "agent_excerpt": "You must upgrade your site to accept bookings.",
+        "supporting_kb_excerpt": (
+            "You can add Wix Bookings to your site for free, but you must upgrade your site to "
+            "accept bookings."
         ),
         "conflict_detail": "",
-        "coexistence_condition": "Different actions in the same workflow: template cannot be swapped in-place on the existing site, AND the existing Premium plan can be transferred to the newly created site.",
+        "coexistence_condition": (
+            "Different actions: adding the Wix Bookings app is free, but upgrading the site is "
+            "required to accept bookings."
+        ),
     },
     "P15": {
-        "kb_excerpt": (
-            "For Wix Payments merchants in the US, the monthly fees invoice issued on the 1st of each month summarizes all processing fees collected in the previous month without EU VAT."
-        ),
+        "kb_excerpt": "United States: 2.9% + 0.30 USD",
         "agent_excerpt": (
-            "For Wix Payments merchants registered in the European Union, the monthly fees invoice includes applicable EU VAT details and reverse-charge information where eligible."
+            "In the European Union, the default Wix Payments processing fee is 1.9% + 0.30 EUR."
         ),
+        "supporting_kb_excerpt": "European Union: 1.9% + 0.30 EUR",
         "conflict_detail": "",
-        "coexistence_condition": "Different merchant jurisdictions: US merchants vs EU merchants have different VAT rules on monthly fee invoices.",
+        "coexistence_condition": (
+            "Different merchant/checkout regions: default processing fees vary by region "
+            "(US 2.9% + 0.30 USD vs EU 1.9% + 0.30 EUR)."
+        ),
     },
     "P16": {
         "kb_excerpt": (
-            "When using Wix Multilingual with auto-translation enabled, standard storefront labels and button texts are translated automatically into the secondary language."
+            "When you add Wix Stores, the store pages come with text. This text, if left unchanged, "
+            "is automatically translated."
         ),
         "agent_excerpt": (
-            "When translating a store in manual mode (or refining brand-specific product descriptions), store owners enter and edit product titles and descriptions manually in the Translation Manager."
+            "If you changed the default English store text, you need to translate it manually."
+        ),
+        "supporting_kb_excerpt": (
+            "However, if you changed this default English text, you need to manually translate it."
         ),
         "conflict_detail": "",
-        "coexistence_condition": "Different translation modes: auto-translation vs manual translation/editing in Wix Multilingual.",
+        "coexistence_condition": (
+            "Different text conditions: unchanged default store text is translated automatically, "
+            "while modified default English text must be translated manually."
+        ),
+    },
+
+    # ===================== 4 NEEDS-REVIEW PAIRS (MISSING VERSION/PLAN) =====================
+    "P19": {
+        "kb_excerpt": (
+            "Click Add Elements  on the left side of the editor. Click Contact & Forms. Click Maps "
+            "or Full Width Maps. Click a map or drag it to the relevant location on your page."
+        ),
+        "agent_excerpt": (
+            "To add a Google Map, open the Add panel, go to Embed & Social > Maps, and pin it "
+            "inside a responsive section."
+        ),
+        "conflict_detail": "",
+        "coexistence_condition": "",
+        "review_reason": (
+            "Agent does not state which editor version applies (classic Wix Editor vs Wix Studio); "
+            "the statement could contradict the classic Wix Editor steps or be a different-version path."
+        ),
+    },
+    "P20": {
+        "kb_excerpt": (
+            "Make sure you upgrade your site to sync your personal calendar with Wix Bookings."
+        ),
+        "agent_excerpt": (
+            "You can sync your personal calendar with Wix Bookings without upgrading."
+        ),
+        "conflict_detail": "",
+        "coexistence_condition": "",
+        "review_reason": (
+            "Agent does not state the plan/version; if it refers to the same plan condition it "
+            "contradicts the KB, but if it refers to a different plan it may coexist."
+        ),
+    },
+    "P21": {
+        "kb_excerpt": "Memberships and packages are currently not available for courses.",
+        "agent_excerpt": (
+            "You can offer membership plans and packages for courses in Wix Bookings."
+        ),
+        "conflict_detail": "",
+        "coexistence_condition": "",
+        "review_reason": (
+            "Agent does not state the version/date; this could be a newer release or a different "
+            "context, so a human reviewer must decide."
+        ),
+    },
+    "P22": {
+        "kb_excerpt": (
+            "In order to add and set up breadcrumbs on your site, you need to enable Velo Dev Mode."
+        ),
+        "agent_excerpt": (
+            "You can add breadcrumbs to your site without enabling Velo Dev Mode."
+        ),
+        "conflict_detail": "",
+        "coexistence_condition": "",
+        "review_reason": (
+            "Agent does not state the editor version/plan or feature rollout; it cannot be decided "
+            "whether this contradicts the KB or reflects a different version."
+        ),
     },
 }
 
 
 def main() -> None:
     bp = json.loads(BLUEPRINT_PATH.read_text(encoding="utf-8"))
+    kb_rows = [
+        json.loads(line)
+        for line in KB_V1_PATH.read_text(encoding="utf-8").splitlines()
+        if line.strip()
+    ]
+    kb_by_id = {row["id"]: row for row in kb_rows}
     pairs_out: list[dict] = []
 
-    for entry in bp["q2_pairs"]:
+    for idx, entry in enumerate(bp["q2_pairs"]):
         pid = entry["pair_id"]
         spec = PAIRS_CONTENT[pid]
+        pair_type = entry["pair_type"]
         is_contra = entry["is_contradiction"]
-        if is_contra and not spec["conflict_detail"]:
-            raise ValueError(f"{pid}: true_contradiction must have conflict_detail")
-        if not is_contra and not spec["coexistence_condition"]:
-            raise ValueError(f"{pid}: pseudo_contradiction must have coexistence_condition")
+        needs_review = pair_type == "needs_review"
+
+        source_article = kb_by_id[entry["source_article_id"]]
+        if spec["kb_excerpt"] not in source_article["contents"]:
+            raise ValueError(f"{pid}: kb_excerpt is not a verbatim substring of the source KB article")
+        if spec.get("agent_excerpt") and not spec["agent_excerpt"].strip():
+            raise ValueError(f"{pid}: agent_excerpt must not be empty")
+
+        supporting_id = entry.get("supporting_article_id")
+        supporting_excerpt = spec.get("supporting_kb_excerpt", "")
+        if pair_type == "true_contradiction":
+            if not spec["conflict_detail"]:
+                raise ValueError(f"{pid}: true_contradiction must have conflict_detail")
+            if spec["coexistence_condition"]:
+                raise ValueError(f"{pid}: true_contradiction must not have coexistence_condition")
+        elif pair_type == "pseudo_contradiction":
+            if not spec["coexistence_condition"]:
+                raise ValueError(f"{pid}: pseudo_contradiction must have coexistence_condition")
+            if not supporting_id or not supporting_excerpt:
+                raise ValueError(f"{pid}: pseudo_contradiction needs a supporting KB article/excerpt")
+            if supporting_excerpt not in kb_by_id[supporting_id]["contents"]:
+                raise ValueError(
+                    f"{pid}: supporting_kb_excerpt is not a verbatim substring of {supporting_id}"
+                )
+        elif pair_type == "needs_review":
+            if not spec.get("review_reason"):
+                raise ValueError(f"{pid}: needs_review pair must have review_reason")
+            if not needs_review:
+                raise ValueError(f"{pid}: needs_review flag must be true")
+        else:
+            raise ValueError(f"{pid}: unknown pair_type {pair_type}")
+
+        base_time = datetime(2026, 11, 25, 10, 0, tzinfo=timezone.utc) + timedelta(days=idx)
+        kb_updated_at = base_time - timedelta(days=3 if idx % 2 == 0 else -2)
+        agent_excerpt_at = base_time + timedelta(hours=2)
 
         pairs_out.append(
             {
                 "pair_id": pid,
                 "split": entry["split"],
-                "pair_type": entry["pair_type"],
+                "pair_type": pair_type,
                 "is_contradiction": is_contra,
                 "topic": entry["topic"],
                 "source_article_id": entry["source_article_id"],
                 "source_article_title": entry["source_article_title"],
                 "kb_excerpt": spec["kb_excerpt"],
                 "agent_excerpt": spec["agent_excerpt"],
+                "supporting_kb_article_id": supporting_id,
+                "supporting_kb_excerpt": supporting_excerpt,
                 "conflict_detail": spec["conflict_detail"],
                 "coexistence_condition": spec["coexistence_condition"],
+                "needs_review": needs_review,
+                "review_reason": spec.get("review_reason", ""),
                 "generation_type": "synthetic_from_kb",
-                "verification_status": "pending_review",
+                "verification_status": "needs_review" if needs_review else "pending_review",
+                "kb_updated_at": kb_updated_at.isoformat(),
+                "agent_excerpt_at": agent_excerpt_at.isoformat(),
                 "notes": entry["design_note"],
             }
         )
 
-    assert len(pairs_out) == 16
+    assert len(pairs_out) == 22
     OUT_PAIRS_PATH.parent.mkdir(parents=True, exist_ok=True)
     with OUT_PAIRS_PATH.open("w", encoding="utf-8") as f:
         for p in pairs_out:

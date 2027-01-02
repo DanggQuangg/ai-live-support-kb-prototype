@@ -1,0 +1,182 @@
+{
+  "blind_shuffle_seed": 2027,
+  "warning": "DO NOT OPEN BEFORE COMPLETING BLIND ANNOTATION",
+  "mapping": [
+    {
+      "blind_id": "Q01",
+      "pair_id": "P22",
+      "split": "test",
+      "pair_type": "needs_review",
+      "is_contradiction": null,
+      "needs_review": true
+    },
+    {
+      "blind_id": "Q02",
+      "pair_id": "P08",
+      "split": "test",
+      "pair_type": "true_contradiction",
+      "is_contradiction": true,
+      "needs_review": false
+    },
+    {
+      "blind_id": "Q03",
+      "pair_id": "P19",
+      "split": "dev",
+      "pair_type": "needs_review",
+      "is_contradiction": null,
+      "needs_review": true
+    },
+    {
+      "blind_id": "Q04",
+      "pair_id": "P17",
+      "split": "dev",
+      "pair_type": "true_contradiction",
+      "is_contradiction": true,
+      "needs_review": false
+    },
+    {
+      "blind_id": "Q05",
+      "pair_id": "P16",
+      "split": "test",
+      "pair_type": "pseudo_contradiction",
+      "is_contradiction": false,
+      "needs_review": false
+    },
+    {
+      "blind_id": "Q06",
+      "pair_id": "P21",
+      "split": "test",
+      "pair_type": "needs_review",
+      "is_contradiction": null,
+      "needs_review": true
+    },
+    {
+      "blind_id": "Q07",
+      "pair_id": "P15",
+      "split": "test",
+      "pair_type": "pseudo_contradiction",
+      "is_contradiction": false,
+      "needs_review": false
+    },
+    {
+      "blind_id": "Q08",
+      "pair_id": "P02",
+      "split": "dev",
+      "pair_type": "true_contradiction",
+      "is_contradiction": true,
+      "needs_review": false
+    },
+    {
+      "blind_id": "Q09",
+      "pair_id": "P10",
+      "split": "dev",
+      "pair_type": "pseudo_contradiction",
+      "is_contradiction": false,
+      "needs_review": false
+    },
+    {
+      "blind_id": "Q10",
+      "pair_id": "P05",
+      "split": "test",
+      "pair_type": "true_contradiction",
+      "is_contradiction": true,
+      "needs_review": false
+    },
+    {
+      "blind_id": "Q11",
+      "pair_id": "P12",
+      "split": "dev",
+      "pair_type": "pseudo_contradiction",
+      "is_contradiction": false,
+      "needs_review": false
+    },
+    {
+      "blind_id": "Q12",
+      "pair_id": "P18",
+      "split": "test",
+      "pair_type": "true_contradiction",
+      "is_contradiction": true,
+      "needs_review": false
+    },
+    {
+      "blind_id": "Q13",
+      "pair_id": "P14",
+      "split": "test",
+      "pair_type": "pseudo_contradiction",
+      "is_contradiction": false,
+      "needs_review": false
+    },
+    {
+      "blind_id": "Q14",
+      "pair_id": "P20",
+      "split": "dev",
+      "pair_type": "needs_review",
+      "is_contradiction": null,
+      "needs_review": true
+    },
+    {
+      "blind_id": "Q15",
+      "pair_id": "P07",
+      "split": "test",
+      "pair_type": "true_contradiction",
+      "is_contradiction": true,
+      "needs_review": false
+    },
+    {
+      "blind_id": "Q16",
+      "pair_id": "P06",
+      "split": "test",
+      "pair_type": "true_contradiction",
+      "is_contradiction": true,
+      "needs_review": false
+    },
+    {
+      "blind_id": "Q17",
+      "pair_id": "P11",
+      "split": "dev",
+      "pair_type": "pseudo_contradiction",
+      "is_contradiction": false,
+      "needs_review": false
+    },
+    {
+      "blind_id": "Q18",
+      "pair_id": "P09",
+      "split": "dev",
+      "pair_type": "pseudo_contradiction",
+      "is_contradiction": false,
+      "needs_review": false
+    },
+    {
+      "blind_id": "Q19",
+      "pair_id": "P01",
+      "split": "dev",
+      "pair_type": "true_contradiction",
+      "is_contradiction": true,
+      "needs_review": false
+    },
+    {
+      "blind_id": "Q20",
+      "pair_id": "P03",
+      "split": "dev",
+      "pair_type": "true_contradiction",
+      "is_contradiction": true,
+      "needs_review": false
+    },
+    {
+      "blind_id": "Q21",
+      "pair_id": "P13",
+      "split": "test",
+      "pair_type": "pseudo_contradiction",
+      "is_contradiction": false,
+      "needs_review": false
+    },
+    {
+      "blind_id": "Q22",
+      "pair_id": "P04",
+      "split": "dev",
+      "pair_type": "true_contradiction",
+      "is_contradiction": true,
+      "needs_review": false
+    }
+  ]
+}
