@@ -73,6 +73,8 @@ Mỗi nhãn có ví dụ thật trong repo:
 
 Ba ca có bot trả lời sai rồi chuyên viên sửa là `C02` (bot nói spike open rate là bình thường, chuyên viên sửa bằng Apple iOS 15 Mail Privacy Protection), `C28` và `C30` (bot nói Website Premium có sẵn email nâng cao, chuyên viên nói ngược lại).
 
+**Quy trình biên soạn hội thoại:** Cả 40 hội thoại được biên soạn độc lập, **không** dùng model V-LLM của bản mẫu Tuần 3, và đã được tự đọc rà, chỉnh sửa lại từng ca trước khi chốt để khớp chặt với bài KB nguồn và nhãn đáp án. Các đoạn hội thoại được viết theo phong cách chat thực tế: có tin nhắn ngắn, câu hỏi nối tiếp/hỏi lại (ví dụ `C01 m4`, `C06 m3`, `C11 m3`) và câu ngoài lề ngắn (ví dụ `C01 m2`).
+
 ### 1.4. Bộ 22 cặp Câu 2
 
 | Loại cặp | `dev` | `test` | Tổng |
