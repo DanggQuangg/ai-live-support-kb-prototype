@@ -2,7 +2,7 @@
 
 File này liệt kê **đúng thứ tự từng lệnh** để dựng lại toàn bộ môi trường, tải & chốt bộ KB chuẩn, chạy unit test và chạy đánh giá truy vấn Top-5 khi bạn clone project sang một máy khác.
 
-> **Lưu ý:** Thư mục `data/` (dữ liệu tải từ WixQA) và `reports/` (kết quả chạy đánh giá) không được đẩy lên Git để repo gọn sạch. Chạy các lệnh bên dưới theo đúng thứ tự sẽ tái tạo lại 100% giống hệt (nhờ chốt revision SHA của `Wix/WixQA` và `seed=42`).
+> **Lưu ý:** Bộ KB đã chốt (`data/kb_v1/`) và báo cáo kết quả Tuần 1 (`reports/`) hiện **đã được lưu sẵn trong Git** để Mentor có thể kiểm tra trực tiếp mà không cần tải lại. Tuy nhiên, nếu muốn dựng lại từ đầu trên máy mới, chỉ cần chạy các lệnh bên dưới theo đúng thứ tự — kết quả sẽ tái tạo lại 100% giống hệt (nhờ chốt revision SHA của `Wix/WixQA` và `seed=42`).
 
 ---
 
@@ -113,8 +113,8 @@ PYTHONPATH=. python scripts/eval_week1_retrieval.py --rebuild-index
 
 **Kết quả tạo ra:**
 - `data/kb_v1/embeddings.npy` & `data/kb_v1/index_meta.json` (vector index đã lưu cache)
-- `reports/week1_retrieval_eval.md` (báo cáo Markdown ghi rõ `Hit@5` dạng `X/20`, `MRR@5` và bảng chi tiết 20 câu)
-- `reports/week1_retrieval_eval.json` (dữ liệu chi tiết từng câu hỏi kèm cấu hình lượt chạy)
+- `reports/week1_retrieval_eval.json` (dữ liệu chi tiết từng câu hỏi kèm cấu hình lượt chạy — đã được tổng hợp vào `reports/TUAN1_PHAM-DANG-QUANG.md`, Phần 4)
+- `reports/week1_retrieval_eval.md` (báo cáo Markdown tự động xuất ra khi chạy lệnh trên)
 
 ---
 

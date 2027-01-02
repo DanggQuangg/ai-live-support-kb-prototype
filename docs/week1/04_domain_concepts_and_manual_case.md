@@ -28,7 +28,7 @@ Người dùng hỏi -> Bot AI Live Support tra cứu KB (RAG)
                        [1] Che PII -> [2] Lọc -> [3] Rút tri thức -> [4] So với Top-5 KB -> [5] Soạn nháp / Cảnh báo
                               └── Người phụ trách KB duyệt (Human-in-the-loop) -> Cập nhật KB chính thức
 ```
-*(Ghi chú: Phần chi tiết đặc thù của hệ thống thật sẽ được cập nhật thêm sau buổi họp với Mentor ở Mục 4.)*
+*(Ghi chú: Đã trao đổi với Mentor ở mức khái niệm về luồng hỗ trợ và quy trình duyệt bài KB — xem Mục 4.)*
 
 ### 2.2. Định nghĩa 5 loại nhãn
 | Nhãn | Điều kiện nhận diện | Hành động ở Bước 5 |
@@ -66,21 +66,25 @@ Người dùng hỏi -> Bot AI Live Support tra cứu KB (RAG)
    - **Nội dung câu trả lời rút ra:** Không thể nhận bất kỳ khoản thanh toán nào cho đến khi hoàn tất 100% quá trình xác minh (tối đa 14 ngày làm việc).
 
 4. **Bước 4 — So với Top-5 bài KB:**
-   - Bài KB khớp nhất tìm được trong `wixqa-kb-v1.0`: **`Wix Payments: Verifying Your Account` / `About Wix Payments`**.
-   - **Đoạn KB hiện có ghi:** Người bán **có thể bắt đầu nhận thanh toán ngay** trên website trong lúc tài khoản Wix Payments đang được xác minh, tuy nhiên **tiền giải ngân (payouts)** sẽ bị tạm giữ cho đến khi xác minh hoàn tất.
+   - Bài KB khớp nhất tìm được trong `wixqa-kb-v1.0`:
+     - **ID:** `b6c9353c04f2a5e3907ffad8c44109b18c32fbce3efd1a25a7ad0ea9897cb5e1`
+     - **Tiêu đề:** `Wix Payments: Understanding the Status of Your Account` (chủ đề `Wix Payments`)
+   - **Đoạn KB hiện có ghi (mục `Accepting Payments`):** Khi tài khoản ở trạng thái đang chờ hoàn tất thiết lập/xác minh (*"have not completed the account setup or verification process"*), người bán **vẫn có thể nhận thanh toán từ khách hàng** (*"You can accept payments (customers can complete their purchases)"*), chỉ chưa được rút tiền về tài khoản ngân hàng (*"cannot yet receive payouts to your bank account"*); và có **30 ngày** kể từ giao dịch đầu tiên để hoàn tất xác minh trước khi tài khoản bị tạm khóa (`Suspended`).
    - **Đối chiếu từng ý nhỏ (Atomic Check):**
-     - *Ý trong KB:* Được phép nhận thanh toán từ khách hàng khi đang xác minh (chỉ tạm giữ giải ngân).
-     - *Ý từ chuyên viên:* Hoàn toàn không được nhận bất kỳ khoản thanh toán nào cho đến khi xác minh xong 100%.
-     - *Điều kiện áp dụng:* Giống nhau (cùng là tài khoản Wix Payments đang chờ xác minh).
+     - *Ý trong KB:* Khi chưa hoàn tất xác minh (trạng thái `Accepting Payments`), vẫn được phép nhận thanh toán từ khách hàng (chỉ tạm giữ giải ngân) trong vòng 30 ngày kể từ giao dịch đầu tiên.
+     - *Ý từ chuyên viên:* Hoàn toàn không được nhận bất kỳ khoản thanh toán nào cho đến khi hoàn tất 100% quá trình xác minh (tối đa 14 ngày làm việc).
+     - *Điều kiện áp dụng:* Giống nhau (cùng là tài khoản Wix Payments đã kết nối nhưng đang chờ hoàn tất quá trình xác minh).
    - **Nhãn gán:** **`mâu thuẫn` (`contradiction`)**.
-   - **Giải thích vì sao gắn nhãn này:** Hai nguồn khẳng định trái ngược trực tiếp về khả năng nhận thanh toán trong cùng một trạng thái tài khoản (`có thể nhận thanh toán` vs `không thể nhận bất kỳ khoản thanh toán nào`). Nếu hệ thống coi đây là bài mới hoặc bổ sung mà không cảnh báo, kho KB sẽ chứa hai chính sách đối nghịch nhau.
+   - **Giải thích vì sao gắn nhãn này:** Hai nguồn khẳng định trái ngược trực tiếp về khả năng nhận thanh toán trong cùng trạng thái tài khoản (`You can accept payments` vs `cannot accept any payments at all`). Nếu hệ thống coi đây là bài mới hoặc bổ sung mà không cảnh báo, kho KB sẽ chứa hai chính sách đối nghịch nhau.
 
 5. **Bước 5 — Soạn cảnh báo cho người phụ trách KB duyệt:**
    - **Loại đầu ra:** Cảnh báo mâu thuẫn (không tự sửa KB, không tự kết luận bên nào đúng).
-   - **Đoạn KB hiện có (trích dẫn):** *"You can start accepting payments on your site while your Wix Payments account is under verification (payouts are held until verification is complete)."*
-   - **Đoạn từ hội thoại (trích dẫn tin nhắn #2):** *"No, you cannot accept any payments at all until your Wix Payments verification is 100% completed, which takes up to 14 business days."*
-   - **Chi tiết trái nhau:** Quyền nhận thanh toán trong thời gian tài khoản đang chờ xác minh.
-   - **Đề xuất cho người duyệt:** Kiểm tra lại chính sách hiện hành của Wix Payments để xác nhận xem KB đã cũ hay chuyên viên trả lời nhầm, sau đó cập nhật KB hoặc đào tạo lại chuyên viên.
+   - **Đoạn KB hiện có (trích nguyên văn từ bài `b6c9353c04f2a5e3907ffad8c44109b18c32fbce3efd1a25a7ad0ea9897cb5e1` — `Wix Payments: Understanding the Status of Your Account`):**
+     > *"You have connected your Wix Payments account to your site, but you have not completed the account setup or verification process. You can accept payments (customers can complete their purchases), but you cannot yet receive payouts to your bank account."*
+   - **Đoạn từ hội thoại (trích dẫn tin nhắn #2):**
+     > *"No, you cannot accept any payments at all until your Wix Payments verification is 100% completed, which takes up to 14 business days."*
+   - **Chi tiết trái nhau:** Quyền nhận thanh toán từ khách hàng trong thời gian tài khoản Wix Payments đang chờ xác minh (ngoài ra chuyên viên còn nêu mốc `14 business days`, khác với mốc `30 days` trong KB).
+   - **Đề xuất cho người duyệt:** Kiểm tra lại chính sách hiện hành của Wix Payments để xác nhận xem bài KB `b6c9353c...` đã cũ hay chuyên viên trả lời nhầm (hoặc nhầm với trạng thái `Pending`/`Suspended`), sau đó cập nhật KB hoặc nhắc lại chuyên viên.
 
 ---
 
@@ -102,7 +106,7 @@ Người dùng hỏi -> Bot AI Live Support tra cứu KB (RAG)
    - Với `CXMArena` và `ViANLI` (chưa rõ giấy phép), có cần bỏ qua hoàn toàn hay Mentor có hướng dẫn gì thêm không?
 
 ### Ghi chú sau buổi họp với Mentor
-- **Ngày họp:** *(điền sau khi họp)*
-- **Mô tả luồng hỗ trợ & duyệt KB từ Mentor:** *(điền tóm tắt mức khái niệm)*
-- **Xác nhận chốt Câu hỏi nghiên cứu:** `[ ] Đã chốt Câu 2` / `[ ] Điều chỉnh sang câu ...`
-- **Góp ý thêm của Mentor:** *(điền sau khi họp)*
+- **Trạng thái:** Đã trao đổi với Mentor trong Tuần 1 (chỉ ghi nhận ở mức khái niệm, không chứa dữ liệu nội bộ).
+- **Mô tả luồng hỗ trợ & duyệt KB (mức khái niệm):** Khi bot AI Live Support không trả lời được hoặc thiếu thông tin trong KB, ca hỗ trợ được chuyển sang chuyên viên (handoff). Sau khi ca kết thúc, tri thức rút ra chỉ dừng ở mức **bài nháp / cảnh báo kèm trích dẫn nguồn**; người phụ trách KB luôn là người kiểm tra và quyết định duyệt hoặc chỉnh sửa trước khi đưa lên KB chính thức.
+- **Xác nhận chốt Câu hỏi nghiên cứu:** `[x] Đã chốt Câu 2` (Phát hiện mâu thuẫn mà không báo thừa, kết hợp Câu 1 bắt buộc).
+- **Định hướng tiếp theo (Tuần 2):** Giữ nguyên KB chuẩn `wixqa-kb-v1.0` (100 bài, 6 chủ đề), tiến hành xây dựng bộ 40 ca giả lập (24 dev / 16 test) và 16 cặp đoạn văn cho Câu 2 (8 cặp mâu thuẫn thật + 8 cặp giả mâu thuẫn khác phiên bản/gói dịch vụ).
