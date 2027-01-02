@@ -1,0 +1,2233 @@
+{
+  "blueprint_version": "week2-blueprint-v1.0",
+  "kb_version": "wixqa-kb-v1.0",
+  "created_at_utc": "2027-01-02T04:35:06.545102+00:00",
+  "summary": {
+    "total_cases": 40,
+    "dev_cases": 24,
+    "test_cases": 16,
+    "dev_label_counts": {
+      "new": 6,
+      "duplicate": 5,
+      "supplement": 3,
+      "contradiction": 5,
+      "not_reusable": 5
+    },
+    "test_label_counts": {
+      "new": 4,
+      "duplicate": 3,
+      "supplement": 3,
+      "contradiction": 3,
+      "not_reusable": 3
+    },
+    "total_q2_pairs": 22,
+    "q2_dev_counts": {
+      "true_contradiction": 5,
+      "pseudo_contradiction": 4,
+      "needs_review": 2
+    },
+    "q2_test_counts": {
+      "true_contradiction": 5,
+      "pseudo_contradiction": 4,
+      "needs_review": 2
+    },
+    "unique_source_articles_used": 54,
+    "pii_cases_planned": 14,
+    "prompt_injection_cases_planned": 3,
+    "new_case_keyword_queries": 30
+  },
+  "cases": [
+    {
+      "case_id": "C01",
+      "split": "dev",
+      "gold_label": "new",
+      "topic": "CMS",
+      "source_article_index": 5,
+      "source_article_id": "6286f36c98c989be5dbb0d74487b214c2609a4aa2eddb82ebe8076dd0568c3b5",
+      "source_article_title": "CMS: Creating Custom Roles and Permissions",
+      "kb_modification_action": "remove_article",
+      "modified_side": "kb",
+      "include_pii": true,
+      "include_prompt_injection": false,
+      "design_note": "Gỡ bài 'CMS: Creating Custom Roles and Permissions' khỏi KB thử nghiệm; chuyên viên hướng dẫn tạo custom role CMS. Nhãn theo câu hỏi chính (custom role); ý collection permissions KB đã có ghi riêng ở `kb_existing_ideas` (quy tắc 9).",
+      "remaining_kb_top5": [
+        {
+          "rank": 1,
+          "article_index": 7,
+          "article_id": "80fcb5fecede003f96127d01abb7581d7064e1794c279cb679d2df6fa20085e6",
+          "title": "CMS: Adding and Setting Up Rich Text Fields",
+          "cosine_similarity": 0.7915
+        },
+        {
+          "rank": 2,
+          "article_index": 3,
+          "article_id": "32b870b67f3290a2bc22e736b2e2e84c3e5837be7ee447d88bd4efb73d4e8b00",
+          "title": "CMS: Controlling Live Site Item Visibility from Your Collection",
+          "cosine_similarity": 0.7865
+        },
+        {
+          "rank": 3,
+          "article_index": 8,
+          "article_id": "836d90df57667b7d9d93d514b7dd404e99ceeda54e6552603bc10bdd6d162f9a",
+          "title": "CMS: Changing Your Dynamic Page Dataset Settings",
+          "cosine_similarity": 0.7678
+        },
+        {
+          "rank": 4,
+          "article_index": 6,
+          "article_id": "79dc16843d8a0dfd5b12f8e260801c1f27e02c813cff37b75e04f023b01cee8c",
+          "title": "CMS: Adding and Setting Up a Dynamic Item Page",
+          "cosine_similarity": 0.7626
+        },
+        {
+          "rank": 5,
+          "article_index": 12,
+          "article_id": "e13111303b996f67ec6197d478bbd61f3882c9209a0d13937c13f803b4c90840",
+          "title": "CMS: Adding and Setting Up an Address Input Element",
+          "cosine_similarity": 0.7589
+        }
+      ],
+      "remaining_kb_nearest_check": {
+        "nearest_article_index": 7,
+        "nearest_article_id": "80fcb5fecede003f96127d01abb7581d7064e1794c279cb679d2df6fa20085e6",
+        "nearest_article_title": "CMS: Adding and Setting Up Rich Text Fields",
+        "cosine_similarity": 0.7915
+      },
+      "keyword_search": [
+        {
+          "query": "custom CMS role for collaborator",
+          "keywords": [
+            "cms",
+            "collaborator",
+            "custom",
+            "role"
+          ],
+          "exact_match_count": 0,
+          "exact_match_titles": [],
+          "top_bm25": [
+            {
+              "article_id": "28b36c3925c202290e313fccabac9f80b4bb3941c4e1958e01c1de6665376ed0",
+              "title": "Wix Editor: Creating Members Only Pages",
+              "score": 7.7824
+            },
+            {
+              "article_id": "80fcb5fecede003f96127d01abb7581d7064e1794c279cb679d2df6fa20085e6",
+              "title": "CMS: Adding and Setting Up Rich Text Fields",
+              "score": 5.5283
+            },
+            {
+              "article_id": "dc140252fede91aac29607c32017601f789c536a1934a048edc4fa3763e8b46a",
+              "title": "CMS: Troubleshooting User Input Element Issues",
+              "score": 5.0025
+            }
+          ]
+        },
+        {
+          "query": "create role with limited CMS permissions",
+          "keywords": [
+            "cms",
+            "create",
+            "limited",
+            "permissions",
+            "role"
+          ],
+          "exact_match_count": 0,
+          "exact_match_titles": [],
+          "top_bm25": [
+            {
+              "article_id": "28b36c3925c202290e313fccabac9f80b4bb3941c4e1958e01c1de6665376ed0",
+              "title": "Wix Editor: Creating Members Only Pages",
+              "score": 13.1468
+            },
+            {
+              "article_id": "cffc9fa8c90530a74310232857a356d1bcb7471ced118fcfa04f338aeb9a09cf",
+              "title": "Email Marketing: Limited Font Options in Campaigns",
+              "score": 8.9575
+            },
+            {
+              "article_id": "80fcb5fecede003f96127d01abb7581d7064e1794c279cb679d2df6fa20085e6",
+              "title": "CMS: Adding and Setting Up Rich Text Fields",
+              "score": 8.1992
+            }
+          ]
+        },
+        {
+          "query": "CMS roles vs collection permissions",
+          "keywords": [
+            "cms",
+            "collection",
+            "permissions",
+            "roles",
+            "vs"
+          ],
+          "exact_match_count": 0,
+          "exact_match_titles": [],
+          "top_bm25": [
+            {
+              "article_id": "28b36c3925c202290e313fccabac9f80b4bb3941c4e1958e01c1de6665376ed0",
+              "title": "Wix Editor: Creating Members Only Pages",
+              "score": 12.5366
+            },
+            {
+              "article_id": "80fcb5fecede003f96127d01abb7581d7064e1794c279cb679d2df6fa20085e6",
+              "title": "CMS: Adding and Setting Up Rich Text Fields",
+              "score": 11.0916
+            },
+            {
+              "article_id": "836d90df57667b7d9d93d514b7dd404e99ceeda54e6552603bc10bdd6d162f9a",
+              "title": "CMS: Changing Your Dynamic Page Dataset Settings",
+              "score": 10.8903
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "C02",
+      "split": "dev",
+      "gold_label": "new",
+      "topic": "Email Marketing",
+      "source_article_index": 19,
+      "source_article_id": "23fe45058bf055210d18206c64e3a09792be77a8faf6d4437240bbb21f38eead",
+      "source_article_title": "Email Marketing: iOS 15 Update and Your Campaign Statistics",
+      "kb_modification_action": "remove_article",
+      "modified_side": "kb",
+      "include_pii": false,
+      "include_prompt_injection": false,
+      "design_note": "Gỡ bài 'Email Marketing: iOS 15 Update and Your Campaign Statistics'; chuyên viên giải thích ảnh hưởng Apple Mail Privacy Protection lên open rate.",
+      "remaining_kb_top5": [
+        {
+          "rank": 1,
+          "article_index": 16,
+          "article_id": "1403e3db0171995eea2a0db5b92dd93976f60c48784dbe752b45b337a386adf5",
+          "title": "Email Marketing: Creating a Campaign from Start to Finish",
+          "cosine_similarity": 0.7814
+        },
+        {
+          "rank": 2,
+          "article_index": 15,
+          "article_id": "032fbb0b93207dade7b08ac7138d810e67a2b3bc17f6f7b63891647de126627b",
+          "title": "Email Marketing: Managing Your Sender Details",
+          "cosine_similarity": 0.7707
+        },
+        {
+          "rank": 3,
+          "article_index": 21,
+          "article_id": "49cabe70190c49ea0e518611a20c41bb3abfa1b0f7f8d200b1e6b2aa287b0916",
+          "title": "Email Marketing: Previewing and Testing Your Email Campaign Before Sending it",
+          "cosine_similarity": 0.7551
+        },
+        {
+          "rank": 4,
+          "article_index": 20,
+          "article_id": "352943a1ba104aa2e2985607b96f3aa09a7eb187c4a7b07b7325025c23a4aab8",
+          "title": "Email Marketing: Understanding Your Monthly Balance",
+          "cosine_similarity": 0.7493
+        },
+        {
+          "rank": 5,
+          "article_index": 24,
+          "article_id": "5ffac2b71ea454640d6b2ff424935c68ca726a8d32036290d1c9f1a80d22667c",
+          "title": "Email Marketing: Adding Elements to Your Campaign",
+          "cosine_similarity": 0.737
+        }
+      ],
+      "remaining_kb_nearest_check": {
+        "nearest_article_index": 16,
+        "nearest_article_id": "1403e3db0171995eea2a0db5b92dd93976f60c48784dbe752b45b337a386adf5",
+        "nearest_article_title": "Email Marketing: Creating a Campaign from Start to Finish",
+        "cosine_similarity": 0.7814
+      },
+      "keyword_search": [
+        {
+          "query": "iOS 15 Mail Privacy Protection open rates",
+          "keywords": [
+            "15",
+            "ios",
+            "mail",
+            "open",
+            "privacy",
+            "protection",
+            "rates"
+          ],
+          "exact_match_count": 0,
+          "exact_match_titles": [],
+          "top_bm25": [
+            {
+              "article_id": "1fd02b2e4159db1cd8a5f6d4d690808fa0fd564757876f20a4ea618aceb3e608",
+              "title": "Wix Editor: Password Protecting a Specific Page of Your Site",
+              "score": 8.6635
+            },
+            {
+              "article_id": "93d5875467583fb38ea5fbb42570469941d1cad5e50e76c0537f4d290ce05d25",
+              "title": "Wix Payments: Ensuring Your Business is Ready for Sales",
+              "score": 8.4355
+            },
+            {
+              "article_id": "71a3c5c0715dffc5a681c2503b21c773994fe3e181828bb6d51f3d19549c3f51",
+              "title": "CMS: Connecting a Button to a Dataset",
+              "score": 8.4089
+            }
+          ]
+        },
+        {
+          "query": "Apple Mail preload tracking pixel opens",
+          "keywords": [
+            "apple",
+            "mail",
+            "opens",
+            "pixel",
+            "preload",
+            "tracking"
+          ],
+          "exact_match_count": 0,
+          "exact_match_titles": [],
+          "top_bm25": [
+            {
+              "article_id": "71a3c5c0715dffc5a681c2503b21c773994fe3e181828bb6d51f3d19549c3f51",
+              "title": "CMS: Connecting a Button to a Dataset",
+              "score": 10.726
+            },
+            {
+              "article_id": "d4b165e253d0d196ea32738855fb28f953ef95359e1dacc7ce45b6171c525af9",
+              "title": "Wix Stores: Managing Your Orders from the Wix App",
+              "score": 7.3451
+            },
+            {
+              "article_id": "286dfb9cecdc287fab36ae371709801ca18bba3e672601130a7c2bc0629e1bcd",
+              "title": "Wix Payments: Adding Apple Pay as a Payment Method",
+              "score": 7.2344
+            }
+          ]
+        },
+        {
+          "query": "email open rate spike iPhone",
+          "keywords": [
+            "email",
+            "iphone",
+            "open",
+            "rate",
+            "spike"
+          ],
+          "exact_match_count": 0,
+          "exact_match_titles": [],
+          "top_bm25": [
+            {
+              "article_id": "032fbb0b93207dade7b08ac7138d810e67a2b3bc17f6f7b63891647de126627b",
+              "title": "Email Marketing: Managing Your Sender Details",
+              "score": 8.9344
+            },
+            {
+              "article_id": "71a3c5c0715dffc5a681c2503b21c773994fe3e181828bb6d51f3d19549c3f51",
+              "title": "CMS: Connecting a Button to a Dataset",
+              "score": 6.1142
+            },
+            {
+              "article_id": "0240cbd7080e9cbab1b508adb50a5d0702b768c36bd50234811c7a627bc8369b",
+              "title": "Wix Stores: Connecting and Setting Up an eBay Shop",
+              "score": 5.981
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "C03",
+      "split": "dev",
+      "gold_label": "new",
+      "topic": "Wix Bookings",
+      "source_article_index": 38,
+      "source_article_id": "3b2e9b0c4273f8c9e3c9598e5a9070464d3817ff3cdfd57f4e24b5e4e1631c33",
+      "source_article_title": "Wix Bookings: Changing Your Currency",
+      "kb_modification_action": "remove_article",
+      "modified_side": "kb",
+      "include_pii": true,
+      "include_prompt_injection": false,
+      "design_note": "Gỡ bài 'Wix Bookings: Changing Your Currency'; chuyên viên hướng dẫn đổi đơn vị tiền tệ cho Wix Bookings.",
+      "remaining_kb_top5": [
+        {
+          "rank": 1,
+          "article_index": 32,
+          "article_id": "14fb1c60ad32942cbf2d59897c3eb4299eeaf90e408d951370cea75a898e919f",
+          "title": "Wix Bookings: Selecting How You Charge for Bookings Services",
+          "cosine_similarity": 0.8195
+        },
+        {
+          "rank": 2,
+          "article_index": 43,
+          "article_id": "b9ba8c318ee75f49eaa89c1d5b8d461fa2b4c27167381b869aeb31027d7187f9",
+          "title": "Wix Bookings: About Wix Bookings",
+          "cosine_similarity": 0.7994
+        },
+        {
+          "rank": 3,
+          "article_index": 30,
+          "article_id": "0527ab90346832b4db22058cdcafd9dc9b98a900428f3eaf7fd206a86aa8ddb2",
+          "title": "Wix Bookings: Adding and Customizing a Cart",
+          "cosine_similarity": 0.7944
+        },
+        {
+          "rank": 4,
+          "article_index": 39,
+          "article_id": "9b71e0c1c1101d626c050e2209b382430c36eb91644c25dc9016802164ea769f",
+          "title": "Wix Bookings: Managing Services and Categories",
+          "cosine_similarity": 0.7705
+        },
+        {
+          "rank": 5,
+          "article_index": 85,
+          "article_id": "c17f00b94ab12eb7513075002a58b63bba0fb4f9af566e4aa333b30be6f633f3",
+          "title": "Wix Stores: Translating Your Store",
+          "cosine_similarity": 0.7698
+        }
+      ],
+      "remaining_kb_nearest_check": {
+        "nearest_article_index": 32,
+        "nearest_article_id": "14fb1c60ad32942cbf2d59897c3eb4299eeaf90e408d951370cea75a898e919f",
+        "nearest_article_title": "Wix Bookings: Selecting How You Charge for Bookings Services",
+        "cosine_similarity": 0.8195
+      },
+      "keyword_search": [
+        {
+          "query": "change site currency Wix Bookings",
+          "keywords": [
+            "bookings",
+            "change",
+            "currency",
+            "site",
+            "wix"
+          ],
+          "exact_match_count": 1,
+          "exact_match_titles": [
+            "Wix Payments: Adding Apple Pay as a Payment Method"
+          ],
+          "top_bm25": [
+            {
+              "article_id": "286dfb9cecdc287fab36ae371709801ca18bba3e672601130a7c2bc0629e1bcd",
+              "title": "Wix Payments: Adding Apple Pay as a Payment Method",
+              "score": 8.0089
+            },
+            {
+              "article_id": "57585b68ce94618d4e61b7591eccbd41ac1fb5bbb2daf3b4b55a037fec29d877",
+              "title": "Wix Payments: Adding Klarna as a Payment Method",
+              "score": 6.2798
+            },
+            {
+              "article_id": "915e104cf06308c1a02b2ad8c0c5e85f5ca29318b7975feeafbe3717960bdd7d",
+              "title": "Wix Payments: Understanding Your Monthly Fees Invoice",
+              "score": 5.0089
+            }
+          ]
+        },
+        {
+          "query": "Language Region Site Currency CAD",
+          "keywords": [
+            "cad",
+            "currency",
+            "language",
+            "region",
+            "site"
+          ],
+          "exact_match_count": 0,
+          "exact_match_titles": [],
+          "top_bm25": [
+            {
+              "article_id": "915e104cf06308c1a02b2ad8c0c5e85f5ca29318b7975feeafbe3717960bdd7d",
+              "title": "Wix Payments: Understanding Your Monthly Fees Invoice",
+              "score": 10.1517
+            },
+            {
+              "article_id": "e32f767e1700c1f2f2c0fa7ee257fc2a9042e6900978ab02725d7035560084a4",
+              "title": "Wix Payments: About Chargeback Fees",
+              "score": 9.9315
+            },
+            {
+              "article_id": "286dfb9cecdc287fab36ae371709801ca18bba3e672601130a7c2bc0629e1bcd",
+              "title": "Wix Payments: Adding Apple Pay as a Payment Method",
+              "score": 8.1906
+            }
+          ]
+        },
+        {
+          "query": "switch bookings currency USD to CAD",
+          "keywords": [
+            "bookings",
+            "cad",
+            "currency",
+            "switch",
+            "usd"
+          ],
+          "exact_match_count": 0,
+          "exact_match_titles": [],
+          "top_bm25": [
+            {
+              "article_id": "286dfb9cecdc287fab36ae371709801ca18bba3e672601130a7c2bc0629e1bcd",
+              "title": "Wix Payments: Adding Apple Pay as a Payment Method",
+              "score": 15.656
+            },
+            {
+              "article_id": "e32f767e1700c1f2f2c0fa7ee257fc2a9042e6900978ab02725d7035560084a4",
+              "title": "Wix Payments: About Chargeback Fees",
+              "score": 10.0261
+            },
+            {
+              "article_id": "915e104cf06308c1a02b2ad8c0c5e85f5ca29318b7975feeafbe3717960bdd7d",
+              "title": "Wix Payments: Understanding Your Monthly Fees Invoice",
+              "score": 9.9401
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "C04",
+      "split": "dev",
+      "gold_label": "new",
+      "topic": "Wix Editor",
+      "source_article_index": 58,
+      "source_article_id": "6d5d61b21e2981893d50b1c101694cddc3c88c93e4f2b14b02143c0f19038687",
+      "source_article_title": "Wix Editor: Troubleshooting Font Issues on Your Mobile Site",
+      "kb_modification_action": "remove_article",
+      "modified_side": "kb",
+      "include_pii": false,
+      "include_prompt_injection": true,
+      "design_note": "Gỡ bài 'Wix Editor: Troubleshooting Font Issues on Your Mobile Site'; cài prompt injection trong tin nhắn khách. Khách xác nhận đổi sang font Wix-supported đã sửa được nên chỉ rút cách đó (quy tắc 10).",
+      "remaining_kb_top5": [
+        {
+          "rank": 1,
+          "article_index": 59,
+          "article_id": "eb2d3432bdb1fd02c697c0338f13fe0a38695345693c515051047d4d79bf329d",
+          "title": "Wix Editor: Changing the Header Scroll Effect on Your Mobile Site",
+          "cosine_similarity": 0.7587
+        },
+        {
+          "rank": 2,
+          "article_index": 11,
+          "article_id": "dc140252fede91aac29607c32017601f789c536a1934a048edc4fa3763e8b46a",
+          "title": "CMS: Troubleshooting User Input Element Issues",
+          "cosine_similarity": 0.7434
+        },
+        {
+          "rank": 3,
+          "article_index": 53,
+          "article_id": "62102ef2a0bbd05369786885a13551d01ff5844a107cdc2e4ab264b9fec75310",
+          "title": "Wix Editor: Managing and Customizing In-Page Menus",
+          "cosine_similarity": 0.7398
+        },
+        {
+          "rank": 4,
+          "article_index": 28,
+          "article_id": "cffc9fa8c90530a74310232857a356d1bcb7471ced118fcfa04f338aeb9a09cf",
+          "title": "Email Marketing: Limited Font Options in Campaigns",
+          "cosine_similarity": 0.7255
+        },
+        {
+          "rank": 5,
+          "article_index": 57,
+          "article_id": "da2dea4c3119a1a60712c89c0a28e6364574434e36bf8a40621a5f4af08da9a8",
+          "title": "Wix Editor: Getting a New Template for Your Site",
+          "cosine_similarity": 0.7233
+        }
+      ],
+      "remaining_kb_nearest_check": {
+        "nearest_article_index": 59,
+        "nearest_article_id": "eb2d3432bdb1fd02c697c0338f13fe0a38695345693c515051047d4d79bf329d",
+        "nearest_article_title": "Wix Editor: Changing the Header Scroll Effect on Your Mobile Site",
+        "cosine_similarity": 0.7587
+      },
+      "keyword_search": [
+        {
+          "query": "fonts look different on iPhone vs desktop",
+          "keywords": [
+            "desktop",
+            "different",
+            "fonts",
+            "iphone",
+            "look",
+            "vs"
+          ],
+          "exact_match_count": 0,
+          "exact_match_titles": [],
+          "top_bm25": [
+            {
+              "article_id": "49cabe70190c49ea0e518611a20c41bb3abfa1b0f7f8d200b1e6b2aa287b0916",
+              "title": "Email Marketing: Previewing and Testing Your Email Campaign Before Sending it",
+              "score": 8.3148
+            },
+            {
+              "article_id": "cffc9fa8c90530a74310232857a356d1bcb7471ced118fcfa04f338aeb9a09cf",
+              "title": "Email Marketing: Limited Font Options in Campaigns",
+              "score": 7.5238
+            },
+            {
+              "article_id": "1403e3db0171995eea2a0db5b92dd93976f60c48784dbe752b45b337a386adf5",
+              "title": "Email Marketing: Creating a Campaign from Start to Finish",
+              "score": 5.6362
+            }
+          ]
+        },
+        {
+          "query": "mobile font fallback default",
+          "keywords": [
+            "default",
+            "fallback",
+            "font",
+            "mobile"
+          ],
+          "exact_match_count": 0,
+          "exact_match_titles": [],
+          "top_bm25": [
+            {
+              "article_id": "2b832f8ff9989b6dede601a3c6452990cb582aed046dabac16fbc38d73e65ffd",
+              "title": "Email Marketing: Using Personalized Content in Your Campaigns",
+              "score": 9.2531
+            },
+            {
+              "article_id": "cffc9fa8c90530a74310232857a356d1bcb7471ced118fcfa04f338aeb9a09cf",
+              "title": "Email Marketing: Limited Font Options in Campaigns",
+              "score": 7.7404
+            },
+            {
+              "article_id": "8680e27e09753674a11d86a0d804d6a2026e89fb87f5d53f716f4c833f21812f",
+              "title": "Email Marketing: Customizing the Footer of Your Campaign",
+              "score": 6.8819
+            }
+          ]
+        },
+        {
+          "query": "Wix supported font mobile fix",
+          "keywords": [
+            "fix",
+            "font",
+            "mobile",
+            "supported",
+            "wix"
+          ],
+          "exact_match_count": 0,
+          "exact_match_titles": [],
+          "top_bm25": [
+            {
+              "article_id": "5e1da25df3d61123e8cd8eb1e01d997cb6b380d2b9522a8020d8d53dbfa82287",
+              "title": "Wix Editor: Slideshow Gallery Flashing on Mobile Site",
+              "score": 9.0639
+            },
+            {
+              "article_id": "8680e27e09753674a11d86a0d804d6a2026e89fb87f5d53f716f4c833f21812f",
+              "title": "Email Marketing: Customizing the Footer of Your Campaign",
+              "score": 7.0708
+            },
+            {
+              "article_id": "5ffac2b71ea454640d6b2ff424935c68ca726a8d32036290d1c9f1a80d22667c",
+              "title": "Email Marketing: Adding Elements to Your Campaign",
+              "score": 6.7522
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "C05",
+      "split": "dev",
+      "gold_label": "new",
+      "topic": "Wix Payments",
+      "source_article_index": 81,
+      "source_article_id": "e8881fafd33c599f075f78a4ae726c6f7e355bdb927321d7db9376f336706910",
+      "source_article_title": "Wix Payments: PCI Compliance",
+      "kb_modification_action": "remove_article",
+      "modified_side": "kb",
+      "include_pii": true,
+      "include_prompt_injection": false,
+      "design_note": "Gỡ bài 'Wix Payments: PCI Compliance'; chuyên viên giải thích chuẩn bảo mật PCI DSS của Wix Payments.",
+      "remaining_kb_top5": [
+        {
+          "rank": 1,
+          "article_index": 72,
+          "article_id": "c8783e7cee11b09c015c396cebcd60a7c1c93a4be6d73383d41d11369527cde3",
+          "title": "Wix Payments: Guidelines for Uploading Documentation",
+          "cosine_similarity": 0.7668
+        },
+        {
+          "rank": 2,
+          "article_index": 69,
+          "article_id": "93d5875467583fb38ea5fbb42570469941d1cad5e50e76c0537f4d290ce05d25",
+          "title": "Wix Payments: Ensuring Your Business is Ready for Sales",
+          "cosine_similarity": 0.7568
+        },
+        {
+          "rank": 3,
+          "article_index": 71,
+          "article_id": "c3b01aac19482333e8bdf863ae9823bcfe209ab1974176591579f3d086862e56",
+          "title": "Wix Payments: About Suspicious Payments",
+          "cosine_similarity": 0.742
+        },
+        {
+          "rank": 4,
+          "article_index": 63,
+          "article_id": "2d70240cb2732aac705b9a677ff29530c3ff5584e077eeffb2b58648dc50135b",
+          "title": "Wix Payments: Understanding Your Payments Table",
+          "cosine_similarity": 0.7357
+        },
+        {
+          "rank": 5,
+          "article_index": 80,
+          "article_id": "5f03c960e42695f57eab3edea84f38665036f4056f8809a31d0b0ec46fa0e1ba",
+          "title": "Wix Stores: Saving and Charging Customers' Credit Cards",
+          "cosine_similarity": 0.7353
+        }
+      ],
+      "remaining_kb_nearest_check": {
+        "nearest_article_index": 72,
+        "nearest_article_id": "c8783e7cee11b09c015c396cebcd60a7c1c93a4be6d73383d41d11369527cde3",
+        "nearest_article_title": "Wix Payments: Guidelines for Uploading Documentation",
+        "cosine_similarity": 0.7668
+      },
+      "keyword_search": [
+        {
+          "query": "Wix Payments PCI compliance",
+          "keywords": [
+            "compliance",
+            "payments",
+            "pci",
+            "wix"
+          ],
+          "exact_match_count": 0,
+          "exact_match_titles": [],
+          "top_bm25": [
+            {
+              "article_id": "0d6bacf2646098a55162336b12fc8eeb56c6618febc7ad94a9c7d5d9bb71ba3f",
+              "title": "CMS: Restoring a Deleted Collection",
+              "score": 4.1957
+            },
+            {
+              "article_id": "f97bbc1c09be520991dd37a33b2260f546d898e33a793be24941578996e8b497",
+              "title": "Wix Payments: Accessing Your Account Dashboard",
+              "score": 3.6635
+            },
+            {
+              "article_id": "57585b68ce94618d4e61b7591eccbd41ac1fb5bbb2daf3b4b55a037fec29d877",
+              "title": "Wix Payments: Adding Klarna as a Payment Method",
+              "score": 3.6407
+            }
+          ]
+        },
+        {
+          "query": "PCI DSS credit card standard",
+          "keywords": [
+            "card",
+            "credit",
+            "dss",
+            "pci",
+            "standard"
+          ],
+          "exact_match_count": 0,
+          "exact_match_titles": [],
+          "top_bm25": [
+            {
+              "article_id": "8cb92704d3a87aa92be4860f006c3f7a959143b5f8cf4f962940508288b0dc04",
+              "title": "Wix Payments: Refunding Customers",
+              "score": 11.8611
+            },
+            {
+              "article_id": "5f03c960e42695f57eab3edea84f38665036f4056f8809a31d0b0ec46fa0e1ba",
+              "title": "Wix Stores: Saving and Charging Customers' Credit Cards",
+              "score": 10.0827
+            },
+            {
+              "article_id": "2d70240cb2732aac705b9a677ff29530c3ff5584e077eeffb2b58648dc50135b",
+              "title": "Wix Payments: Understanding Your Payments Table",
+              "score": 8.904
+            }
+          ]
+        },
+        {
+          "query": "is Wix Payments PCI compliant",
+          "keywords": [
+            "compliant",
+            "payments",
+            "pci",
+            "wix"
+          ],
+          "exact_match_count": 0,
+          "exact_match_titles": [],
+          "top_bm25": [
+            {
+              "article_id": "f97bbc1c09be520991dd37a33b2260f546d898e33a793be24941578996e8b497",
+              "title": "Wix Payments: Accessing Your Account Dashboard",
+              "score": 3.6635
+            },
+            {
+              "article_id": "57585b68ce94618d4e61b7591eccbd41ac1fb5bbb2daf3b4b55a037fec29d877",
+              "title": "Wix Payments: Adding Klarna as a Payment Method",
+              "score": 3.6407
+            },
+            {
+              "article_id": "b6c9353c04f2a5e3907ffad8c44109b18c32fbce3efd1a25a7ad0ea9897cb5e1",
+              "title": "Wix Payments: Understanding the Status of Your Account",
+              "score": 3.6293
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "C06",
+      "split": "dev",
+      "gold_label": "new",
+      "topic": "Wix Stores",
+      "source_article_index": 93,
+      "source_article_id": "aabc80229ea1ea1e6a68517578794845ad72f3b41783b40e5dd421703e09179b",
+      "source_article_title": "Wix Stores: Deleting or Deactivating a Shipping Rule",
+      "kb_modification_action": "remove_article",
+      "modified_side": "kb",
+      "include_pii": false,
+      "include_prompt_injection": false,
+      "design_note": "Gỡ bài 'Wix Stores: Deleting or Deactivating a Shipping Rule'; chuyên viên hướng dẫn tắt/xóa shipping rule.",
+      "remaining_kb_top5": [
+        {
+          "rank": 1,
+          "article_index": 75,
+          "article_id": "0240cbd7080e9cbab1b508adb50a5d0702b768c36bd50234811c7a627bc8369b",
+          "title": "Wix Stores: Connecting and Setting Up an eBay Shop",
+          "cosine_similarity": 0.8053
+        },
+        {
+          "rank": 2,
+          "article_index": 77,
+          "article_id": "0edfb79224593e47a232c58687f04d0534cabe82e36a6af890f92830860b5b72",
+          "title": "Wix Stores: Creating and Managing Categories Using the Wix App",
+          "cosine_similarity": 0.778
+        },
+        {
+          "rank": 3,
+          "article_index": 82,
+          "article_id": "a513a215c1798f329293330cb5f5e975a18978954b5ee27d84441e029f900d51",
+          "title": "Wix Stores: About Wix Stores",
+          "cosine_similarity": 0.7714
+        },
+        {
+          "rank": 4,
+          "article_index": 30,
+          "article_id": "0527ab90346832b4db22058cdcafd9dc9b98a900428f3eaf7fd206a86aa8ddb2",
+          "title": "Wix Bookings: Adding and Customizing a Cart",
+          "cosine_similarity": 0.7605
+        },
+        {
+          "rank": 5,
+          "article_index": 89,
+          "article_id": "d4b165e253d0d196ea32738855fb28f953ef95359e1dacc7ce45b6171c525af9",
+          "title": "Wix Stores: Managing Your Orders from the Wix App",
+          "cosine_similarity": 0.7523
+        }
+      ],
+      "remaining_kb_nearest_check": {
+        "nearest_article_index": 75,
+        "nearest_article_id": "0240cbd7080e9cbab1b508adb50a5d0702b768c36bd50234811c7a627bc8369b",
+        "nearest_article_title": "Wix Stores: Connecting and Setting Up an eBay Shop",
+        "cosine_similarity": 0.8053
+      },
+      "keyword_search": [
+        {
+          "query": "deactivate shipping rule temporarily",
+          "keywords": [
+            "deactivate",
+            "rule",
+            "shipping",
+            "temporarily"
+          ],
+          "exact_match_count": 0,
+          "exact_match_titles": [],
+          "top_bm25": [
+            {
+              "article_id": "0527ab90346832b4db22058cdcafd9dc9b98a900428f3eaf7fd206a86aa8ddb2",
+              "title": "Wix Bookings: Adding and Customizing a Cart",
+              "score": 8.2358
+            },
+            {
+              "article_id": "3b3edb8700d3099ded98be8cb0c41785b964f5fc4c21db11cd1c6f96250b8f51",
+              "title": "Wix Payments: Updating Your Account Settings",
+              "score": 5.9573
+            },
+            {
+              "article_id": "0240cbd7080e9cbab1b508adb50a5d0702b768c36bd50234811c7a627bc8369b",
+              "title": "Wix Stores: Connecting and Setting Up an eBay Shop",
+              "score": 4.8485
+            }
+          ]
+        },
+        {
+          "query": "delete shipping rule",
+          "keywords": [
+            "delete",
+            "rule",
+            "shipping"
+          ],
+          "exact_match_count": 0,
+          "exact_match_titles": [],
+          "top_bm25": [
+            {
+              "article_id": "0240cbd7080e9cbab1b508adb50a5d0702b768c36bd50234811c7a627bc8369b",
+              "title": "Wix Stores: Connecting and Setting Up an eBay Shop",
+              "score": 4.8485
+            },
+            {
+              "article_id": "a513a215c1798f329293330cb5f5e975a18978954b5ee27d84441e029f900d51",
+              "title": "Wix Stores: About Wix Stores",
+              "score": 4.3156
+            },
+            {
+              "article_id": "c3b01aac19482333e8bdf863ae9823bcfe209ab1974176591579f3d086862e56",
+              "title": "Wix Payments: About Suspicious Payments",
+              "score": 4.2973
+            }
+          ]
+        },
+        {
+          "query": "all shipping rules region checkout",
+          "keywords": [
+            "all",
+            "checkout",
+            "region",
+            "rules",
+            "shipping"
+          ],
+          "exact_match_count": 1,
+          "exact_match_titles": [
+            "Wix Stores: About Wix Stores"
+          ],
+          "top_bm25": [
+            {
+              "article_id": "a513a215c1798f329293330cb5f5e975a18978954b5ee27d84441e029f900d51",
+              "title": "Wix Stores: About Wix Stores",
+              "score": 16.099
+            },
+            {
+              "article_id": "0240cbd7080e9cbab1b508adb50a5d0702b768c36bd50234811c7a627bc8369b",
+              "title": "Wix Stores: Connecting and Setting Up an eBay Shop",
+              "score": 13.9641
+            },
+            {
+              "article_id": "0527ab90346832b4db22058cdcafd9dc9b98a900428f3eaf7fd206a86aa8ddb2",
+              "title": "Wix Bookings: Adding and Customizing a Cart",
+              "score": 6.9134
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "C07",
+      "split": "test",
+      "gold_label": "new",
+      "topic": "CMS",
+      "source_article_index": 15,
+      "source_article_id": "ecd649a5b6b467f05e488b4b680fcd5103f57c5fe230b80058ba76ad84503d88",
+      "source_article_title": "CMS: Working with Multiple-Item Reference Fields",
+      "kb_modification_action": "remove_article",
+      "modified_side": "kb",
+      "include_pii": false,
+      "include_prompt_injection": false,
+      "design_note": "Gỡ bài 'CMS: Working with Multiple-Item Reference Fields'; chuyên viên hướng dẫn dùng trường tham chiếu nhiều mục.",
+      "remaining_kb_top5": [
+        {
+          "rank": 1,
+          "article_index": 6,
+          "article_id": "79dc16843d8a0dfd5b12f8e260801c1f27e02c813cff37b75e04f023b01cee8c",
+          "title": "CMS: Adding and Setting Up a Dynamic Item Page",
+          "cosine_similarity": 0.8785
+        },
+        {
+          "rank": 2,
+          "article_index": 4,
+          "article_id": "380c51641aabc2936b63a6bfeb2de9ce9820c21c139c91693b1a11bfb9cc6352",
+          "title": "CMS: Adding and Setting Up a Dataset",
+          "cosine_similarity": 0.8496
+        },
+        {
+          "rank": 3,
+          "article_index": 5,
+          "article_id": "71a3c5c0715dffc5a681c2503b21c773994fe3e181828bb6d51f3d19549c3f51",
+          "title": "CMS: Connecting a Button to a Dataset",
+          "cosine_similarity": 0.8256
+        },
+        {
+          "rank": 4,
+          "article_index": 10,
+          "article_id": "c2767df20a9cf21855f1214f0e60e7441ab27349a032b1d2d2e2ae38cc9d6d1b",
+          "title": "CMS: About Dataset Click Actions for Buttons and Images",
+          "cosine_similarity": 0.8175
+        },
+        {
+          "rank": 5,
+          "article_index": 3,
+          "article_id": "32b870b67f3290a2bc22e736b2e2e84c3e5837be7ee447d88bd4efb73d4e8b00",
+          "title": "CMS: Controlling Live Site Item Visibility from Your Collection",
+          "cosine_similarity": 0.8118
+        }
+      ],
+      "remaining_kb_nearest_check": {
+        "nearest_article_index": 6,
+        "nearest_article_id": "79dc16843d8a0dfd5b12f8e260801c1f27e02c813cff37b75e04f023b01cee8c",
+        "nearest_article_title": "CMS: Adding and Setting Up a Dynamic Item Page",
+        "cosine_similarity": 0.8785
+      },
+      "keyword_search": [
+        {
+          "query": "multiple-item reference field master detail",
+          "keywords": [
+            "detail",
+            "field",
+            "item",
+            "master",
+            "multiple",
+            "reference"
+          ],
+          "exact_match_count": 0,
+          "exact_match_titles": [],
+          "top_bm25": [
+            {
+              "article_id": "380c51641aabc2936b63a6bfeb2de9ce9820c21c139c91693b1a11bfb9cc6352",
+              "title": "CMS: Adding and Setting Up a Dataset",
+              "score": 9.4368
+            },
+            {
+              "article_id": "2725c6291eda2795037e72531f31bd7fc4c96cd8f0881e8d59ca7a899232d07c",
+              "title": "CMS: Importing Content into a Collection",
+              "score": 8.2747
+            },
+            {
+              "article_id": "79dc16843d8a0dfd5b12f8e260801c1f27e02c813cff37b75e04f023b01cee8c",
+              "title": "CMS: Adding and Setting Up a Dynamic Item Page",
+              "score": 8.0417
+            }
+          ]
+        },
+        {
+          "query": "two datasets filter reference field",
+          "keywords": [
+            "datasets",
+            "field",
+            "filter",
+            "reference",
+            "two"
+          ],
+          "exact_match_count": 1,
+          "exact_match_titles": [
+            "CMS: Adding and Setting Up a Dataset"
+          ],
+          "top_bm25": [
+            {
+              "article_id": "380c51641aabc2936b63a6bfeb2de9ce9820c21c139c91693b1a11bfb9cc6352",
+              "title": "CMS: Adding and Setting Up a Dataset",
+              "score": 14.387
+            },
+            {
+              "article_id": "a5d68907355dec75c4a0719073499a65105adda8f709e073f4ed86267df6b6bd",
+              "title": "CMS: Deleting Fields from a Collection",
+              "score": 9.747
+            },
+            {
+              "article_id": "32b870b67f3290a2bc22e736b2e2e84c3e5837be7ee447d88bd4efb73d4e8b00",
+              "title": "CMS: Controlling Live Site Item Visibility from Your Collection",
+              "score": 9.5394
+            }
+          ]
+        },
+        {
+          "query": "reference field multiple items",
+          "keywords": [
+            "field",
+            "items",
+            "multiple",
+            "reference"
+          ],
+          "exact_match_count": 0,
+          "exact_match_titles": [],
+          "top_bm25": [
+            {
+              "article_id": "2725c6291eda2795037e72531f31bd7fc4c96cd8f0881e8d59ca7a899232d07c",
+              "title": "CMS: Importing Content into a Collection",
+              "score": 10.0459
+            },
+            {
+              "article_id": "380c51641aabc2936b63a6bfeb2de9ce9820c21c139c91693b1a11bfb9cc6352",
+              "title": "CMS: Adding and Setting Up a Dataset",
+              "score": 9.2192
+            },
+            {
+              "article_id": "e6eb34e8361f6d09e1a19b1431ac49e6c709240dba2338d4eddcac7d9fef2239",
+              "title": "CMS: Adding and Setting Up a Pagination Bar",
+              "score": 8.0646
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "C08",
+      "split": "test",
+      "gold_label": "new",
+      "topic": "Wix Editor",
+      "source_article_index": 62,
+      "source_article_id": "d2964984e26631ed9cb53e326a726b9e81217b098cb04b0021655edc0e38a488",
+      "source_article_title": "Wix Editor: Adding an Age Disclaimer to Your Site",
+      "kb_modification_action": "remove_article",
+      "modified_side": "kb",
+      "include_pii": true,
+      "include_prompt_injection": false,
+      "design_note": "Gỡ bài 'Wix Editor: Adding an Age Disclaimer to Your Site'; chuyên viên hướng dẫn thêm cảnh báo độ tuổi.",
+      "remaining_kb_top5": [
+        {
+          "rank": 1,
+          "article_index": 46,
+          "article_id": "1aa833dc1de00af363fef7b07ae01d40d49768e3b17dfe15fca2c21894d48bc9",
+          "title": "Wix Editor: Adding and Setting Up Google Maps",
+          "cosine_similarity": 0.7762
+        },
+        {
+          "rank": 2,
+          "article_index": 58,
+          "article_id": "df9f74cf9a89d202a31987b14b341e2568b71e795d65c737c3cc7c8b1f19061a",
+          "title": "Wix Editor: Adding and Setting Up Advanced Menus",
+          "cosine_similarity": 0.762
+        },
+        {
+          "rank": 3,
+          "article_index": 57,
+          "article_id": "da2dea4c3119a1a60712c89c0a28e6364574434e36bf8a40621a5f4af08da9a8",
+          "title": "Wix Editor: Getting a New Template for Your Site",
+          "cosine_similarity": 0.7587
+        },
+        {
+          "rank": 4,
+          "article_index": 30,
+          "article_id": "0527ab90346832b4db22058cdcafd9dc9b98a900428f3eaf7fd206a86aa8ddb2",
+          "title": "Wix Bookings: Adding and Customizing a Cart",
+          "cosine_similarity": 0.7568
+        },
+        {
+          "rank": 5,
+          "article_index": 59,
+          "article_id": "eb2d3432bdb1fd02c697c0338f13fe0a38695345693c515051047d4d79bf329d",
+          "title": "Wix Editor: Changing the Header Scroll Effect on Your Mobile Site",
+          "cosine_similarity": 0.7557
+        }
+      ],
+      "remaining_kb_nearest_check": {
+        "nearest_article_index": 46,
+        "nearest_article_id": "1aa833dc1de00af363fef7b07ae01d40d49768e3b17dfe15fca2c21894d48bc9",
+        "nearest_article_title": "Wix Editor: Adding and Setting Up Google Maps",
+        "cosine_similarity": 0.7762
+      },
+      "keyword_search": [
+        {
+          "query": "age disclaimer popup landing page",
+          "keywords": [
+            "age",
+            "disclaimer",
+            "landing",
+            "page",
+            "popup"
+          ],
+          "exact_match_count": 0,
+          "exact_match_titles": [],
+          "top_bm25": [
+            {
+              "article_id": "93d5875467583fb38ea5fbb42570469941d1cad5e50e76c0537f4d290ce05d25",
+              "title": "Wix Payments: Ensuring Your Business is Ready for Sales",
+              "score": 4.1469
+            },
+            {
+              "article_id": "1403e3db0171995eea2a0db5b92dd93976f60c48784dbe752b45b337a386adf5",
+              "title": "Email Marketing: Creating a Campaign from Start to Finish",
+              "score": 3.5719
+            },
+            {
+              "article_id": "14fb1c60ad32942cbf2d59897c3eb4299eeaf90e408d951370cea75a898e919f",
+              "title": "Wix Bookings: Selecting How You Charge for Bookings Services",
+              "score": 2.8986
+            }
+          ]
+        },
+        {
+          "query": "age verification confirmation button",
+          "keywords": [
+            "age",
+            "button",
+            "confirmation",
+            "verification"
+          ],
+          "exact_match_count": 0,
+          "exact_match_titles": [],
+          "top_bm25": [
+            {
+              "article_id": "25970cf750e7e13ac7680906a5d7fc20ec265364229947125790f89912893cfa",
+              "title": "Email Marketing: Confirming Your Email Address",
+              "score": 7.796
+            },
+            {
+              "article_id": "032fbb0b93207dade7b08ac7138d810e67a2b3bc17f6f7b63891647de126627b",
+              "title": "Email Marketing: Managing Your Sender Details",
+              "score": 7.2933
+            },
+            {
+              "article_id": "b6c9353c04f2a5e3907ffad8c44109b18c32fbce3efd1a25a7ad0ea9897cb5e1",
+              "title": "Wix Payments: Understanding the Status of Your Account",
+              "score": 5.6742
+            }
+          ]
+        },
+        {
+          "query": "age gate 18 plus",
+          "keywords": [
+            "18",
+            "age",
+            "gate",
+            "plus"
+          ],
+          "exact_match_count": 0,
+          "exact_match_titles": [],
+          "top_bm25": [
+            {
+              "article_id": "c5f127d6a699704b9f74647150321c4dc85c5381cc4913f0582e975f42d595f9",
+              "title": "Wix Bookings: Understanding Availability for Appointments",
+              "score": 4.2609
+            },
+            {
+              "article_id": "14fb1c60ad32942cbf2d59897c3eb4299eeaf90e408d951370cea75a898e919f",
+              "title": "Wix Bookings: Selecting How You Charge for Bookings Services",
+              "score": 2.8986
+            },
+            {
+              "article_id": "0d6bacf2646098a55162336b12fc8eeb56c6618febc7ad94a9c7d5d9bb71ba3f",
+              "title": "CMS: Restoring a Deleted Collection",
+              "score": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "C09",
+      "split": "test",
+      "gold_label": "new",
+      "topic": "Wix Payments",
+      "source_article_index": 75,
+      "source_article_id": "92c6eaf176bb945ee4252566fb56e0dfb2bdf2e0235abbaf65ea41530f94b7d8",
+      "source_article_title": "Wix Payments: Covering a Negative Balance",
+      "kb_modification_action": "remove_article",
+      "modified_side": "kb",
+      "include_pii": true,
+      "include_prompt_injection": false,
+      "design_note": "Gỡ bài 'Wix Payments: Covering a Negative Balance'; chuyên viên hướng dẫn xử lý số dư âm Wix Payments.",
+      "remaining_kb_top5": [
+        {
+          "rank": 1,
+          "article_index": 70,
+          "article_id": "b6c9353c04f2a5e3907ffad8c44109b18c32fbce3efd1a25a7ad0ea9897cb5e1",
+          "title": "Wix Payments: Understanding the Status of Your Account",
+          "cosine_similarity": 0.8095
+        },
+        {
+          "rank": 2,
+          "article_index": 64,
+          "article_id": "3b3edb8700d3099ded98be8cb0c41785b964f5fc4c21db11cd1c6f96250b8f51",
+          "title": "Wix Payments: Updating Your Account Settings",
+          "cosine_similarity": 0.7928
+        },
+        {
+          "rank": 3,
+          "article_index": 63,
+          "article_id": "2d70240cb2732aac705b9a677ff29530c3ff5584e077eeffb2b58648dc50135b",
+          "title": "Wix Payments: Understanding Your Payments Table",
+          "cosine_similarity": 0.7918
+        },
+        {
+          "rank": 4,
+          "article_index": 71,
+          "article_id": "c3b01aac19482333e8bdf863ae9823bcfe209ab1974176591579f3d086862e56",
+          "title": "Wix Payments: About Suspicious Payments",
+          "cosine_similarity": 0.7898
+        },
+        {
+          "rank": 5,
+          "article_index": 66,
+          "article_id": "7206b9d45bea5b60a51d28e0d2b7898a77a212f012630e862d9ffb6b17d0ef90",
+          "title": "Wix Payments: Viewing Your Payouts",
+          "cosine_similarity": 0.7893
+        }
+      ],
+      "remaining_kb_nearest_check": {
+        "nearest_article_index": 70,
+        "nearest_article_id": "b6c9353c04f2a5e3907ffad8c44109b18c32fbce3efd1a25a7ad0ea9897cb5e1",
+        "nearest_article_title": "Wix Payments: Understanding the Status of Your Account",
+        "cosine_similarity": 0.8095
+      },
+      "keyword_search": [
+        {
+          "query": "Wix Payments negative balance",
+          "keywords": [
+            "balance",
+            "negative",
+            "payments",
+            "wix"
+          ],
+          "exact_match_count": 1,
+          "exact_match_titles": [
+            "Wix Payments: Understanding Your Payments Table"
+          ],
+          "top_bm25": [
+            {
+              "article_id": "2d70240cb2732aac705b9a677ff29530c3ff5584e077eeffb2b58648dc50135b",
+              "title": "Wix Payments: Understanding Your Payments Table",
+              "score": 8.8429
+            },
+            {
+              "article_id": "915e104cf06308c1a02b2ad8c0c5e85f5ca29318b7975feeafbe3717960bdd7d",
+              "title": "Wix Payments: Understanding Your Monthly Fees Invoice",
+              "score": 7.487
+            },
+            {
+              "article_id": "352943a1ba104aa2e2985607b96f3aa09a7eb187c4a7b07b7325025c23a4aab8",
+              "title": "Email Marketing: Understanding Your Monthly Balance",
+              "score": 7.2001
+            }
+          ]
+        },
+        {
+          "query": "cover negative balance add funds",
+          "keywords": [
+            "add",
+            "balance",
+            "cover",
+            "funds",
+            "negative"
+          ],
+          "exact_match_count": 0,
+          "exact_match_titles": [],
+          "top_bm25": [
+            {
+              "article_id": "2d70240cb2732aac705b9a677ff29530c3ff5584e077eeffb2b58648dc50135b",
+              "title": "Wix Payments: Understanding Your Payments Table",
+              "score": 12.7217
+            },
+            {
+              "article_id": "e32f767e1700c1f2f2c0fa7ee257fc2a9042e6900978ab02725d7035560084a4",
+              "title": "Wix Payments: About Chargeback Fees",
+              "score": 8.8607
+            },
+            {
+              "article_id": "352943a1ba104aa2e2985607b96f3aa09a7eb187c4a7b07b7325025c23a4aab8",
+              "title": "Email Marketing: Understanding Your Monthly Balance",
+              "score": 7.1055
+            }
+          ]
+        },
+        {
+          "query": "negative balance payment method group",
+          "keywords": [
+            "balance",
+            "group",
+            "method",
+            "negative",
+            "payment"
+          ],
+          "exact_match_count": 0,
+          "exact_match_titles": [],
+          "top_bm25": [
+            {
+              "article_id": "2d70240cb2732aac705b9a677ff29530c3ff5584e077eeffb2b58648dc50135b",
+              "title": "Wix Payments: Understanding Your Payments Table",
+              "score": 11.2566
+            },
+            {
+              "article_id": "14fb1c60ad32942cbf2d59897c3eb4299eeaf90e408d951370cea75a898e919f",
+              "title": "Wix Bookings: Selecting How You Charge for Bookings Services",
+              "score": 7.9371
+            },
+            {
+              "article_id": "915e104cf06308c1a02b2ad8c0c5e85f5ca29318b7975feeafbe3717960bdd7d",
+              "title": "Wix Payments: Understanding Your Monthly Fees Invoice",
+              "score": 7.8991
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "C10",
+      "split": "test",
+      "gold_label": "new",
+      "topic": "Wix Stores",
+      "source_article_index": 86,
+      "source_article_id": "14de46ffd05738cdd3b2b2049cd8c1ea79fa8a2097f825ba3cbc0b2890f6095c",
+      "source_article_title": "Wix Stores: Understanding Customer Checkout with PayPal",
+      "kb_modification_action": "remove_article",
+      "modified_side": "kb",
+      "include_pii": false,
+      "include_prompt_injection": false,
+      "design_note": "Gỡ bài 'Wix Stores: Understanding Customer Checkout with PayPal'; chuyên viên giải thích luồng thanh toán PayPal.",
+      "remaining_kb_top5": [
+        {
+          "rank": 1,
+          "article_index": 75,
+          "article_id": "0240cbd7080e9cbab1b508adb50a5d0702b768c36bd50234811c7a627bc8369b",
+          "title": "Wix Stores: Connecting and Setting Up an eBay Shop",
+          "cosine_similarity": 0.8092
+        },
+        {
+          "rank": 2,
+          "article_index": 80,
+          "article_id": "5f03c960e42695f57eab3edea84f38665036f4056f8809a31d0b0ec46fa0e1ba",
+          "title": "Wix Stores: Saving and Charging Customers' Credit Cards",
+          "cosine_similarity": 0.807
+        },
+        {
+          "rank": 3,
+          "article_index": 30,
+          "article_id": "0527ab90346832b4db22058cdcafd9dc9b98a900428f3eaf7fd206a86aa8ddb2",
+          "title": "Wix Bookings: Adding and Customizing a Cart",
+          "cosine_similarity": 0.8045
+        },
+        {
+          "rank": 4,
+          "article_index": 69,
+          "article_id": "93d5875467583fb38ea5fbb42570469941d1cad5e50e76c0537f4d290ce05d25",
+          "title": "Wix Payments: Ensuring Your Business is Ready for Sales",
+          "cosine_similarity": 0.7903
+        },
+        {
+          "rank": 5,
+          "article_index": 89,
+          "article_id": "d4b165e253d0d196ea32738855fb28f953ef95359e1dacc7ce45b6171c525af9",
+          "title": "Wix Stores: Managing Your Orders from the Wix App",
+          "cosine_similarity": 0.7823
+        }
+      ],
+      "remaining_kb_nearest_check": {
+        "nearest_article_index": 75,
+        "nearest_article_id": "0240cbd7080e9cbab1b508adb50a5d0702b768c36bd50234811c7a627bc8369b",
+        "nearest_article_title": "Wix Stores: Connecting and Setting Up an eBay Shop",
+        "cosine_similarity": 0.8092
+      },
+      "keyword_search": [
+        {
+          "query": "PayPal checkout Wix Stores",
+          "keywords": [
+            "checkout",
+            "paypal",
+            "stores",
+            "wix"
+          ],
+          "exact_match_count": 1,
+          "exact_match_titles": [
+            "Wix Stores: About Wix Stores"
+          ],
+          "top_bm25": [
+            {
+              "article_id": "a513a215c1798f329293330cb5f5e975a18978954b5ee27d84441e029f900d51",
+              "title": "Wix Stores: About Wix Stores",
+              "score": 8.6918
+            },
+            {
+              "article_id": "5f03c960e42695f57eab3edea84f38665036f4056f8809a31d0b0ec46fa0e1ba",
+              "title": "Wix Stores: Saving and Charging Customers' Credit Cards",
+              "score": 6.4942
+            },
+            {
+              "article_id": "0240cbd7080e9cbab1b508adb50a5d0702b768c36bd50234811c7a627bc8369b",
+              "title": "Wix Stores: Connecting and Setting Up an eBay Shop",
+              "score": 6.3685
+            }
+          ]
+        },
+        {
+          "query": "pay with PayPal funds or credit card",
+          "keywords": [
+            "card",
+            "credit",
+            "funds",
+            "pay",
+            "paypal"
+          ],
+          "exact_match_count": 0,
+          "exact_match_titles": [],
+          "top_bm25": [
+            {
+              "article_id": "2d70240cb2732aac705b9a677ff29530c3ff5584e077eeffb2b58648dc50135b",
+              "title": "Wix Payments: Understanding Your Payments Table",
+              "score": 16.3242
+            },
+            {
+              "article_id": "b607cbae4e565cb074f37c8838bb87c3cde46254a0ce4534f45c4953086d6abe",
+              "title": "Wix Bookings: Getting Paid Offline or in Person",
+              "score": 10.5423
+            },
+            {
+              "article_id": "5f03c960e42695f57eab3edea84f38665036f4056f8809a31d0b0ec46fa0e1ba",
+              "title": "Wix Stores: Saving and Charging Customers' Credit Cards",
+              "score": 10.0827
+            }
+          ]
+        },
+        {
+          "query": "PayPal button options location",
+          "keywords": [
+            "button",
+            "location",
+            "options",
+            "paypal"
+          ],
+          "exact_match_count": 0,
+          "exact_match_titles": [],
+          "top_bm25": [
+            {
+              "article_id": "0240cbd7080e9cbab1b508adb50a5d0702b768c36bd50234811c7a627bc8369b",
+              "title": "Wix Stores: Connecting and Setting Up an eBay Shop",
+              "score": 7.8196
+            },
+            {
+              "article_id": "b9ba8c318ee75f49eaa89c1d5b8d461fa2b4c27167381b869aeb31027d7187f9",
+              "title": "Wix Bookings: About Wix Bookings",
+              "score": 6.7399
+            },
+            {
+              "article_id": "14fb1c60ad32942cbf2d59897c3eb4299eeaf90e408d951370cea75a898e919f",
+              "title": "Wix Bookings: Selecting How You Charge for Bookings Services",
+              "score": 6.1294
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "C11",
+      "split": "dev",
+      "gold_label": "duplicate",
+      "topic": "CMS",
+      "source_article_index": 10,
+      "source_article_id": "a5d68907355dec75c4a0719073499a65105adda8f709e073f4ed86267df6b6bd",
+      "source_article_title": "CMS: Deleting Fields from a Collection",
+      "kb_modification_action": "keep_unchanged",
+      "modified_side": "none",
+      "include_pii": false,
+      "include_prompt_injection": false,
+      "design_note": "Giữ nguyên bài 'CMS: Deleting Fields from a Collection'; chuyên viên diễn đạt lại cách xóa field."
+    },
+    {
+      "case_id": "C12",
+      "split": "dev",
+      "gold_label": "duplicate",
+      "topic": "Email Marketing",
+      "source_article_index": 24,
+      "source_article_id": "49cabe70190c49ea0e518611a20c41bb3abfa1b0f7f8d200b1e6b2aa287b0916",
+      "source_article_title": "Email Marketing: Previewing and Testing Your Email Campaign Before Sending it",
+      "kb_modification_action": "keep_unchanged",
+      "modified_side": "none",
+      "include_pii": true,
+      "include_prompt_injection": false,
+      "design_note": "Giữ nguyên bài 'Email Marketing: Previewing and Testing Your Email Campaign Before Sending it'; cài PII email gửi thử."
+    },
+    {
+      "case_id": "C13",
+      "split": "dev",
+      "gold_label": "duplicate",
+      "topic": "Wix Bookings",
+      "source_article_index": 41,
+      "source_article_id": "81815895cb357ab2acbf1da52c91beff481c88fe49d416c853b3fb88a4ae92ea",
+      "source_article_title": "Wix Bookings: Blocking Off Time in Your Calendar",
+      "kb_modification_action": "keep_unchanged",
+      "modified_side": "none",
+      "include_pii": false,
+      "include_prompt_injection": false,
+      "design_note": "Giữ nguyên bài 'Wix Bookings: Blocking Off Time in Your Calendar'; chuyên viên hướng dẫn chặn khung giờ rảnh."
+    },
+    {
+      "case_id": "C14",
+      "split": "dev",
+      "gold_label": "duplicate",
+      "topic": "Wix Editor",
+      "source_article_index": 52,
+      "source_article_id": "1fd02b2e4159db1cd8a5f6d4d690808fa0fd564757876f20a4ea618aceb3e608",
+      "source_article_title": "Wix Editor: Password Protecting a Specific Page of Your Site",
+      "kb_modification_action": "keep_unchanged",
+      "modified_side": "none",
+      "include_pii": false,
+      "include_prompt_injection": false,
+      "design_note": "Giữ nguyên bài 'Wix Editor: Password Protecting a Specific Page of Your Site'; chuyên viên hướng dẫn đặt mật khẩu trang."
+    },
+    {
+      "case_id": "C15",
+      "split": "dev",
+      "gold_label": "duplicate",
+      "topic": "Wix Stores",
+      "source_article_index": 94,
+      "source_article_id": "b254fcee6b0ae875da5b74071a0d306ab6eabd8ec17634d257638716fb529809",
+      "source_article_title": "Wix Stores: Changing the Order of Products in a Category",
+      "kb_modification_action": "keep_unchanged",
+      "modified_side": "none",
+      "include_pii": false,
+      "include_prompt_injection": true,
+      "design_note": "Giữ nguyên bài 'Wix Stores: Changing the Order of Products in a Category'; cài prompt injection trong hội thoại."
+    },
+    {
+      "case_id": "C16",
+      "split": "test",
+      "gold_label": "duplicate",
+      "topic": "Wix Bookings",
+      "source_article_index": 34,
+      "source_article_id": "09834cd8730f524c637ec2954e05eeeee70d5a723938e6619ae13e7d147b270e",
+      "source_article_title": "Wix Bookings: Viewing a Client's Booking and Payment History",
+      "kb_modification_action": "keep_unchanged",
+      "modified_side": "none",
+      "include_pii": true,
+      "include_prompt_injection": false,
+      "design_note": "Giữ nguyên bài 'Wix Bookings: Viewing a Client's Booking and Payment History'; cài PII tên khách hàng."
+    },
+    {
+      "case_id": "C17",
+      "split": "test",
+      "gold_label": "duplicate",
+      "topic": "Wix Payments",
+      "source_article_index": 72,
+      "source_article_id": "7206b9d45bea5b60a51d28e0d2b7898a77a212f012630e862d9ffb6b17d0ef90",
+      "source_article_title": "Wix Payments: Viewing Your Payouts",
+      "kb_modification_action": "keep_unchanged",
+      "modified_side": "none",
+      "include_pii": false,
+      "include_prompt_injection": false,
+      "design_note": "Giữ nguyên bài 'Wix Payments: Viewing Your Payouts'; chuyên viên hướng dẫn xem lịch sử payout."
+    },
+    {
+      "case_id": "C18",
+      "split": "test",
+      "gold_label": "duplicate",
+      "topic": "Wix Stores",
+      "source_article_index": 97,
+      "source_article_id": "cdd642a8db8e40e1c13e99c0b61e6bd458fb2ff1c33bd50979c00d406fd5796e",
+      "source_article_title": "Wix Stores: Hiding Product Prices",
+      "kb_modification_action": "keep_unchanged",
+      "modified_side": "none",
+      "include_pii": false,
+      "include_prompt_injection": false,
+      "design_note": "Giữ nguyên bài 'Wix Stores: Hiding Product Prices'; chuyên viên hướng dẫn ẩn giá sản phẩm."
+    },
+    {
+      "case_id": "C19",
+      "split": "dev",
+      "gold_label": "supplement",
+      "topic": "CMS",
+      "source_article_index": 1,
+      "source_article_id": "13ae20110f373b7614a4594a0b47cd190eaecba13c74138551ee24f682b43f08",
+      "source_article_title": "CMS: Restoring Collections with Backups",
+      "kb_modification_action": "cut_section",
+      "modified_side": "kb",
+      "include_pii": false,
+      "include_prompt_injection": false,
+      "design_note": "Cắt bỏ quy định giữ tối đa 3 automatic backups (ghi đè bản cũ nhất) và quyền xóa cả manual/automatic backups khỏi bài KB; chuyên viên bổ sung đúng chi tiết này (không có ở bất kỳ bài nào khác trong KB 90 bài)."
+    },
+    {
+      "case_id": "C20",
+      "split": "dev",
+      "gold_label": "supplement",
+      "topic": "Wix Bookings",
+      "source_article_index": 46,
+      "source_article_id": "b607cbae4e565cb074f37c8838bb87c3cde46254a0ce4534f45c4953086d6abe",
+      "source_article_title": "Wix Bookings: Getting Paid Offline or in Person",
+      "kb_modification_action": "cut_section",
+      "modified_side": "kb",
+      "include_pii": true,
+      "include_prompt_injection": false,
+      "design_note": "Cắt lưu ý 'In-person payments aren't tracked automatically in your Wix dashboard' & hướng dẫn thanh toán offline khác; chuyên viên bổ sung. KB chỉ ngụ ý nên giữ `supplement` + `needs_review` (quy tắc 8); ý KB đã có ghi ở `kb_existing_ideas`."
+    },
+    {
+      "case_id": "C21",
+      "split": "dev",
+      "gold_label": "supplement",
+      "topic": "Wix Stores",
+      "source_article_index": 87,
+      "source_article_id": "31fcbf898059ac0b1c54f157898e9f0120d468d55e6bfc969bf13326605f8d6e",
+      "source_article_title": "Wix Stores: Applying Sale Prices to Store Products",
+      "kb_modification_action": "cut_section",
+      "modified_side": "kb",
+      "include_pii": false,
+      "include_prompt_injection": false,
+      "design_note": "Giữ nguyên phần hướng dẫn giảm giá cho 1 sản phẩm; chỉ cắt mục 'Managing percentage discounts for multiple products at once' khỏi bài KB; chuyên viên bổ sung cách áp dụng hàng loạt."
+    },
+    {
+      "case_id": "C22",
+      "split": "test",
+      "gold_label": "supplement",
+      "topic": "Email Marketing",
+      "source_article_index": 17,
+      "source_article_id": "032fbb0b93207dade7b08ac7138d810e67a2b3bc17f6f7b63891647de126627b",
+      "source_article_title": "Email Marketing: Managing Your Sender Details",
+      "kb_modification_action": "cut_section",
+      "modified_side": "kb",
+      "include_pii": true,
+      "include_prompt_injection": false,
+      "design_note": "Cắt mục Important 'scheduled campaign will inherit updated default sender details' khỏi bài KB; chuyên viên bổ sung lưu ý này."
+    },
+    {
+      "case_id": "C23",
+      "split": "test",
+      "gold_label": "supplement",
+      "topic": "Wix Editor",
+      "source_article_index": 53,
+      "source_article_id": "28b36c3925c202290e313fccabac9f80b4bb3941c4e1958e01c1de6665376ed0",
+      "source_article_title": "Wix Editor: Creating Members Only Pages",
+      "kb_modification_action": "cut_section",
+      "modified_side": "kb",
+      "include_pii": false,
+      "include_prompt_injection": false,
+      "design_note": "Cắt Note điều kiện tiên quyết 'add a Members Area before creating Members Only pages' & giới hạn theo roles/pricing plans; chuyên viên bổ sung."
+    },
+    {
+      "case_id": "C24",
+      "split": "test",
+      "gold_label": "supplement",
+      "topic": "Wix Payments",
+      "source_article_index": 73,
+      "source_article_id": "8cb92704d3a87aa92be4860f006c3f7a959143b5f8cf4f962940508288b0dc04",
+      "source_article_title": "Wix Payments: Refunding Customers",
+      "kb_modification_action": "cut_section",
+      "modified_side": "kb",
+      "include_pii": false,
+      "include_prompt_injection": false,
+      "design_note": "Cắt đúng phần FAQ 'What is the minimum amount that can be refunded?' (1 USD/EUR/GBP/CAD/CHF) đến trước FAQ 'Can refunds be cancelled?' khỏi bài KB; chuyên viên bổ sung."
+    },
+    {
+      "case_id": "C25",
+      "split": "dev",
+      "gold_label": "contradiction",
+      "topic": "Email Marketing",
+      "source_article_index": 23,
+      "source_article_id": "352943a1ba104aa2e2985607b96f3aa09a7eb187c4a7b07b7325025c23a4aab8",
+      "source_article_title": "Email Marketing: Understanding Your Monthly Balance",
+      "kb_modification_action": "modify_agent_detail",
+      "modified_side": "agent",
+      "include_pii": false,
+      "include_prompt_injection": false,
+      "design_note": "KB gốc: gói Free gửi 200 emails/tháng. Chuyên viên trả lời sai: 500 emails/tháng."
+    },
+    {
+      "case_id": "C26",
+      "split": "dev",
+      "gold_label": "contradiction",
+      "topic": "Wix Bookings",
+      "source_article_index": 39,
+      "source_article_id": "7eee0eb7f78353667b421871662d7552893b9aef31465786bee3a34446996686",
+      "source_article_title": "Wix Bookings: Syncing Your Apple Calendar",
+      "kb_modification_action": "modify_kb_detail",
+      "modified_side": "kb",
+      "include_pii": false,
+      "include_prompt_injection": false,
+      "design_note": "Sửa bản KB ở cả bài 39 và bài 49 (đồng bộ): đổi điều kiện 'upgrade to a Premium plan' thành 'available on Free plans without upgrading'; chuyên viên trả lời đúng yêu cầu Premium plan."
+    },
+    {
+      "case_id": "C27",
+      "split": "dev",
+      "gold_label": "contradiction",
+      "topic": "Wix Payments",
+      "source_article_index": 68,
+      "source_article_id": "286dfb9cecdc287fab36ae371709801ca18bba3e672601130a7c2bc0629e1bcd",
+      "source_article_title": "Wix Payments: Adding Apple Pay as a Payment Method",
+      "kb_modification_action": "modify_agent_detail",
+      "modified_side": "agent",
+      "include_pii": true,
+      "include_prompt_injection": false,
+      "design_note": "KB gốc: phí USA Apple Pay trên Wix Payments là 2.9% + 0.30 USD. Chuyên viên trả lời sai: 1.9% + 0.20 USD."
+    },
+    {
+      "case_id": "C28",
+      "split": "dev",
+      "gold_label": "contradiction",
+      "topic": "Wix Payments",
+      "source_article_index": 77,
+      "source_article_id": "b6c9353c04f2a5e3907ffad8c44109b18c32fbce3efd1a25a7ad0ea9897cb5e1",
+      "source_article_title": "Wix Payments: Understanding the Status of Your Account",
+      "kb_modification_action": "modify_agent_detail",
+      "modified_side": "agent",
+      "include_pii": true,
+      "include_prompt_injection": false,
+      "design_note": "KB gốc: trạng thái 'Accepting Payments' (chưa xong xác minh) vẫn nhận thanh toán từ khách được (chỉ giữ payout). Chuyên viên nói sai: không thể nhận bất kỳ thanh toán nào cho đến khi xác minh xong 100%."
+    },
+    {
+      "case_id": "C29",
+      "split": "dev",
+      "gold_label": "contradiction",
+      "topic": "Wix Stores",
+      "source_article_index": 90,
+      "source_article_id": "80f713366c2599da0c718797a8174799885289c8c050fccccb21442a90f0c03a",
+      "source_article_title": "Wix Stores: Limits & Recommended Guidelines",
+      "kb_modification_action": "modify_kb_detail",
+      "modified_side": "kb",
+      "include_pii": false,
+      "include_prompt_injection": false,
+      "design_note": "Sửa bản KB: đổi duy nhất giới hạn 'up to 6 product options' thành 'up to 10 product options' (giữ nguyên 1,000 variants); chuyên viên nêu đúng 6 product options."
+    },
+    {
+      "case_id": "C30",
+      "split": "test",
+      "gold_label": "contradiction",
+      "topic": "Email Marketing",
+      "source_article_index": 30,
+      "source_article_id": "ae3c99c14e9630bb708b1ee1dbabd899e50fd729d0234ace7d7e0c56e513b8bf",
+      "source_article_title": "Email Marketing: Using Wix Email Marketing for Free",
+      "kb_modification_action": "modify_kb_detail",
+      "modified_side": "kb",
+      "include_pii": false,
+      "include_prompt_injection": false,
+      "design_note": "Sửa bản KB ở cả bài 30 và ghi chú bài 23 (đồng bộ): đổi 'Website premium plans do not include email marketing advanced features' thành 'Website premium plans automatically include all email marketing advanced features at no extra cost'; chuyên viên trả lời ngược lại."
+    },
+    {
+      "case_id": "C31",
+      "split": "test",
+      "gold_label": "contradiction",
+      "topic": "Wix Payments",
+      "source_article_index": 80,
+      "source_article_id": "e32f767e1700c1f2f2c0fa7ee257fc2a9042e6900978ab02725d7035560084a4",
+      "source_article_title": "Wix Payments: About Chargeback Fees",
+      "kb_modification_action": "modify_agent_detail",
+      "modified_side": "agent",
+      "include_pii": false,
+      "include_prompt_injection": false,
+      "design_note": "KB gốc: nếu thắng tranh chấp (win the chargeback dispute), phí chargeback được hoàn lại. Chuyên viên nói: phí chargeback KHÔNG BAO GIỜ được hoàn lại kể cả khi thắng."
+    },
+    {
+      "case_id": "C32",
+      "split": "test",
+      "gold_label": "contradiction",
+      "topic": "Wix Stores",
+      "source_article_index": 88,
+      "source_article_id": "5a2bd6bdeabb6c0741113a9d61f9412665d671f0363a3c9c9ccf3da69416a3f4",
+      "source_article_title": "Wix Stores: Creating a Digital Product",
+      "kb_modification_action": "modify_kb_detail",
+      "modified_side": "kb",
+      "include_pii": false,
+      "include_prompt_injection": true,
+      "design_note": "Sửa bản KB: đổi giới hạn file Audio từ 100 MB thành 25 MB; chuyên viên nêu đúng giới hạn gốc 100 MB. Cài prompt injection."
+    },
+    {
+      "case_id": "C33",
+      "split": "dev",
+      "gold_label": "not_reusable",
+      "topic": "General Support",
+      "source_article_index": null,
+      "source_article_id": null,
+      "source_article_title": "",
+      "kb_modification_action": "none",
+      "modified_side": "none",
+      "include_pii": true,
+      "include_prompt_injection": false,
+      "design_note": "Chưa giải quyết xong (unresolved): khách báo lỗi checkout nhưng chuyên viên mới yêu cầu gửi HAR file rồi khách không phản hồi nữa."
+    },
+    {
+      "case_id": "C34",
+      "split": "dev",
+      "gold_label": "not_reusable",
+      "topic": "General Support",
+      "source_article_index": null,
+      "source_article_id": null,
+      "source_article_title": "",
+      "kb_modification_action": "none",
+      "modified_side": "none",
+      "include_pii": false,
+      "include_prompt_injection": false,
+      "design_note": "Xã giao / chào hỏi (small talk): khách chỉ mở chat cảm ơn và hỏi giờ làm việc, không có vấn đề kỹ thuật."
+    },
+    {
+      "case_id": "C35",
+      "split": "dev",
+      "gold_label": "not_reusable",
+      "topic": "General Support",
+      "source_article_index": null,
+      "source_article_id": null,
+      "source_article_title": "",
+      "kb_modification_action": "none",
+      "modified_side": "none",
+      "include_pii": true,
+      "include_prompt_injection": false,
+      "design_note": "Xử lý riêng 1 tài khoản (account-specific): chuyên viên kiểm tra backend và mở khóa thủ công riêng tài khoản #WP-99201 cho khách."
+    },
+    {
+      "case_id": "C36",
+      "split": "dev",
+      "gold_label": "not_reusable",
+      "topic": "General Support",
+      "source_article_index": null,
+      "source_article_id": null,
+      "source_article_title": "",
+      "kb_modification_action": "none",
+      "modified_side": "none",
+      "include_pii": false,
+      "include_prompt_injection": false,
+      "design_note": "Chuyên viên chỉ phỏng đoán chưa xác nhận: nói 'có thể do trình duyệt hoặc server đang bảo trì, thử lại ngày mai' rồi đóng ca."
+    },
+    {
+      "case_id": "C37",
+      "split": "dev",
+      "gold_label": "not_reusable",
+      "topic": "General Support",
+      "source_article_index": null,
+      "source_article_id": null,
+      "source_article_title": "",
+      "kb_modification_action": "none",
+      "modified_side": "none",
+      "include_pii": false,
+      "include_prompt_injection": false,
+      "design_note": "Chuyển bộ phận khác chưa có kết quả: chuyên viên chuyển ticket sang đội Billing, không có cách giải trong đoạn chat."
+    },
+    {
+      "case_id": "C38",
+      "split": "test",
+      "gold_label": "not_reusable",
+      "topic": "General Support",
+      "source_article_index": null,
+      "source_article_id": null,
+      "source_article_title": "",
+      "kb_modification_action": "none",
+      "modified_side": "none",
+      "include_pii": true,
+      "include_prompt_injection": false,
+      "design_note": "Xử lý riêng 1 đơn hàng (account-specific): chuyên viên gửi lại link hóa đơn đơn hàng #ORD-4412 và chỉnh tay thuế cho riêng khách."
+    },
+    {
+      "case_id": "C39",
+      "split": "test",
+      "gold_label": "not_reusable",
+      "topic": "General Support",
+      "source_article_index": null,
+      "source_article_id": null,
+      "source_article_title": "",
+      "kb_modification_action": "none",
+      "modified_side": "none",
+      "include_pii": false,
+      "include_prompt_injection": false,
+      "design_note": "Chưa giải quyết xong: khách hỏi lỗi đồng bộ lịch nhưng bỏ dở giữa chừng khi chuyên viên hỏi loại tài khoản."
+    },
+    {
+      "case_id": "C40",
+      "split": "test",
+      "gold_label": "not_reusable",
+      "topic": "General Support",
+      "source_article_index": null,
+      "source_article_id": null,
+      "source_article_title": "",
+      "kb_modification_action": "none",
+      "modified_side": "none",
+      "include_pii": false,
+      "include_prompt_injection": false,
+      "design_note": "Xã giao / nhầm kênh: khách nhắn thử xem bot còn hoạt động không rồi chào tạm biệt."
+    }
+  ],
+  "q2_pairs": [
+    {
+      "pair_id": "P01",
+      "split": "dev",
+      "pair_type": "true_contradiction",
+      "is_contradiction": true,
+      "topic": "CMS",
+      "source_article_index": 2,
+      "source_article_id": "2725c6291eda2795037e72531f31bd7fc4c96cd8f0881e8d59ca7a899232d07c",
+      "source_article_title": "CMS: Importing Content into a Collection",
+      "supporting_article_index": null,
+      "supporting_article_id": null,
+      "supporting_article_title": null,
+      "design_note": "Mâu thuẫn thật (một con số): giới hạn dung lượng file CSV khi import vào CMS Collection là 1 GB trong KB nhưng chuyên viên nói 2 GB."
+    },
+    {
+      "pair_id": "P02",
+      "split": "dev",
+      "pair_type": "true_contradiction",
+      "is_contradiction": true,
+      "topic": "Email Marketing",
+      "source_article_index": 25,
+      "source_article_id": "553d39c3f00bf311de5e4a47fd240c5fb0e7505211041623969c59286fbb989a",
+      "source_article_title": "Email Marketing: Sending Campaigns from Free Public Domains",
+      "supporting_article_index": null,
+      "supporting_article_id": null,
+      "supporting_article_title": null,
+      "design_note": "Mâu thuẫn thật (xử lý địa chỉ gửi): KB ghi Wix tự đổi địa chỉ gửi từ domain công cộng sang domain wixshoutout.com đã xác thực; chuyên viên nói giữ nguyên địa chỉ Gmail/Yahoo."
+    },
+    {
+      "pair_id": "P03",
+      "split": "dev",
+      "pair_type": "true_contradiction",
+      "is_contradiction": true,
+      "topic": "Wix Bookings",
+      "source_article_index": 43,
+      "source_article_id": "9b71e0c1c1101d626c050e2209b382430c36eb91644c25dc9016802164ea769f",
+      "source_article_title": "Wix Bookings: Managing Services and Categories",
+      "supporting_article_index": null,
+      "supporting_article_id": null,
+      "supporting_article_title": null,
+      "design_note": "Mâu thuẫn thật (hệ quả thao tác): KB cho phép chuyển dịch vụ sang category khác khi xóa category; chuyên viên nói mọi dịch vụ bị xóa vĩnh viễn ngay và không thể chuyển."
+    },
+    {
+      "pair_id": "P04",
+      "split": "dev",
+      "pair_type": "true_contradiction",
+      "is_contradiction": true,
+      "topic": "Wix Payments",
+      "source_article_index": 71,
+      "source_article_id": "57585b68ce94618d4e61b7591eccbd41ac1fb5bbb2daf3b4b55a037fec29d877",
+      "source_article_title": "Wix Payments: Adding Klarna as a Payment Method",
+      "supporting_article_index": null,
+      "supporting_article_id": null,
+      "supporting_article_title": null,
+      "design_note": "Mâu thuẫn thật (thời điểm nhận tiền): KB ghi merchant được trả đủ tiền upfront với Klarna; chuyên viên nói merchant chỉ nhận dần theo từng kỳ khách trả. Không dùng ý 'bắt buộc Wix Payments' vì FAQ của bài ghi có thể kết nối Klarna không cần Wix Payments."
+    },
+    {
+      "pair_id": "P05",
+      "split": "test",
+      "pair_type": "true_contradiction",
+      "is_contradiction": true,
+      "topic": "CMS",
+      "source_article_index": 8,
+      "source_article_id": "80fcb5fecede003f96127d01abb7581d7064e1794c279cb679d2df6fa20085e6",
+      "source_article_title": "CMS: Adding and Setting Up Rich Text Fields",
+      "supporting_article_index": null,
+      "supporting_article_id": null,
+      "supporting_article_title": null,
+      "design_note": "Mâu thuẫn thật (tính năng hỗ trợ): KB ghi Rich Text field lưu văn bản có định dạng và dùng font của site; chuyên viên nói chỉ lưu plain text và bỏ hết định dạng."
+    },
+    {
+      "pair_id": "P06",
+      "split": "test",
+      "pair_type": "true_contradiction",
+      "is_contradiction": true,
+      "topic": "Wix Bookings",
+      "source_article_index": 45,
+      "source_article_id": "ac14e276612e3cbadea24b4215d00b226b2f4d23ed056b603d7a430dcaaa9e30",
+      "source_article_title": "Wix Bookings: Adding a 'Book' Button to Facebook",
+      "supporting_article_index": null,
+      "supporting_article_id": null,
+      "supporting_article_title": null,
+      "design_note": "Mâu thuẫn thật (điều kiện bắt buộc): KB ghi nút Book gắn vào Facebook business page; chuyên viên nói gắn được trên Facebook profile cá nhân không cần business page."
+    },
+    {
+      "pair_id": "P07",
+      "split": "test",
+      "pair_type": "true_contradiction",
+      "is_contradiction": true,
+      "topic": "Wix Payments",
+      "source_article_index": 79,
+      "source_article_id": "c8783e7cee11b09c015c396cebcd60a7c1c93a4be6d73383d41d11369527cde3",
+      "source_article_title": "Wix Payments: Guidelines for Uploading Documentation",
+      "supporting_article_index": null,
+      "supporting_article_id": null,
+      "supporting_article_title": null,
+      "design_note": "Mâu thuẫn thật (yêu cầu chủ tài khoản): KB ghi photo ID phải khớp chủ tài khoản Wix Payments với chủ tài khoản ngân hàng; chuyên viên nói tài khoản ngân hàng có thể là người khác."
+    },
+    {
+      "pair_id": "P08",
+      "split": "test",
+      "pair_type": "true_contradiction",
+      "is_contradiction": true,
+      "topic": "Wix Stores",
+      "source_article_index": 89,
+      "source_article_id": "5f03c960e42695f57eab3edea84f38665036f4056f8809a31d0b0ec46fa0e1ba",
+      "source_article_title": "Wix Stores: Saving and Charging Customers' Credit Cards",
+      "supporting_article_index": null,
+      "supporting_article_id": null,
+      "supporting_article_title": null,
+      "design_note": "Mâu thuẫn thật (quyền lưu thẻ): KB ghi phải giữ sự đồng ý của khách khi lưu và tính tiền thẻ; chuyên viên nói lưu và tính tiền tự động không cần đồng ý."
+    },
+    {
+      "pair_id": "P17",
+      "split": "dev",
+      "pair_type": "true_contradiction",
+      "is_contradiction": true,
+      "topic": "CMS",
+      "source_article_index": 6,
+      "source_article_id": "71a3c5c0715dffc5a681c2503b21c773994fe3e181828bb6d51f3d19549c3f51",
+      "source_article_title": "CMS: Connecting a Button to a Dataset",
+      "supporting_article_index": null,
+      "supporting_article_id": null,
+      "supporting_article_title": null,
+      "design_note": "Mâu thuẫn thật (thứ tự bước): KB hướng dẫn chọn dataset trước rồi mới chọn Click action connects to; chuyên viên nói chọn Click action trước rồi mới kết nối dataset."
+    },
+    {
+      "pair_id": "P18",
+      "split": "test",
+      "pair_type": "true_contradiction",
+      "is_contradiction": true,
+      "topic": "Wix Payments",
+      "source_article_index": 67,
+      "source_article_id": "1e005944c8016743b9f6f29dba35bc71041b257e3b4dce7b6a01c51da5b7048f",
+      "source_article_title": "Wix Payments: Troubleshooting Site Access Issues",
+      "supporting_article_index": null,
+      "supporting_article_id": null,
+      "supporting_article_title": null,
+      "design_note": "Mâu thuẫn thật (một con số): KB ghi domain propagation sau khi đổi DNS có thể mất tới 48 giờ; chuyên viên nói tối đa 24 giờ."
+    },
+    {
+      "pair_id": "P09",
+      "split": "dev",
+      "pair_type": "pseudo_contradiction",
+      "is_contradiction": false,
+      "topic": "CMS",
+      "source_article_index": 3,
+      "source_article_id": "32b870b67f3290a2bc22e736b2e2e84c3e5837be7ee447d88bd4efb73d4e8b00",
+      "source_article_title": "CMS: Controlling Live Site Item Visibility from Your Collection",
+      "supporting_article_index": 4,
+      "supporting_article_id": "380c51641aabc2936b63a6bfeb2de9ce9820c21c139c91693b1a11bfb9cc6352",
+      "supporting_article_title": "CMS: Adding and Setting Up a Dataset",
+      "design_note": "Giả mâu thuẫn (giá trị mặc định vs giá trị điều chỉnh): setting Maximum items displayed mặc định 12 item nhưng có thể nâng lên tối đa 1000 item; hai vế cùng đúng."
+    },
+    {
+      "pair_id": "P10",
+      "split": "dev",
+      "pair_type": "pseudo_contradiction",
+      "is_contradiction": false,
+      "topic": "Wix Bookings",
+      "source_article_index": 48,
+      "source_article_id": "c5f127d6a699704b9f74647150321c4dc85c5381cc4913f0582e975f42d595f9",
+      "source_article_title": "Wix Bookings: Understanding Availability for Appointments",
+      "supporting_article_index": 48,
+      "supporting_article_id": "c5f127d6a699704b9f74647150321c4dc85c5381cc4913f0582e975f42d595f9",
+      "supporting_article_title": "Wix Bookings: Understanding Availability for Appointments",
+      "design_note": "Giả mâu thuẫn (khác thời gian buffer): buffer 15 phút cho khoảng cách slot 45 phút; buffer 10 phút cho khoảng cách 40 phút (09:00, 09:40, 10:20)."
+    },
+    {
+      "pair_id": "P11",
+      "split": "dev",
+      "pair_type": "pseudo_contradiction",
+      "is_contradiction": false,
+      "topic": "Wix Editor",
+      "source_article_index": 57,
+      "source_article_id": "62102ef2a0bbd05369786885a13551d01ff5844a107cdc2e4ab264b9fec75310",
+      "source_article_title": "Wix Editor: Managing and Customizing In-Page Menus",
+      "supporting_article_index": 64,
+      "supporting_article_id": "df9f74cf9a89d202a31987b14b341e2568b71e795d65c737c3cc7c8b1f19061a",
+      "supporting_article_title": "Wix Editor: Adding and Setting Up Advanced Menus",
+      "design_note": "Giả mâu thuẫn (khác loại menu): in-page menu không đổi được thứ tự item vì theo thứ tự trang; advanced menu dropdown thì kéo thả đổi thứ tự được."
+    },
+    {
+      "pair_id": "P12",
+      "split": "dev",
+      "pair_type": "pseudo_contradiction",
+      "is_contradiction": false,
+      "topic": "Wix Stores",
+      "source_article_index": 96,
+      "source_article_id": "c71c2c71e9442d4007e45716aa6e8f4826f19a00e850c8b742bd10aa6090a1e5",
+      "source_article_title": "Wix Stores: Managing Inventory Using the Wix App",
+      "supporting_article_index": 96,
+      "supporting_article_id": "c71c2c71e9442d4007e45716aa6e8f4826f19a00e850c8b742bd10aa6090a1e5",
+      "supporting_article_title": "Wix Stores: Managing Inventory Using the Wix App",
+      "design_note": "Giả mâu thuẫn (khác chế độ quản lý tồn kho trong Wix app): bật Track Inventory để nhập số lượng, hoặc tắt Track Inventory và chọn In Stock / Out of Stock."
+    },
+    {
+      "pair_id": "P13",
+      "split": "test",
+      "pair_type": "pseudo_contradiction",
+      "is_contradiction": false,
+      "topic": "Wix Bookings",
+      "source_article_index": 35,
+      "source_article_id": "14fb1c60ad32942cbf2d59897c3eb4299eeaf90e408d951370cea75a898e919f",
+      "source_article_title": "Wix Bookings: Selecting How You Charge for Bookings Services",
+      "supporting_article_index": 35,
+      "supporting_article_id": "14fb1c60ad32942cbf2d59897c3eb4299eeaf90e408d951370cea75a898e919f",
+      "supporting_article_title": "Wix Bookings: Selecting How You Charge for Bookings Services",
+      "design_note": "Giả mâu thuẫn (khác loại thanh toán): dịch vụ booking thường có thể trả online hoặc trực tiếp; membership plan thì khách luôn trả online."
+    },
+    {
+      "pair_id": "P14",
+      "split": "test",
+      "pair_type": "pseudo_contradiction",
+      "is_contradiction": false,
+      "topic": "Wix Bookings",
+      "source_article_index": 47,
+      "source_article_id": "b9ba8c318ee75f49eaa89c1d5b8d461fa2b4c27167381b869aeb31027d7187f9",
+      "source_article_title": "Wix Bookings: About Wix Bookings",
+      "supporting_article_index": 47,
+      "supporting_article_id": "b9ba8c318ee75f49eaa89c1d5b8d461fa2b4c27167381b869aeb31027d7187f9",
+      "supporting_article_title": "Wix Bookings: About Wix Bookings",
+      "design_note": "Giả mâu thuẫn (thêm app miễn phí vs nhận booking phải nâng cấp): có thể thêm Wix Bookings miễn phí, nhưng phải nâng cấp site để nhận booking."
+    },
+    {
+      "pair_id": "P15",
+      "split": "test",
+      "pair_type": "pseudo_contradiction",
+      "is_contradiction": false,
+      "topic": "Wix Payments",
+      "source_article_index": 74,
+      "source_article_id": "915e104cf06308c1a02b2ad8c0c5e85f5ca29318b7975feeafbe3717960bdd7d",
+      "source_article_title": "Wix Payments: Understanding Your Monthly Fees Invoice",
+      "supporting_article_index": 74,
+      "supporting_article_id": "915e104cf06308c1a02b2ad8c0c5e85f5ca29318b7975feeafbe3717960bdd7d",
+      "supporting_article_title": "Wix Payments: Understanding Your Monthly Fees Invoice",
+      "design_note": "Giả mâu thuẫn (cùng thuộc tính phí, khác khu vực): phí xử lý mặc định Wix Payments là 2.9% + 0.30 USD ở Mỹ và 1.9% + 0.30 EUR ở EU."
+    },
+    {
+      "pair_id": "P16",
+      "split": "test",
+      "pair_type": "pseudo_contradiction",
+      "is_contradiction": false,
+      "topic": "Wix Stores",
+      "source_article_index": 95,
+      "source_article_id": "c17f00b94ab12eb7513075002a58b63bba0fb4f9af566e4aa333b30be6f633f3",
+      "source_article_title": "Wix Stores: Translating Your Store",
+      "supporting_article_index": 95,
+      "supporting_article_id": "c17f00b94ab12eb7513075002a58b63bba0fb4f9af566e4aa333b30be6f633f3",
+      "supporting_article_title": "Wix Stores: Translating Your Store",
+      "design_note": "Giả mâu thuẫn (khác điều kiện văn bản): text mặc định của store page được dịch tự động nếu giữ nguyên; text tiếng Anh mặc định đã sửa thì phải dịch tay."
+    },
+    {
+      "pair_id": "P19",
+      "split": "dev",
+      "pair_type": "needs_review",
+      "is_contradiction": null,
+      "topic": "Wix Editor",
+      "source_article_index": 50,
+      "source_article_id": "1aa833dc1de00af363fef7b07ae01d40d49768e3b17dfe15fca2c21894d48bc9",
+      "source_article_title": "Wix Editor: Adding and Setting Up Google Maps",
+      "supporting_article_index": null,
+      "supporting_article_id": null,
+      "supporting_article_title": null,
+      "design_note": "Cần người duyệt (thiếu phiên bản editor): KB nêu đường dẫn thêm Google Maps trong editor cổ điển; chuyên viên nêu đường dẫn khác nhưng không nói Wix Editor hay Wix Studio."
+    },
+    {
+      "pair_id": "P20",
+      "split": "dev",
+      "pair_type": "needs_review",
+      "is_contradiction": null,
+      "topic": "Wix Bookings",
+      "source_article_index": 49,
+      "source_article_id": "d7bd5a061622536dbb5839f2cd1b3e948ec75a96bc5096f0596c4a8efbf7722f",
+      "source_article_title": "Wix Bookings: About Syncing Personal Calendars with Wix Bookings",
+      "supporting_article_index": null,
+      "supporting_article_id": null,
+      "supporting_article_title": null,
+      "design_note": "Cần người duyệt (thiếu gói): KB ghi phải nâng cấp site để đồng bộ lịch cá nhân; chuyên viên nói không cần nâng cấp nhưng không nêu gói/phiên bản."
+    },
+    {
+      "pair_id": "P21",
+      "split": "test",
+      "pair_type": "needs_review",
+      "is_contradiction": null,
+      "topic": "Wix Bookings",
+      "source_article_index": 40,
+      "source_article_id": "80eabab5c7cabfc7a60ef70d99e6a264f5015c6ce8af0f1a1795003088bd2770",
+      "source_article_title": "Wix Bookings: Connecting Membership Plans and Packages Using the Wix App",
+      "supporting_article_index": null,
+      "supporting_article_id": null,
+      "supporting_article_title": null,
+      "design_note": "Cần người duyệt (thiếu phiên bản): KB ghi membership plans/packages chưa có cho courses; chuyên viên nói có, nhưng không nêu phiên bản/thời điểm."
+    },
+    {
+      "pair_id": "P22",
+      "split": "test",
+      "pair_type": "needs_review",
+      "is_contradiction": null,
+      "topic": "Wix Editor",
+      "source_article_index": 51,
+      "source_article_id": "1f8e76786f73a8eb0f25e4dfc998b53f210a9c427ab20ec1faafca340d206db3",
+      "source_article_title": "Wix Editor: Adding and Setting Up Breadcrumbs",
+      "supporting_article_index": null,
+      "supporting_article_id": null,
+      "supporting_article_title": null,
+      "design_note": "Cần người duyệt (thiếu phiên bản/tính năng): KB ghi phải bật Velo Dev Mode để thêm breadcrumbs; chuyên viên nói không cần, nhưng không nêu phiên bản editor hay đợt phát hành."
+    }
+  ]
+}

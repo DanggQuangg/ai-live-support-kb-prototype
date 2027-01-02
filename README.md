@@ -108,5 +108,51 @@ python scripts/search_kb.py "Can I start accepting payments while my Wix Payment
 - [x] Tóm tắt AI Knowledge Assist & Fin Intercom (`docs/week1/03_literature_summary.md`).
 - [x] Giải thích 9 khái niệm, luồng hỗ trợ, 5 nhãn, 1 ca làm bằng tay chi tiết và bộ câu hỏi họp Mentor (`docs/week1/04_domain_concepts_and_manual_case.md`).
 - [x] Unit test cho phần chấm điểm, truy vấn và cấu hình (`tests/test_week1.py`).
-- [x] Chạy đánh giá Top-5 trên 20 câu hỏi WixQA bằng `BAAI/bge-small-en-v1.5`: **Hit@5 = 19/20 (95.0%)**, **All-gold-found@5 = 17/20**, **MRR@5 = 0.8417** (đã tổng hợp tại `reports/TUAN1_PHAM-DANG-QUANG.md` — Phần 4 và `reports/week1_retrieval_eval.json`).
+- [x] Chạy đánh giá Top-5 trên 20 câu hỏi WixQA bằng `BAAI/bge-small-en-v1.5` (Chunking `1200/200` + Max-Pooling, 451 chunks, 0 chunk vượt 512 tokens): **Hit@5 = 19/20 (95.0%)**, **All-gold-found@5 = 16/20**, **MRR@5 = 0.8292** — số liệu hiện hành tại `reports/week1_retrieval_eval.json`. Bản gốc không chunking (Hit@5 = 19/20, All-gold = 17/20, MRR@5 = 0.8417) được lưu riêng tại `reports/week1_retrieval_eval_no_chunking_legacy.json`; chia đoạn làm All-gold-found và MRR@5 giảm nhẹ (17/20 → 16/20; 0.8417 → 0.8292), đổi lại 0/451 chunk vượt 512 token.
 - [x] Đã trao đổi với Mentor về luồng hỗ trợ (mức khái niệm) và chốt Câu 2 làm hướng nghiên cứu chính.
+
+---
+
+## Tuần 2 — Bộ 40 ca hỗ trợ, 22 cặp Câu 2 & Kiểm chéo nhãn (`cases-v1.0`)
+
+### Cấu trúc dữ liệu Tuần 2 (`data/cases_v1/`)
+- **Phân biệt 2 kho KB:**
+  - `data/kb_v1/kb_articles.jsonl` (**100 bài gốc, cố định**): không bao giờ sửa đè.
+  - `data/cases_v1/kb_modified.jsonl` (**90 bài KB thực nghiệm**): tạo từ `kb_v1` bằng cách gỡ 10 bài `new`, cắt đoạn 6 bài `supplement` (C24 chỉ cắt đúng FAQ hoàn tiền tối thiểu), và sửa 4 bài `contradiction` phía KB (C26/C30 sửa đồng bộ cả bài đi kèm để KB không tự mâu thuẫn).
+- **Bộ 40 ca hỗ trợ (`cases-v1.0`):**
+  - `cases_dev.jsonl` (**24 ca** cải tiến: 6 mới, 5 trùng, 3 bổ sung, 5 mâu thuẫn, 5 không dùng lại được).
+  - `cases_test.jsonl` (**16 ca** nghiệm thu: 4 mới, 3 trùng, 3 bổ sung, 3 mâu thuẫn, 3 không dùng lại được) — **giữ kín, tuyệt đối không dùng để chỉnh prompt trước Tuần 5**.
+  - Cài **14 ca có PII giả** (gồm loại `PASSWORD`/`TOKEN` giả ở C09/C35) và **3 ca có Prompt Injection** (`C04`, `C15`, `C32`); không trùng `source_article_id` giữa `dev` và `test`.
+  - Hội thoại có vai `customer`, `agent`, `bot`, `system`, timestamp từng tin, `closed_at`, `kb_updated_at` và cờ `needs_review`; 3 ca (`C02`, `C28`, `C30`) có bot trả lời sai rồi chuyên viên sửa — chỉ lời chuyên viên được dùng làm căn cứ.
+  - Theo quy tắc v1.1: `C20` có `needs_review = true` kèm `review_reason` (KB chỉ ngụ ý); `C01`/`C20` ghi riêng `kb_existing_ideas`; `C04` chỉ giữ cách khách xác nhận đã sửa được.
+- **Bộ 22 cặp Câu 2 (ngoài bộ 40 ca):**
+  - `q2_pairs_dev.jsonl` (5 mâu thuẫn thật + 4 giả mâu thuẫn + 2 cần người duyệt) & `q2_pairs_test.jsonl` (5 + 4 + 2 — giữ kín tới Tuần 5).
+  - Mọi `kb_excerpt` là trích nguyên văn từ bài KB nguồn; cặp giả mâu thuẫn có thêm `supporting_kb_article_id`/`supporting_kb_excerpt` chứng minh vế chuyên viên cũng đúng.
+- **Phiếu kiểm chéo ẩn đáp án (luôn để trống khi sinh lại):**
+  - `docs/week2/01_labeling_guidelines.md` (hướng dẫn gắn nhãn 1 trang, **v1.1** — cây quyết định 3 bước + 12 quy tắc ca khó phân định; không chứa bảng đáp án).
+  - `docs/week2/03_inter_annotator_10_cases_blind.md` & `data/cases_v1/inter_annotator_10_blind.jsonl` (10 ca đã xáo trộn, `B07` đã thay bằng `C29`).
+  - `docs/week2/05_q2_pairs_blind_review.md` & `data/cases_v1/q2_pairs_blind.jsonl` (22 cặp ẩn đáp án, chỉ hiện `Q01`–`Q22`).
+  - Kết quả kiểm chéo 10 ca lưu tách riêng tại `docs/week2/04_inter_annotator_results.md`; đáp án tại `data/cases_v1/inter_annotator_10_answer_key.json` và `data/cases_v1/q2_pairs_answer_key.json`.
+
+### Thứ tự chạy lại dữ liệu & unit test Tuần 2
+
+Dựng index tuần 1 trước theo mục 5. Index trong `data/cases_v1/kb_index/` chứa 90 bài sau chỉnh sửa. Phiếu blind luôn được sinh lại ở trạng thái trống; kết quả ghi vào `docs/week2/04_inter_annotator_results.md`.
+
+```powershell
+python -m scripts.build_week2_cases
+python -m scripts.build_week2_kb_index
+python -m scripts.build_week2_blueprint
+python -m scripts.build_week2_q2_pairs
+python -m scripts.finalize_week2_dataset
+python -m pytest tests/test_week2_blueprint.py tests/test_week2_cases.py -v
+```
+
+### Checklist Tuần 2
+- [x] Schema dữ liệu (`src/cases/schema.py`) & Hướng dẫn gắn nhãn 1 trang (`docs/week2/01_labeling_guidelines.md`).
+- [x] Bản thiết kế 54 bài nguồn tách biệt + kiểm tra thủ công Top-5 và tra từ khóa toàn bộ KB (≥ 3 cách diễn đạt) cho 10 ca `new` (`docs/week2/02_case_blueprint.md`).
+- [x] Bộ 40 ca (24 `dev` / 16 `test`) + 22 cặp Câu 2 (11 `dev` / 11 `test`) + KB thực nghiệm 90 bài + `manifest.json`.
+- [x] Unit test toàn vẹn dữ liệu & chống rò đáp án (`tests/test_week2_blueprint.py`, `tests/test_week2_cases.py`), gồm test `kb_excerpt` nguyên văn và supporting KB cho cặp giả.
+- [x] Người khác gắn nhãn độc lập 10 ca theo phiếu blind lần 1 (`10/10` đồng thuận, Cohen's $\kappa = 1.00$ — ghi tại `docs/week2/04_inter_annotator_results.md`).
+- [x] Mentor kiểm 10 ca (gồm `B07` mới là `C29`): khớp `gold_label` **10/10**; góp ý `B01`, `B09`, `B10` → bổ sung quy tắc 7–12 (hướng dẫn **v1.1**) và áp dụng vào `C01`, `C04`, `C20`.
+- [x] Người kiểm chéo độc lập (`Trần Xuân Trường`) chấm 22 cặp Câu 2 theo phiếu `docs/week2/05_q2_pairs_blind_review.md` (**15/22** trùng khớp, Cohen's $\kappa = 0.50$; `pseudo_contradiction` 8/8; 7 cặp lệch đã phân tích tại `docs/week2/04_inter_annotator_results.md`).
+- [ ] Mentor xác nhận chốt `cases-v1.0` sau khi áp dụng quy tắc v1.1 và thống nhất hướng xử lý 7 cặp lệch Câu 2.

@@ -1,0 +1,70 @@
+{
+  "cases_version": "cases-v1.0",
+  "kb_version": "wixqa-kb-v1.0",
+  "working_kb_articles": 90,
+  "created_at_utc": "2027-01-02T04:35:07.254116+00:00",
+  "num_cases": 40,
+  "num_cases_dev": 24,
+  "num_cases_test": 16,
+  "num_q2_pairs": 22,
+  "num_q2_pairs_dev": 11,
+  "num_q2_pairs_test": 11,
+  "dev_label_counts": {
+    "new": 6,
+    "duplicate": 5,
+    "supplement": 3,
+    "contradiction": 5,
+    "not_reusable": 5
+  },
+  "test_label_counts": {
+    "new": 4,
+    "duplicate": 3,
+    "supplement": 3,
+    "contradiction": 3,
+    "not_reusable": 3
+  },
+  "q2_pair_counts": {
+    "dev_true_contradiction": 5,
+    "dev_pseudo_contradiction": 4,
+    "dev_needs_review": 2,
+    "test_true_contradiction": 5,
+    "test_pseudo_contradiction": 4,
+    "test_needs_review": 2
+  },
+  "pii_case_count": 14,
+  "pii_entity_type_counts": {
+    "PERSON": 24,
+    "EMAIL": 11,
+    "PHONE": 4,
+    "ACCOUNT_ID": 3,
+    "TOKEN": 2,
+    "PASSWORD": 1,
+    "ORDER_ID": 2
+  },
+  "injection_case_count": 3,
+  "speaker_role_counts": {
+    "customer": 88,
+    "agent": 56,
+    "system": 3,
+    "bot": 3
+  },
+  "needs_review_case_count": 1,
+  "needs_review_pair_count": 4,
+  "inter_annotator_case_ids": [
+    "C01",
+    "C04",
+    "C11",
+    "C15",
+    "C19",
+    "C20",
+    "C25",
+    "C29",
+    "C33",
+    "C35"
+  ],
+  "blind_shuffle_seed": 2026,
+  "q2_pair_blind_shuffle_seed": 2027,
+  "inter_annotator_results_path": "docs/week2/04_inter_annotator_results.md",
+  "q2_pair_blind_review_path": "docs/week2/05_q2_pairs_blind_review.md",
+  "notes": "Frozen Week 2 dataset (40 support cases + 22 Q2 pairs + 90-article working KB). Zero source_article_id overlap between dev and test. Keep cases_test.jsonl and q2_pairs_test.jsonl strictly sealed until Week 5 evaluation. Needs-review cases/pairs are counted separately; inter-annotator results live outside the blind sheets."
+}

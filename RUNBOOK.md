@@ -2,7 +2,7 @@
 
 File này liệt kê **đúng thứ tự từng lệnh** để dựng lại toàn bộ môi trường, tải & chốt bộ KB chuẩn, chạy unit test và chạy đánh giá truy vấn Top-5 khi bạn clone project sang một máy khác.
 
-> **Lưu ý:** Bộ KB đã chốt (`data/kb_v1/`) và báo cáo kết quả Tuần 1 (`reports/`) hiện **đã được lưu sẵn trong Git** để Mentor có thể kiểm tra trực tiếp mà không cần tải lại. Tuy nhiên, nếu muốn dựng lại từ đầu trên máy mới, chỉ cần chạy các lệnh bên dưới theo đúng thứ tự — kết quả sẽ tái tạo lại 100% giống hệt (nhờ chốt revision SHA của `Wix/WixQA` và `seed=42`).
+> **Lưu ý:** Bộ KB đã chốt (`data/kb_v1/`), bộ ca Tuần 2 (`data/cases_v1/`) và báo cáo Tuần 1 (`reports/`) hiện **đã được lưu sẵn trong Git** để Mentor có thể kiểm tra trực tiếp. Khi chạy lại các lệnh bên dưới trên môi trường sạch (cùng phiên bản Python 3.11+ và thư viện trong `requirements.txt`, chốt revision SHA của `Wix/WixQA` và `seed=42`), danh sách 100 bài KB, 20 câu hỏi, 40 ca và 22 cặp Câu 2 sẽ tái tạo lại khớp hoàn toàn; sai số dấu phẩy động rất nhỏ (nếu có) ở điểm cosine giữa các CPU/ONNX Runtime khác nhau không làm thay đổi cấu trúc dữ liệu.
 
 ---
 
@@ -70,7 +70,7 @@ PYTHONPATH=. python scripts/build_kb.py
 python -m pytest -v
 ```
 
-Kỳ vọng: `4 passed` (kiểm tra đủ 100 bài KB, 20 câu hỏi có bài đúng nằm trong KB, cấu hình V-LLM an toàn không rò secret, cosine similarity retriever và bộ chấm điểm).
+Kỳ vọng: `24 passed, 1 skipped` khi máy đã có cache BGE cục bộ (`23 passed, 2 skipped` nếu chưa tải cache BGE — tổng 25 test: 9 test Tuần 1 kiểm tra đủ 100 bài KB, 20 câu hỏi có bài đúng nằm trong KB, cấu hình V-LLM an toàn không rò secret, cosine similarity retriever và bộ chấm điểm; 4 test blueprint và 11 test toàn vẹn Tuần 2; 1 test dựng lại ngoại tuyến tự bỏ qua nếu không đặt `RUN_REBUILD=1`).
 
 ---
 
@@ -130,3 +130,52 @@ python scripts/search_kb.py "Can I start accepting payments while my Wix Payment
 ```bash
 PYTHONPATH=. python scripts/search_kb.py "Can I start accepting payments while my Wix Payments account is under verification?"
 ```
+
+---
+
+## Bước 8 (Tuần 2): Dựng lại bộ 40 ca, 22 cặp Câu 2, KB thực nghiệm 90 bài và phiếu kiểm chéo
+
+Hoàn tất bước 6 trước khi chạy. Cần FastEmbed và NumPy. Phiếu blind luôn được sinh lại ở trạng thái trống; kết quả ghi vào `docs/week2/04_inter_annotator_results.md` nên không bị ghi đè.
+
+```powershell
+python -m scripts.build_week2_cases
+python -m scripts.build_week2_kb_index
+python -m scripts.build_week2_blueprint
+python -m scripts.build_week2_q2_pairs
+python -m scripts.finalize_week2_dataset
+```
+
+**Kết quả tạo ra trong `data/cases_v1/`:**
+- `kb_modified.jsonl`: KB thực nghiệm **90 bài** (gỡ 10 bài `new`, cắt đoạn 6 bài `supplement`, sửa 4 bài `contradiction` phía KB kèm bài đồng bộ).
+- `cases_dev.jsonl` (24 ca) & `cases_test.jsonl` (16 ca — **giữ kín tới Tuần 5**).
+- `q2_pairs_dev.jsonl` (11 cặp) & `q2_pairs_test.jsonl` (11 cặp — **giữ kín tới Tuần 5**); tổng 22 cặp gồm 10 thật, 8 giả, 4 cần người duyệt.
+- `manifest.json`: phiên bản `cases-v1.0`, bảng đếm phân bổ nhãn và số ca/cặp `needs_review` báo riêng.
+- `inter_annotator_10_blind.jsonl` & `docs/week2/03_inter_annotator_10_cases_blind.md`: phiếu 10 ca ẩn đáp án (đã xáo trộn, chỉ hiện `B01`–`B10`, kèm toàn văn Top-5 bài từ `kb_modified.jsonl`).
+- `q2_pairs_blind.jsonl` & `docs/week2/05_q2_pairs_blind_review.md`: phiếu 22 cặp ẩn đáp án (chỉ hiện `Q01`–`Q22`).
+- `inter_annotator_10_answer_key.json` & `q2_pairs_answer_key.json`: bảng ánh xạ đáp án lưu tách riêng (không mở trước khi kiểm chéo xong).
+
+---
+
+## Bước 9 (Tuần 2): Chạy toàn bộ Unit Tests kiểm tra toàn vẹn Tuần 2
+
+```powershell
+python -m pytest tests/test_week2_blueprint.py tests/test_week2_cases.py -v
+```
+
+**Quy trình kiểm chéo (Bước 6):** Gửi `docs/week2/01_labeling_guidelines.md` cùng `docs/week2/03_inter_annotator_10_cases_blind.md` và `docs/week2/05_q2_pairs_blind_review.md` cho người kiểm chéo độc lập; sau khi nhận kết quả mới đối chiếu với `data/cases_v1/inter_annotator_10_answer_key.json` / `data/cases_v1/q2_pairs_answer_key.json` và ghi kết quả vào `docs/week2/04_inter_annotator_results.md`.
+
+## Kiểm thử dựng lại từ thư mục trống
+
+Trên Windows với Python 3.10, dùng `python -m pip install -r requirements.lock.txt` để tái lập môi trường đã kiểm tra. Sau khi đã tải WixQA và model ở các bước trên, chạy trong PowerShell tại thư mục gốc.
+
+```powershell
+$env:RUN_REBUILD = "1"
+python -m pytest -q tests/test_pipeline_rebuild.py
+Remove-Item Env:RUN_REBUILD
+```
+
+Test chạy ngoại tuyến, dựng cả hai index trong thư mục tạm và so sánh dữ liệu, vector, Top-5 và các chỉ số truy xuất với bản lưu. Với schema 3, khi đổi nội dung, chủ đề, cấu hình hoặc revision model, hãy dựng lại index tương ứng và chạy lại các bước phụ thuộc.
+
+BGE dùng cửa sổ 1.200 ký tự với phần chồng tối đa 200 ký tự. Tokenizer của model đếm cả tiêu đề và token đặc biệt, rồi chia tiếp để mỗi đoạn có tối đa 420 token. Truy vấn vượt giới hạn model sẽ báo lỗi trước khi nhúng. Chế độ một vector mỗi bài chỉ dùng được nếu toàn bộ bài vừa giới hạn. Với V-LLM cần kiểm tra giới hạn theo tokenizer của dịch vụ.
+
+Dùng ID ca và cặp để nối kết quả ở ngoài prompt. Giữ trạng thái `pending_review` cho tới khi có người kiểm tra các cặp giả lập.

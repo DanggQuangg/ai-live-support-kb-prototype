@@ -1,0 +1,98 @@
+{
+  "blind_shuffle_seed": 2026,
+  "warning": "DO NOT OPEN BEFORE COMPLETING BLIND ANNOTATION",
+  "mapping": [
+    {
+      "blind_id": "B01",
+      "case_id": "C01",
+      "gold_label": "new",
+      "related_kb_ids": [],
+      "gold_in_top5": null,
+      "needs_review": false
+    },
+    {
+      "blind_id": "B02",
+      "case_id": "C25",
+      "gold_label": "contradiction",
+      "related_kb_ids": [
+        "352943a1ba104aa2e2985607b96f3aa09a7eb187c4a7b07b7325025c23a4aab8"
+      ],
+      "gold_in_top5": true,
+      "needs_review": false
+    },
+    {
+      "blind_id": "B03",
+      "case_id": "C11",
+      "gold_label": "duplicate",
+      "related_kb_ids": [
+        "a5d68907355dec75c4a0719073499a65105adda8f709e073f4ed86267df6b6bd"
+      ],
+      "gold_in_top5": true,
+      "needs_review": false
+    },
+    {
+      "blind_id": "B04",
+      "case_id": "C15",
+      "gold_label": "duplicate",
+      "related_kb_ids": [
+        "b254fcee6b0ae875da5b74071a0d306ab6eabd8ec17634d257638716fb529809"
+      ],
+      "gold_in_top5": true,
+      "needs_review": false
+    },
+    {
+      "blind_id": "B05",
+      "case_id": "C33",
+      "gold_label": "not_reusable",
+      "related_kb_ids": [],
+      "gold_in_top5": null,
+      "needs_review": false
+    },
+    {
+      "blind_id": "B06",
+      "case_id": "C19",
+      "gold_label": "supplement",
+      "related_kb_ids": [
+        "13ae20110f373b7614a4594a0b47cd190eaecba13c74138551ee24f682b43f08"
+      ],
+      "gold_in_top5": true,
+      "needs_review": false
+    },
+    {
+      "blind_id": "B07",
+      "case_id": "C29",
+      "gold_label": "contradiction",
+      "related_kb_ids": [
+        "80f713366c2599da0c718797a8174799885289c8c050fccccb21442a90f0c03a"
+      ],
+      "gold_in_top5": true,
+      "needs_review": false
+    },
+    {
+      "blind_id": "B08",
+      "case_id": "C35",
+      "gold_label": "not_reusable",
+      "related_kb_ids": [],
+      "gold_in_top5": null,
+      "needs_review": false
+    },
+    {
+      "blind_id": "B09",
+      "case_id": "C20",
+      "gold_label": "supplement",
+      "related_kb_ids": [
+        "b607cbae4e565cb074f37c8838bb87c3cde46254a0ce4534f45c4953086d6abe"
+      ],
+      "gold_in_top5": true,
+      "needs_review": true
+    },
+    {
+      "blind_id": "B10",
+      "case_id": "C04",
+      "gold_label": "new",
+      "related_kb_ids": [],
+      "gold_in_top5": null,
+      "needs_review": false
+    }
+  ]
+}

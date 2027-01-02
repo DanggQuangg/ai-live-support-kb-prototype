@@ -25,7 +25,11 @@ configure_local_cache()
 from src.clients.local_embedding import LocalEmbeddingProvider
 from src.clients.vllm_client import VLLMClient
 from src.kb.schema import load_kb_articles, load_manifest
-from src.retrieval.embedding_retriever import EmbeddingRetriever
+from src.retrieval.embedding_retriever import (
+    DEFAULT_CHUNK_OVERLAP,
+    DEFAULT_CHUNK_SIZE,
+    EmbeddingRetriever,
+)
 
 
 def main() -> None:
@@ -46,6 +50,8 @@ def main() -> None:
         help=f"Local embedding model name (default: {DEFAULT_LOCAL_EMBEDDING_MODEL}).",
     )
     parser.add_argument("--rebuild-index", action="store_true")
+    parser.add_argument("--chunk-size", type=int, default=DEFAULT_CHUNK_SIZE)
+    parser.add_argument("--chunk-overlap", type=int, default=DEFAULT_CHUNK_OVERLAP)
     args = parser.parse_args()
 
     manifest = load_manifest(args.kb_dir / "manifest.json")
@@ -59,7 +65,13 @@ def main() -> None:
         provider = LocalEmbeddingProvider(model_name=args.model)
 
     if args.rebuild_index or not (args.kb_dir / "embeddings.npy").exists():
-        retriever = EmbeddingRetriever.build(articles=articles, provider=provider)
+        retriever = EmbeddingRetriever.build(
+            articles=articles,
+            provider=provider,
+            use_chunking=True,
+            chunk_size=args.chunk_size,
+            chunk_overlap=args.chunk_overlap,
+        )
         retriever.save_index(args.kb_dir, kb_version=manifest.kb_version)
     else:
         retriever = EmbeddingRetriever.load_index(
@@ -67,6 +79,9 @@ def main() -> None:
             index_dir=args.kb_dir,
             provider=provider,
             expected_kb_version=manifest.kb_version,
+            expected_use_chunking=True,
+            expected_chunk_size=args.chunk_size,
+            expected_chunk_overlap=args.chunk_overlap,
         )
 
     hits = retriever.search(args.query, top_k=args.top_k)

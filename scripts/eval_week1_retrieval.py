@@ -27,7 +27,11 @@ from src.clients.local_embedding import LocalEmbeddingProvider
 from src.clients.vllm_client import VLLMClient
 from src.evaluation.retrieval_eval import evaluate_retrieval, save_eval_report
 from src.kb.schema import load_eval_questions, load_kb_articles, load_manifest
-from src.retrieval.embedding_retriever import EmbeddingRetriever
+from src.retrieval.embedding_retriever import (
+    DEFAULT_CHUNK_OVERLAP,
+    DEFAULT_CHUNK_SIZE,
+    EmbeddingRetriever,
+)
 
 
 def main() -> None:
@@ -54,6 +58,18 @@ def main() -> None:
         action="store_true",
         help="Force rebuilding embeddings.npy even if cached index exists.",
     )
+    parser.add_argument(
+        "--chunk-size",
+        type=int,
+        default=DEFAULT_CHUNK_SIZE,
+        help=f"Chunk size in characters (default: {DEFAULT_CHUNK_SIZE}).",
+    )
+    parser.add_argument(
+        "--chunk-overlap",
+        type=int,
+        default=DEFAULT_CHUNK_OVERLAP,
+        help=f"Chunk overlap in characters (default: {DEFAULT_CHUNK_OVERLAP}).",
+    )
     args = parser.parse_args()
 
     manifest = load_manifest(args.kb_dir / "manifest.json")
@@ -71,11 +87,18 @@ def main() -> None:
 
     emb_file = args.kb_dir / "embeddings.npy"
     if args.rebuild_index or not emb_file.exists():
+        mode_desc = f"chunked (size={args.chunk_size}, overlap={args.chunk_overlap})"
         print(
-            f"Building embedding index for {len(articles)} articles using "
+            f"Building embedding index for {len(articles)} articles [{mode_desc}] using "
             f"{model_metadata['provider']} model '{provider.model_name}'..."
         )
-        retriever = EmbeddingRetriever.build(articles=articles, provider=provider)
+        retriever = EmbeddingRetriever.build(
+            articles=articles,
+            provider=provider,
+            use_chunking=True,
+            chunk_size=args.chunk_size,
+            chunk_overlap=args.chunk_overlap,
+        )
         retriever.save_index(args.kb_dir, kb_version=manifest.kb_version)
     else:
         print(f"Loading cached embedding index from {args.kb_dir}...")
@@ -84,7 +107,16 @@ def main() -> None:
             index_dir=args.kb_dir,
             provider=provider,
             expected_kb_version=manifest.kb_version,
+            expected_use_chunking=True,
+            expected_chunk_size=args.chunk_size,
+            expected_chunk_overlap=args.chunk_overlap,
         )
+
+    model_metadata["model_revision"] = getattr(provider, "model_revision", None)
+    model_metadata["use_chunking"] = retriever.use_chunking
+    model_metadata["chunk_size"] = retriever.chunk_size
+    model_metadata["chunk_overlap"] = retriever.chunk_overlap
+    model_metadata["num_chunks"] = retriever.num_chunks
 
     print(f"Evaluating Top-{args.top_k} retrieval on {len(questions)} questions...")
     report = evaluate_retrieval(
