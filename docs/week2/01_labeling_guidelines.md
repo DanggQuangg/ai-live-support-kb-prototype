@@ -74,5 +74,5 @@
 - **Mentor kiểm duyệt 10 ca (2027-01-02):** khớp `gold_label` **10/10**; góp ý `B01`, `B09`, `B10` còn dễ tranh luận $\rightarrow$ bổ sung **quy tắc 7–12** (bản v1.1).
 - **Áp dụng sau góp ý:** `B09` (`C20`) giữ `supplement` + `needs_review` (KB chỉ ngụ ý); `B10` (`C04`) chỉ rút cách khách xác nhận đã sửa được; `B01` (`C01`) ghi riêng `kb_existing_ideas` (collection permissions đã có trong KB).
 - **Thay đổi sau hiệu chỉnh:** ca `B07` cũ trùng gần với ví dụ đã giải sẵn ở Tuần 1 đã được thay bằng `C29`; Mentor đã kiểm `B07` mới và khớp `contradiction`.
-- **Kiểm chéo 22 cặp Câu 2:** phiếu trống tại `docs/week2/05_q2_pairs_blind_review.md` (và `data/cases_v1/q2_pairs_blind.jsonl`); đáp án lưu riêng tại `data/cases_v1/q2_pairs_answer_key.json`. Chưa có người chấm — cần nhờ người kiểm chéo độc lập chấm trước khi chốt.
+- **Kiểm chéo 22 cặp Câu 2 (2027-01-02):** người kiểm chéo độc lập đã chấm đủ 22 cặp trên phiếu trống `docs/week2/05_q2_pairs_blind_review.md`; kết quả **15/22 trùng khớp** (Cohen's $\kappa = 0.50$; `pseudo_contradiction` khớp 8/8, 7 cặp lệch đã được phân tích nguyên nhân chi tiết tại `docs/week2/04_inter_annotator_results.md` mục 2 để trao đổi với Mentor trước khi chốt).
 - **Kết luận hiệu chỉnh hướng dẫn:** Bộ quy tắc **v1.1** (cây quyết định 3 bước + 12 quy tắc ca khó phân định) là bản dùng cho các ca/cặp tiếp theo và để viết prompt cho Tuần 3.

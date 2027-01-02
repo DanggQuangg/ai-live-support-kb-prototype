@@ -70,7 +70,7 @@ PYTHONPATH=. python scripts/build_kb.py
 python -m pytest -v
 ```
 
-Kỳ vọng: `24 passed, 1 skipped` (tổng 25 test: 9 test Tuần 1 kiểm tra đủ 100 bài KB, 20 câu hỏi có bài đúng nằm trong KB, cấu hình V-LLM an toàn không rò secret, cosine similarity retriever và bộ chấm điểm; 4 test blueprint và 11 test toàn vẹn Tuần 2; 1 test dựng lại ngoại tuyến tự bỏ qua nếu không đặt `RUN_REBUILD=1`).
+Kỳ vọng: `24 passed, 1 skipped` khi máy đã có cache BGE cục bộ (`23 passed, 2 skipped` nếu chưa tải cache BGE — tổng 25 test: 9 test Tuần 1 kiểm tra đủ 100 bài KB, 20 câu hỏi có bài đúng nằm trong KB, cấu hình V-LLM an toàn không rò secret, cosine similarity retriever và bộ chấm điểm; 4 test blueprint và 11 test toàn vẹn Tuần 2; 1 test dựng lại ngoại tuyến tự bỏ qua nếu không đặt `RUN_REBUILD=1`).
 
 ---
 

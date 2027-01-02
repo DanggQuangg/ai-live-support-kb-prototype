@@ -154,5 +154,5 @@ python -m pytest tests/test_week2_blueprint.py tests/test_week2_cases.py -v
 - [x] Unit test toàn vẹn dữ liệu & chống rò đáp án (`tests/test_week2_blueprint.py`, `tests/test_week2_cases.py`), gồm test `kb_excerpt` nguyên văn và supporting KB cho cặp giả.
 - [x] Người khác gắn nhãn độc lập 10 ca theo phiếu blind lần 1 (`10/10` đồng thuận, Cohen's $\kappa = 1.00$ — ghi tại `docs/week2/04_inter_annotator_results.md`).
 - [x] Mentor kiểm 10 ca (gồm `B07` mới là `C29`): khớp `gold_label` **10/10**; góp ý `B01`, `B09`, `B10` → bổ sung quy tắc 7–12 (hướng dẫn **v1.1**) và áp dụng vào `C01`, `C04`, `C20`.
-- [ ] Người kiểm chéo độc lập chấm 22 cặp Câu 2 theo phiếu `docs/week2/05_q2_pairs_blind_review.md`.
-- [ ] Mentor xác nhận chốt `cases-v1.0` sau khi áp dụng quy tắc v1.1.
+- [x] Người kiểm chéo độc lập (`Trần Xuân Trường`) chấm 22 cặp Câu 2 theo phiếu `docs/week2/05_q2_pairs_blind_review.md` (**15/22** trùng khớp, Cohen's $\kappa = 0.50$; `pseudo_contradiction` 8/8; 7 cặp lệch đã phân tích tại `docs/week2/04_inter_annotator_results.md`).
+- [ ] Mentor xác nhận chốt `cases-v1.0` sau khi áp dụng quy tắc v1.1 và thống nhất hướng xử lý 7 cặp lệch Câu 2.

@@ -9,9 +9,9 @@ Trong tuần 1, em đã tìm hiểu các khái niệm nền tảng, phân tích 
 
 Bộ 40 ca chia thành **24 ca cải tiến** và **16 ca nghiệm thu**, gồm 10 mới, 8 trùng, 6 bổ sung, 8 mâu thuẫn và 8 không dùng lại được. Trong đó có 14 ca cài PII giả (47 thực thể, gồm cả `PASSWORD`/`TOKEN`), 3 ca có prompt injection và 3 ca có bot trả lời sai rồi chuyên viên sửa. Bộ 22 cặp Câu 2 gồm 10 cặp mâu thuẫn thật, 8 cặp giả mâu thuẫn và 4 cặp cần người duyệt; mọi `kb_excerpt` đều là trích nguyên văn từ bài KB nguồn.
 
-Hướng dẫn gắn nhãn v1.1 gồm cây quyết định 3 bước và 12 quy tắc xử lý ca khó phân định. Người kiểm chéo độc lập gắn nhãn 10 ca ẩn đáp án trùng **10/10** với đáp án (Cohen's $\kappa = 1.00$). Mentor kiểm 10 ca cũng khớp **10/10** và góp ý ba ca `B01`, `B09`, `B10` còn dễ tranh luận; em bổ sung quy tắc 7–12 và áp dụng vào `C01`, `C04`, `C20`. Bộ 22 cặp Câu 2 chưa có người kiểm chéo: phiếu trống đã tạo, đáp án lưu riêng.
+Hướng dẫn gắn nhãn v1.1 gồm cây quyết định 3 bước và 12 quy tắc xử lý ca khó phân định. Người kiểm chéo độc lập (`Trần Xuân Trường`) gắn nhãn 10 ca ẩn đáp án trùng **10/10** với đáp án (Cohen's $\kappa = 1.00$). Mentor kiểm 10 ca cũng khớp **10/10** và góp ý ba ca `B01`, `B09`, `B10` còn dễ tranh luận; em bổ sung quy tắc 7–12 và áp dụng vào `C01`, `C04`, `C20`. Với bộ 22 cặp Câu 2, người kiểm chéo độc lập đã chấm đủ 22 cặp trên phiếu trống: khớp **15/22** (Cohen's $\kappa = 0.50$; `pseudo_contradiction` khớp **8/8**), 7 cặp lệch đã được phân tích thành 2 nhóm nguyên nhân rõ ràng để trao đổi với Mentor trước khi chốt.
 
-Kết quả kiểm tra tự động: **25 test** (24 passed, 1 skipped — test dựng lại ngoại tuyến tự bỏ qua khi không đặt `RUN_REBUILD=1`, đã chạy riêng với `RUN_REBUILD=1` và pass). Bộ ca nghiệm thu và 22 cặp vẫn giữ kín tới Tuần 5.
+Kết quả kiểm tra tự động: **25 test** (`24 passed, 1 skipped` khi máy có cache BGE cục bộ; `23 passed, 2 skipped` khi chưa tải cache — test dựng lại ngoại tuyến tự bỏ qua khi không đặt `RUN_REBUILD=1`, đã chạy riêng với `RUN_REBUILD=1` và pass). Bộ ca nghiệm thu và 22 cặp vẫn giữ kín tới Tuần 5.
 
 ## Phần 1. Bộ dữ liệu Tuần 2
 
@@ -161,12 +161,17 @@ Ngày 2027-01-02, Mentor kiểm 10 ca ẩn đáp án (gồm `B07` mới là `C29
 
 Ví dụ tra từ khóa `C01`: ba cách diễn đạt *"custom CMS role for collaborator"*, *"create role with limited CMS permissions"*, *"CMS roles vs collection permissions"* đều cho 0 bài khớp đủ từ khóa; bài BM25 đứng đầu là *Wix Editor: Creating Members Only Pages* (`7.78`). Với `C09`, truy vấn *"Wix Payments negative balance"* có 1 bài khớp đủ từ khóa (*Understanding Your Payments Table*, `2d70240cb2`) nhưng bài chỉ nhắc số dư âm thoáng qua nên không tính là bao phủ (quy tắc 7). `C20` là ca duy nhất trong 40 ca bị gắn cờ `needs_review` (`manifest.json`: `needs_review_case_count = 1`).
 
-### 2.4. Kiểm chéo 22 cặp Câu 2 (chưa có người chấm)
+### 2.4. Kiểm chéo 22 cặp Câu 2
 
-- **Trạng thái:** chưa có người kiểm chéo; phiếu trống đã tạo.
-- **Phiếu:** `docs/week2/05_q2_pairs_blind_review.md` và `data/cases_v1/q2_pairs_blind.jsonl` (chỉ hiện `Q01`–`Q22`).
-- **Đáp án riêng:** `data/cases_v1/q2_pairs_answer_key.json` (không mở trước khi chấm xong).
-- **Cần làm:** nhờ người kiểm chéo độc lập chấm cả 22 cặp theo 3 kết luận `true_contradiction` / `pseudo_contradiction` / `needs_review`, ghi kết quả vào `docs/week2/04_inter_annotator_results.md` trước khi chốt.
+- **Ngày kiểm chéo:** `2027-01-02` | **Người kiểm chéo:** `Trần Xuân Trường` (độc lập, chỉ đọc `01_labeling_guidelines.md` và phiếu trống `05_q2_pairs_blind_review.md`).
+- **Kết quả lần 1:** khớp **15/22** (Cohen's $\kappa = 0.5032$), **7/22 lệch**:
+  - `pseudo_contradiction`: **8/8** khớp hoàn toàn.
+  - `true_contradiction`: **6/10** khớp; 4 cặp lệch sang `needs_review` (`Q04/P17`, `Q16/P06`, `Q19/P01`, `Q22/P04`).
+  - `needs_review`: **1/4** khớp (`Q03/P19`); 3 cặp lệch sang `true_contradiction` (`Q01/P22`, `Q06/P21`, `Q14/P20`).
+- **Phân tích 2 nhóm nguyên nhân lệch (bảng đầy đủ ở `docs/week2/04_inter_annotator_results.md` mục 2):**
+  1. **Đoạn trích KB quá ngắn, thiếu chủ thể/ngữ cảnh (`P01`, `P04`, `P06`, `P17`):** khi ẩn tiêu đề bài nguồn, người chấm không thấy rõ 1 GB áp dụng cho CSV (`P01`), không thấy tên Klarna (`P04`), chưa thấy bước `Click action connects to` (`P17`), hoặc câu mở đầu chưa khẳng định điều kiện bắt buộc (`P06`) nên chọn `needs_review`.
+  2. **Cặp `needs_review` thiếu dấu hiệu phiên bản/gói (`P20`, `P21`, `P22`):** cả hai vế phủ định trực tiếp nhau mà không bên nào nêu điều kiện phiên bản/gói, nên người chấm nhận định là `true_contradiction` (khác với `P19` có từ khóa *responsive section* gợi ý khác editor).
+- **Hướng xử lý:** Trình bày 7 cặp lệch cho Mentor để thống nhất trước khi chốt: mở rộng `kb_excerpt` nguyên văn cho 4 cặp `true_contradiction` thiếu ngữ cảnh và chỉnh 3 cặp `needs_review` để thể hiện rõ một bên có điều kiện phiên bản/gói còn bên kia bỏ trống.
 
 ## Phần 3. Các lỗi đã phát hiện và sửa trong tuần 2
 
@@ -194,8 +199,8 @@ Sau khi Mentor rà bộ dữ liệu lần đầu và trong quá trình tự ki�
 | 40 ca (24 `dev` / 16 `test`), 22 cặp (11 / 11), KB thực nghiệm 90 bài, `manifest.json` | Xong |
 | Hướng dẫn gắn nhãn v1.1 + áp dụng góp ý Mentor vào `C01`, `C04`, `C20` | Xong |
 | Kiểm chéo 10 ca ẩn đáp án (10/10, $\kappa = 1.00$) và Mentor kiểm 10/10 | Xong |
-| Kiểm chéo 22 cặp Câu 2 (phiếu `05_q2_pairs_blind_review.md`) | Chưa có người chấm |
-| Mentor xác nhận chốt `cases-v1.0` sau v1.1 | Chờ |
+| Kiểm chéo 22 cặp Câu 2 (phiếu `05_q2_pairs_blind_review.md`) | Đã chấm lần 1 (**15/22**, $\kappa = 0.50$); đã phân tích 7 cặp lệch để trao đổi với Mentor |
+| Mentor xác nhận chốt `cases-v1.0` sau v1.1 & xử lý 7 cặp lệch Q2 | Chờ |
 
 Giới hạn hiện tại: bằng chứng của ca nằm ở `related_kb_ids`, `contradiction_detail.agent_msg_id` và `kb_modification`; chưa có trường `evidence_msg_ids` riêng. Bộ `test` và 22 cặp vẫn giữ kín tới Tuần 5.
 
